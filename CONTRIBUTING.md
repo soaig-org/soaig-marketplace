@@ -16,8 +16,8 @@ Choose a name that no other plugin has. It never changes afterwards.
 
 ## 2. Ask to add it
 
-1. Find the full identifier of the commit to publish, with `git rev-parse HEAD`.
-2. Fork this repository and add your plugin at the end of `plugins.yaml`:
+1. In the repository of your plugin, run `tools/propose.sh`. It says what is missing, or prints the lines to add.
+2. Fork this repository and add these lines at the end of `plugins.yaml`:
 
    ```yaml
    plugins:
@@ -30,7 +30,7 @@ Choose a name that no other plugin has. It never changes afterwards.
            commit: "3f1c0de5b7a94e2286d0c1f8a97b3e5d4c6f7081"
    ```
 
-   Keep the quotes: without them, YAML reads some commits as numbers.
+   Without the script, `git rev-parse HEAD` gives the commit. Keep the quotes: without them, YAML reads some commits as numbers.
 3. Run `./test.sh`, which needs [uv](https://docs.astral.sh/uv/).
 4. Open a pull request, with one plugin and a title such as `feat: add hello 0.1.0`. Its form asks for what the review needs.
 
@@ -68,7 +68,7 @@ The portal shows your plugin as **Community**, and the official ones as **Offici
 
 ## Publish a new version
 
-Change the version in `plugin.yaml`, then open a pull request that adds the new version above the others, with its commit. The review reads what changed since the last one. Nobody is updated without asking for it.
+Change the version in `plugin.yaml` and in `handler.lua`, then open a pull request that adds the new version above the others, with its commit. The review reads what changed since the last one. Nobody is updated without asking for it.
 
 A published version never changes and never leaves the list.
 
