@@ -1,0 +1,8 @@
+plugins:
+  - name: hello
+    repository: https://github.com/example/soaig-plugin-hello
+    path: plugin
+    license: MIT
+    versions:
+      - version: 0.1.0
+        commit: v0.1.0

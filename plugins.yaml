@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=plugins.schema.json
+# The plugins of the marketplace. CONTRIBUTING.md explains how to add one.
+plugins: []

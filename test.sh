@@ -1,18 +1,24 @@
 #!/bin/sh
-# Checks the catalog, then the schema itself: it must accept the catalogs of
+# Checks the two catalogs, then their schemas: they must accept the files of
 # tests/accepted and refuse the ones of tests/refused.
 set -eu
 cd "$(dirname "$0")"
 
+# People write YAML, the publication writes JSON: each has its schema.
 valid() {
-  uvx --quiet check-jsonschema@0.40.0 --schemafile marketplace.schema.json "$1"
+  case "$1" in
+    *.yaml) schema=plugins.schema.json ;;
+    *) schema=marketplace.schema.json ;;
+  esac
+  uvx --quiet check-jsonschema@0.40.0 --schemafile "$schema" "$1"
 }
 
+valid plugins.yaml
 valid marketplace.json
-for catalog in tests/accepted/*.json; do
+for catalog in tests/accepted/*; do
   valid "$catalog" > /dev/null || { echo "FAILED: $catalog is refused" >&2; exit 1; }
 done
-for catalog in tests/refused/*.json; do
+for catalog in tests/refused/*; do
   if valid "$catalog" > /dev/null; then
     echo "FAILED: $catalog is accepted" >&2
     exit 1
