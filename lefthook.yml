@@ -1,0 +1,27 @@
+# Git hooks, installed by `lefthook install`. CI runs the same checks. A tool
+# that is not on the machine is skipped here, and CI has the last word.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+      skip:
+        - run: "! command -v gitleaks"
+    - name: shell lint
+      glob: "*.sh"
+      run: shellcheck -x {staged_files}
+      skip:
+        - run: "! command -v shellcheck"
+
+commit-msg:
+  jobs:
+    - name: conventional commit
+      run: tools/check-commit-message.sh {1}
+
+pre-push:
+  jobs:
+    - name: catalog
+      run: ./test.sh
+      skip:
+        - run: "! command -v uvx"

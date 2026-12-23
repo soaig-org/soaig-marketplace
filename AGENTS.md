@@ -1,0 +1,36 @@
+# Soaig marketplace, instructions for coding agents
+
+The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A plugin runs inside the gateway and sees all the traffic: what this repository lists is trusted by every installation.
+
+## Structure
+
+| File | Role |
+| --- | --- |
+| `marketplace.json` | The catalog: plugins, versions, packages and their signatures |
+| `marketplace.schema.json` | JSON Schema of the catalog |
+| `docs/format.md` | Contract with soaig-core: packages, catalog and signature |
+| `tests/` | Catalogs that the schema must accept or refuse |
+
+## Commands
+
+```bash
+./test.sh                 # needs uv
+```
+
+## Rules of this repository
+
+- A published version never changes. A fix is a new version, and a dangerous one gets `withdrawn`.
+- The format changes in `docs/format.md`, in the schema and in soaig-core together.
+- A rule of the schema has a catalog in `tests/refused/` that breaks it.
+
+## Rules of every Soaig repository
+
+- **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `type: subject` or `type(scope): subject`, 72 characters at most. Types: feat, fix, docs, test, refactor, perf, build, ci, chore. One subject for each commit.
+- **Branches**: `main` only changes through a pull request whose checks pass. Never force push to it.
+- **Hooks**: run `lefthook install` once. Do not bypass them with `--no-verify`.
+- **Clean code**: small functions with one purpose, names that explain, no dead code. A comment says why, not what.
+- **Tests** come with the code, and a bug fix comes with a test that fails without it.
+- **Minimalism**: prefer less code, and add a dependency only when there is no reasonable way without it.
+- **Security**: never commit a secret, not even for tests. Certificates and development tokens are generated on the machine, and [gitleaks](https://github.com/gitleaks/gitleaks) checks every commit. GitHub Actions are pinned by commit SHA, with the smallest permissions.
+- **Documentation** is in simple English, changes with the code, and never announces what does not exist or a number that was not measured.
+- **License**: Apache 2.0. Do not add code under an incompatible one.
