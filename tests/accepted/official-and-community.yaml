@@ -1,0 +1,18 @@
+plugins:
+  - name: geoip
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/geoip
+    license: Apache-2.0
+    versions:
+      - version: 1.0.0
+        commit: "1111111111111111111111111111111111111111"
+  - name: hello
+    repository: https://github.com/example/soaig-plugin-hello
+    path: plugin
+    license: MIT
+    versions:
+      - version: 0.2.0
+        commit: "2222222222222222222222222222222222222222"
+      - version: 0.1.0
+        commit: "3333333333333333333333333333333333333333"
+        withdrawn: It lets some requests pass.

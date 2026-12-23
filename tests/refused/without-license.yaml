@@ -1,0 +1,7 @@
+plugins:
+  - name: hello
+    repository: https://github.com/example/soaig-plugin-hello
+    path: plugin
+    versions:
+      - version: 0.1.0
+        commit: "2222222222222222222222222222222222222222"

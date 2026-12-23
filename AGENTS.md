@@ -6,10 +6,12 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A pl
 
 | File | Role |
 | --- | --- |
-| `marketplace.json` | The catalog: plugins, versions, packages and their signatures |
-| `marketplace.schema.json` | JSON Schema of the catalog |
+| `plugins.yaml` | The plugins and their versions, official and community. People write it |
+| `marketplace.json` | The catalog that Soaig reads: packages and signatures. The publication writes it |
+| `plugins.schema.json`, `marketplace.schema.json` | JSON Schemas of the two |
+| `CONTRIBUTING.md` | How to add a plugin, and what the review refuses |
 | `docs/format.md` | Contract with soaig-core: packages, catalog and signature |
-| `tests/` | Catalogs that the schema must accept or refuse |
+| `tests/` | Catalogs that the schemas must accept or refuse |
 
 ## Commands
 
@@ -20,8 +22,8 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A pl
 ## Rules of this repository
 
 - A published version never changes. A fix is a new version, and a dangerous one gets `withdrawn`.
-- The format changes in `docs/format.md`, in the schema and in soaig-core together.
-- A rule of the schema has a catalog in `tests/refused/` that breaks it.
+- The format changes in `docs/format.md`, in the schemas and in soaig-core together.
+- A rule of a schema has a catalog in `tests/refused/` that breaks it.
 
 ## Rules of every Soaig repository
 

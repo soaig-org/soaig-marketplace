@@ -19,7 +19,18 @@ A plugin without compiled code has one package, for the platform `any`. Otherwis
 
 ## Catalog
 
-[`marketplace.json`](../marketplace.json) lists the plugins and their versions. [`marketplace.schema.json`](../marketplace.schema.json) describes each field.
+There are two files, because people and Soaig do not need the same things.
+
+| File | Who writes it | Content |
+| --- | --- | --- |
+| [`plugins.yaml`](../plugins.yaml) | The authors, with a pull request | Repository and license of each plugin, commit of each version |
+| [`marketplace.json`](../marketplace.json) | The publication | The same, with the summary, the category and the author from `plugin.yaml`, and the packages |
+
+Soaig only reads the second one. Their schemas, [`plugins.schema.json`](../plugins.schema.json) and [`marketplace.schema.json`](../marketplace.schema.json), describe each field.
+
+The official plugins and those of the community have the same format. The owner of `repository` tells them apart: `soaig-org` for the official ones. Whatever shows or installs another one displays this warning:
+
+> This plugin comes from a third party. Soaig is not responsible for its code, which sees all the traffic of the gateway. Install it only if you trust its author.
 
 - `commit` is the source of a version. A tag can move, a commit cannot.
 - `sha256` is what is installed. The commit is not enough: a compiled program is not in Git, and GitHub can compress an archive of the source in another way.
@@ -41,3 +52,5 @@ soaig-plugin/v1
 It ties the content to a name, a version and a platform: nobody can present one plugin as another, or an old version as a new one.
 
 The control plane checks the signature, and each gateway checks it again. A plugin runs inside the gateway and sees all the traffic, so a stolen control plane must not be enough to run code there.
+
+The marketplace has two keys, one for the official plugins and one for those of the community. A gateway trusts the first one only, until its operator adds the second one.
