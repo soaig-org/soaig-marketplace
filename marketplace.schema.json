@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soaig.org/schemas/v1/marketplace.json",
+  "title": "Catalog of a Soaig marketplace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "plugins"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "soaig-marketplace/v1" },
+    "plugins": { "type": "array", "items": { "$ref": "#/$defs/plugin" } }
+  },
+  "$defs": {
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "summary", "category", "author", "license", "repository", "versions"],
+      "properties": {
+        "name": { "description": "The same as in plugin.yaml.", "type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1 },
+        "author": { "type": "string", "minLength": 1 },
+        "license": { "description": "SPDX identifier.", "type": "string", "minLength": 1 },
+        "repository": {
+          "description": "Where the source is.",
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+        },
+        "versions": { "description": "The newest first.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/version" } }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "soaig", "commit", "path", "packages"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+        "soaig": { "description": "Versions of Soaig that it supports, such as \">=0.5.0 <1.0.0\".", "type": "string", "minLength": 1 },
+        "commit": { "description": "Commit of the repository that it is built from.", "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "path": {
+          "description": "Folder of the plugin in the repository.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+        },
+        "withdrawn": { "description": "Why nobody should use this version any more.", "type": "string", "minLength": 1 },
+        "packages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/package" } }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "url", "size", "sha256", "signature"],
+      "properties": {
+        "platform": { "description": "\"any\" when nothing is compiled.", "enum": ["any", "linux/amd64", "linux/arm64"] },
+        "url": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+/releases/download/[^/]+/[^/]+\\.tar\\.gz$" },
+        "size": { "description": "In bytes.", "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signature": { "description": "Ed25519, in base64. See docs/format.md.", "type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$" }
+      }
+    }
+  }
+}

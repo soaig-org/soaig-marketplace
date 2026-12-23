@@ -1,0 +1,53 @@
+{
+  "format": "soaig-marketplace/v1",
+  "plugins": [
+    {
+      "name": "hello",
+      "summary": "Adds a greeting to every response.",
+      "category": "traffic",
+      "author": "Example",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/example/hello",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "soaig": ">=0.5.0 <1.0.0",
+          "commit": "1111111111111111111111111111111111111111",
+          "path": "plugin",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/example/hello/releases/download/v0.1.0/hello-0.1.0-linux-amd64.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/example/hello/releases/download/v0.1.0/hello-0.1.0-linux-arm64.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.5.0 <1.0.0",
+          "commit": "2222222222222222222222222222222222222222",
+          "path": "plugin",
+          "withdrawn": "It lets some requests pass.",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/example/hello/releases/download/v0.1.0/hello-0.1.0-any.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

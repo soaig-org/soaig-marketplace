@@ -1,0 +1,30 @@
+{
+  "format": "soaig-marketplace/v1",
+  "plugins": [
+    {
+      "name": "hello",
+      "summary": "Adds a greeting to every response.",
+      "category": "traffic",
+      "author": "Example",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/example/hello",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "soaig": ">=0.5.0 <1.0.0",
+          "commit": "1111111111111111111111111111111111111111",
+          "path": "plugin",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://example.com/hello.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
