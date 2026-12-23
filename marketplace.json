@@ -1,0 +1,5 @@
+{
+  "$schema": "./marketplace.schema.json",
+  "format": "soaig-marketplace/v1",
+  "plugins": []
+}
