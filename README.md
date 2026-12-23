@@ -13,11 +13,16 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), so t
 
 | File | Role |
 | --- | --- |
-| [`marketplace.json`](marketplace.json) | The catalog |
-| [`marketplace.schema.json`](marketplace.schema.json) | JSON Schema of the catalog |
+| [`plugins.yaml`](plugins.yaml) | The plugins, official and community, each with its repository and its commits |
+| [`marketplace.json`](marketplace.json) | The catalog that Soaig reads, with the packages |
+| [`plugins.schema.json`](plugins.schema.json), [`marketplace.schema.json`](marketplace.schema.json) | JSON Schemas of the two |
 | [`docs/format.md`](docs/format.md) | Format of the packages, and how they are signed |
 
-To write a plugin, start from [soaig-plugin-template](https://github.com/soaig-org/soaig-plugin-template).
+## Add your plugin
+
+The marketplace opens to the plugins of the community with Soaig 1.0. [The guide](CONTRIBUTING.md) describes each step, from [soaig-plugin-template](https://github.com/soaig-org/soaig-plugin-template) to the publication.
+
+Soaig is not responsible for the code of the plugins of third parties. A plugin sees all the traffic of the gateway: install one only if you trust its author.
 
 ## Check a change
 
