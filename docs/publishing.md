@@ -2,7 +2,7 @@
 
 For the maintainers.
 
-1. Merge the pull request that adds a version to `plugins.yaml`. The workflow **Publish** starts, and waits for an approval.
+1. Merge the pull request that adds a version to `plugins.yaml`. The workflow **Publish** starts. It compiles the plugins that have a `build`, for each platform and without the key, then waits for an approval.
 2. Approve it. It packs the new versions from their commits, signs them, and creates one release for each, named after the plugin and the version.
 3. Each release also holds `marketplace.json`, the catalog with the new versions. Open a pull request that puts it in place of the one of this repository. Soaig sees the new versions once it is merged.
 

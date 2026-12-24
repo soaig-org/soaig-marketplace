@@ -15,6 +15,8 @@ A package is a `.tar.gz` archive with one folder, named after the plugin.
 
 The archive holds regular files and folders only. Soaig refuses links, absolute paths and paths with `..`.
 
+A plugin that needs a program has an executable file `engine`, which Soaig starts with a Unix socket as its argument, from the version 0.7.0. The texts of the licenses of what is linked in the program are in the package.
+
 A plugin without compiled code has one package, for the platform `any`. Otherwise it has one for each architecture, `linux/amd64` and `linux/arm64`. The image of the gateway is an Alpine Linux: programs are linked with musl, or static.
 
 ## Catalog

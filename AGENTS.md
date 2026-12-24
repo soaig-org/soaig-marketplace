@@ -19,13 +19,14 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A pl
 
 ```bash
 ./test.sh                 # needs uv
-tests/catalog.sh          # needs uv, openssl and soaigctl
+tests/catalog.sh          # needs uv, openssl, docker and soaigctl
 ```
 
 ## Rules of this repository
 
 - A published version never changes. A fix is a new version, and a dangerous one gets `withdrawn`.
 - The format changes in `docs/format.md`, in the schemas and in soaig-core together.
+- What runs the code of a plugin, `catalog.py compile`, never runs next to the private key.
 - The private key only lives in the environment `release`. See `docs/publishing.md`.
 - A rule of a schema has a catalog in `tests/refused/` that breaks it.
 

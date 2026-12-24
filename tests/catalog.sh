@@ -1,6 +1,6 @@
 #!/bin/sh
 # Publishes a plugin from a repository of its own with a throwaway key, then tries
-# what catalog.py must refuse. Needs uv, openssl and soaigctl.
+# what catalog.py must refuse. Needs uv, openssl, docker and soaigctl.
 set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
@@ -13,6 +13,9 @@ plugin() { # VERSION: commits it, and prints the commit
   mkdir -p "$work/source/plugin"
   printf 'name: hello\nversion: %s\nauthor: Someone\nsummary: Greets.\ncategory: traffic\nsoaig: ">=0.6.0"\n' "$1" > "$work/source/plugin/plugin.yaml"
   echo '{}' > "$work/source/plugin/schema.json"
+  printf 'FROM scratch AS package\nCOPY plugin /\nCOPY program /bin/\n' > "$work/source/Dockerfile"
+  echo 'a program' > "$work/source/program"
+  chmod +x "$work/source/program"
   git -C "$work/source" add .
   git -C "$work/source" -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit --quiet --message "$1"
   git -C "$work/source" rev-parse HEAD
@@ -28,7 +31,7 @@ list() { # VERSION COMMIT...
 
 build() {
   rm -rf "$work/new"
-  tools/catalog.py build --owner "${owner:-}" --key "$work/key.pem" --plugins "$work/plugins.yaml" --catalog "$work/marketplace.json" --output "$work/new"
+  tools/catalog.py build --compiled "$work/compiled" --owner "${owner:-}" --key "$work/key.pem" --plugins "$work/plugins.yaml" --catalog "$work/marketplace.json" --output "$work/new"
 }
 
 refuses() { # TEXT COMMAND...
@@ -74,6 +77,28 @@ build
 [ "$(ls "$work/new")" = "hello-0.2.0
 marketplace.json" ] || { echo "FAILED: a published version is built again" >&2; exit 1; }
 echo "ok: only the new version is built"
+
+with_program() {
+  list "$@" | sed 's/^    path: plugin$/&\n    build: { file: Dockerfile, target: package }/'
+}
+compile() {
+  tools/catalog.py compile --platform "$1" --plugins "$work/plugins.yaml" --catalog "$work/marketplace.json" --output "$work/compiled" 2> "$work/compile.log" ||
+    { cat "$work/compile.log" >&2; exit 1; }
+}
+with_program 0.2.0 "$second" 0.1.0 "$first" > "$work/plugins.yaml"
+compile linux/amd64
+refuses "hello-0.2.0: not compiled for linux/arm64" build
+compile linux/arm64
+[ "$(ls "$work/compiled")" = "hello-0.2.0-linux-amd64.tar
+hello-0.2.0-linux-arm64.tar" ] || { echo "FAILED: a published version is compiled again" >&2; exit 1; }
+build
+for platform in amd64 arm64; do
+  tar -tvzf "$work/new/hello-0.2.0/hello-0.2.0-linux-$platform.tar.gz" | grep -q '^-rwxr-xr-x.* hello/bin/program$' ||
+    { echo "FAILED: the package for $platform has no program" >&2; exit 1; }
+done
+echo "ok: a plugin with a program has a package for each platform"
+with_program 0.3.0 "$second" 0.1.0 "$first" > "$work/plugins.yaml"
+refuses "plugin.yaml has the version 0.2.0" build
 
 owner=https://github.com/soaig-org/
 refuses "this key does not sign the plugins of others: hello" build

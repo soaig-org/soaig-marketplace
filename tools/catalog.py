@@ -5,6 +5,7 @@
 # ///
 """Makes marketplace.json from plugins.yaml, and checks what it lists.
 
+catalog.py compile --platform NAME --output DIR   builds the programs of the new versions
 catalog.py build --key FILE --output DIR   packs the versions that are not published yet
 catalog.py verify --key FILE               downloads each package, and checks its signature
 """
@@ -15,6 +16,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tarfile
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -24,6 +26,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 RELEASES = "https://github.com/soaig-org/soaig-marketplace/releases/download"
+PLATFORMS = ("linux/amd64", "linux/arm64")
 
 
 class Refused(Exception):
@@ -41,21 +44,61 @@ def fetch(repository, commit, folder):
     git(folder, "checkout", "--quiet", "FETCH_HEAD")
 
 
-def pack(source, release, key, output):
+def pack(source, release, platform, key, output):
     """Makes the signed archive of a plugin. Returns its entry in the catalog."""
     folder = output / release
-    folder.mkdir(parents=True)
-    command = ["soaigctl", "plugin", "pack", "--key", key, "--url", f"{RELEASES}/{release}", "--output", folder, source]
+    folder.mkdir(parents=True, exist_ok=True)
+    command = ["soaigctl", "plugin", "pack", "--key", key, "--platform", platform]
+    command += ["--url", f"{RELEASES}/{release}", "--output", folder, source]
     return json.loads(subprocess.run(command, check=True, capture_output=True, text=True).stdout)
 
 
-def publish(plugin, version, key, output):
+def archive_of(release, platform):
+    """Name of the archive that compile writes, with the folder of a plugin for a platform."""
+    return f"{release}-{platform.replace('/', '-')}.tar"
+
+
+def compile_new(plugins, catalog, platform, output):
+    """Builds the plugins that have a program, for the versions that are not published yet.
+    It runs the code of the plugin: never give it the key."""
+    published = {(p["name"], v["version"]) for p in catalog["plugins"] for v in p["versions"]}
+    output.mkdir(parents=True, exist_ok=True)
+    for plugin in plugins:
+        for version in plugin["versions"]:
+            if "build" not in plugin or (plugin["name"], version["version"]) in published:
+                continue
+            archive = output / archive_of(f"{plugin['name']}-{version['version']}", platform)
+            with tempfile.TemporaryDirectory() as source:
+                fetch(plugin["repository"], version["commit"], source)
+                command = ["docker", "buildx", "build", "--platform", platform, "--file", Path(source, plugin["build"]["file"])]
+                command += ["--target", plugin["build"]["target"], "--output", f"type=tar,dest={archive}", source]
+                subprocess.run(command, check=True)
+
+
+def pack_compiled(manifest, release, key, compiled, output):
+    """Makes one package for each platform, from what compile wrote."""
+    packages = []
+    for platform in PLATFORMS:
+        archive = compiled / archive_of(release, platform)
+        if not archive.is_file():
+            raise Refused(f"{release}: not compiled for {platform}")
+        with tempfile.TemporaryDirectory() as folder, tarfile.open(archive) as content:
+            content.extractall(folder, filter="data")
+            if (Path(folder) / "plugin.yaml").read_text() != manifest:
+                raise Refused(f"{release}: the plugin.yaml for {platform} is not the one of the commit")
+            packages.append(pack(folder, release, platform, key, output))
+    return packages
+
+
+def publish(plugin, version, key, compiled, output):
     """Builds a version. Returns what plugin.yaml says of the plugin, and the version."""
     label = f"{plugin['name']} {version['version']}"
+    release = f"{plugin['name']}-{version['version']}"
     with tempfile.TemporaryDirectory() as source:
         fetch(plugin["repository"], version["commit"], source)
         folder = Path(source, plugin["path"])
-        manifest = yaml.safe_load((folder / "plugin.yaml").read_text())
+        text = (folder / "plugin.yaml").read_text()
+        manifest = yaml.safe_load(text)
         for field in ("name", "version"):
             declared = plugin["name"] if field == "name" else version["version"]
             if str(manifest.get(field)) != declared:
@@ -63,18 +106,21 @@ def publish(plugin, version, key, output):
         missing = [field for field in ("summary", "category", "author", "soaig") if not manifest.get(field)]
         if missing:
             raise Refused(f"{label}: plugin.yaml has no {', '.join(missing)}")
-        package = pack(folder, f"{plugin['name']}-{version['version']}", key, output)
+        if "build" in plugin:
+            packages = pack_compiled(text, release, key, compiled, output)
+        else:
+            packages = [pack(folder, release, "any", key, output)]
     entry = {
         "version": version["version"],
         "soaig": manifest["soaig"],
         "commit": version["commit"],
         "path": plugin["path"],
-        "packages": [package],
+        "packages": packages,
     }
     return manifest, entry
 
 
-def build(plugins, catalog, key, output):
+def build(plugins, catalog, key, compiled, output):
     """Returns the catalog with every version of plugins.yaml."""
     published = {plugin["name"]: plugin for plugin in catalog["plugins"]}
     names = [plugin["name"] for plugin in plugins]
@@ -84,11 +130,11 @@ def build(plugins, catalog, key, output):
     gone = published.keys() - set(names)
     if gone:
         raise Refused(f"a published plugin never leaves the list: {', '.join(sorted(gone))}")
-    result = [merge(plugin, published.get(plugin["name"]), key, output) for plugin in plugins]
+    result = [merge(plugin, published.get(plugin["name"]), key, compiled, output) for plugin in plugins]
     return catalog | {"plugins": sorted(result, key=lambda plugin: plugin["name"])}
 
 
-def merge(plugin, published, key, output):
+def merge(plugin, published, key, compiled, output):
     """Returns the entry of a plugin: a published version stays as it is."""
     known = {version["version"]: version for version in published["versions"]} if published else {}
     gone = known.keys() - {version["version"] for version in plugin["versions"]}
@@ -98,7 +144,7 @@ def merge(plugin, published, key, output):
     for index, version in enumerate(plugin["versions"]):
         entry = known.get(version["version"])
         if entry is None:
-            manifest, entry = publish(plugin, version, key, output)
+            manifest, entry = publish(plugin, version, key, compiled, output)
             if index == 0:
                 about = manifest
         elif entry["commit"] != version["commit"]:
@@ -139,13 +185,18 @@ def verify(catalog, key):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "verify"):
+    for name in ("compile", "build", "verify"):
         command = commands.add_parser(name)
-        command.add_argument("--key", type=Path, required=True)
+        if name == "compile":
+            command.add_argument("--platform", choices=PLATFORMS, required=True)
+        else:
+            command.add_argument("--key", type=Path, required=True)
         command.add_argument("--plugins", type=Path, default="plugins.yaml")
         command.add_argument("--catalog", type=Path, default="marketplace.json")
-        if name == "build":
+        if name != "verify":
             command.add_argument("--output", type=Path, required=True)
+        if name == "build":
+            command.add_argument("--compiled", type=Path, default="compiled", help="folder that compile wrote")
             command.add_argument("--owner", default="", help="start of the addresses that this key may sign")
     options = parser.parse_args()
     catalog = json.loads(options.catalog.read_text())
@@ -154,10 +205,13 @@ def main():
             verify(catalog, load_pem_public_key(options.key.read_bytes()))
             return
         plugins = yaml.safe_load(options.plugins.read_text())["plugins"]
+        if options.command == "compile":
+            compile_new(plugins, catalog, options.platform, options.output.resolve())
+            return
         strangers = [plugin["name"] for plugin in plugins if not plugin["repository"].startswith(options.owner)]
         if strangers:
             raise Refused(f"this key does not sign the plugins of others: {', '.join(strangers)}")
-        result = build(plugins, catalog, options.key.resolve(), options.output.resolve())
+        result = build(plugins, catalog, options.key.resolve(), options.compiled, options.output.resolve())
     except Refused as error:
         sys.exit(f"refused: {error}")
     options.output.mkdir(parents=True, exist_ok=True)

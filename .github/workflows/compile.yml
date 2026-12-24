@@ -1,0 +1,40 @@
+# Builds the programs of the new versions, one job for each platform. It runs the code of
+# the plugins: it has no secret, and the key signs in another job.
+name: Compile
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  compile:
+    strategy:
+      matrix:
+        include:
+          - platform: linux/amd64
+            name: compiled-amd64
+            runner: ubuntu-24.04
+          - platform: linux/arm64
+            name: compiled-arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: tools/catalog.py compile --platform "$PLATFORM" --output compiled
+        env:
+          PLATFORM: ${{ matrix.platform }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: compiled/*.tar
+          if-no-files-found: ignore
+          retention-days: 7

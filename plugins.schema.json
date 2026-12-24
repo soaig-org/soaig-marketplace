@@ -25,6 +25,20 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
         },
+        "build": {
+          "description": "For a plugin that has a program: what makes its folder in the repository.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "target"],
+          "properties": {
+            "file": {
+              "description": "Dockerfile. It runs from the root of the repository.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+            },
+            "target": { "description": "Stage that only holds the folder of the plugin.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+          }
+        },
         "license": { "description": "SPDX identifier.", "type": "string", "minLength": 1 },
         "versions": { "description": "The newest first.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/version" } }
       }

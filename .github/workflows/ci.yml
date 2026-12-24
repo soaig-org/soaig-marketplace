@@ -33,7 +33,13 @@ jobs:
       - name: Shell scripts
         run: shellcheck test.sh tools/*.sh tests/*.sh
 
+  compile:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/compile.yml
+
   test:
+    needs: compile
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -48,6 +54,11 @@ jobs:
       - run: tests/catalog.sh
       - name: Check the published packages
         run: tools/catalog.py verify --key keys/official.pub
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: compiled-*
+          path: compiled
+          merge-multiple: true
       # Nobody trusts this key: it only shows that each new version can be packed.
       - name: Pack the new versions
         run: |
