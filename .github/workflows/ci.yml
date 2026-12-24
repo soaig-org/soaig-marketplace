@@ -46,6 +46,8 @@ jobs:
       - run: ./test.sh
       - run: tools/install-soaigctl.sh /usr/local/bin
       - run: tests/catalog.sh
+      - name: Check the published packages
+        run: tools/catalog.py verify --key keys/official.pub
       # Nobody trusts this key: it only shows that each new version can be packed.
       - name: Pack the new versions
         run: |
