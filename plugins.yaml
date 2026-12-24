@@ -1,3 +1,94 @@
 # yaml-language-server: $schema=plugins.schema.json
 # The plugins of the marketplace. CONTRIBUTING.md explains how to add one.
-plugins: []
+plugins:
+  - name: agent-guard
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/agent-guard
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: ban
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/ban
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: connection-limiting
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/connection-limiting
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: fluent-bit
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/fluent-bit
+    license: Apache-2.0
+    versions:
+      - version: 0.3.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: llm-cache
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/llm-cache
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: llm-proxy
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/llm-proxy
+    license: Apache-2.0
+    versions:
+      - version: 0.2.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: mcp
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/mcp
+    license: Apache-2.0
+    versions:
+      - version: 0.1.2
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: mock
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/mock
+    license: Apache-2.0
+    versions:
+      - version: 0.1.2
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: opentelemetry
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/opentelemetry
+    license: Apache-2.0
+    versions:
+      - version: 0.3.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: pricing
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/pricing
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: response-cache
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/response-cache
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: token-budget
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/token-budget
+    license: Apache-2.0
+    versions:
+      - version: 0.2.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+  - name: upstream-auth
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/upstream-auth
+    license: Apache-2.0
+    versions:
+      - version: 0.1.1
+        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"

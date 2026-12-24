@@ -9,7 +9,7 @@
 
 The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), so that a gateway only holds the ones it needs.
 
-**In preparation.** The catalog is empty, and no version of Soaig reads it yet. Today, the official plugins are in the image of the gateway.
+**In preparation.** The first official plugins need Soaig 0.6.0, which is not released yet. They are still in the image of the gateway too.
 
 | File | Role |
 | --- | --- |
