@@ -1,0 +1,92 @@
+#!/bin/sh
+# Publishes a plugin from a repository of its own with a throwaway key, then tries
+# what catalog.py must refuse. Needs uv, openssl and soaigctl.
+set -eu
+cd "$(dirname "$0")/.."
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+openssl genpkey -algorithm ed25519 -out "$work/key.pem"
+openssl pkey -in "$work/key.pem" -pubout -out "$work/key.pub"
+
+plugin() { # VERSION: commits it, and prints the commit
+  mkdir -p "$work/source/plugin"
+  printf 'name: hello\nversion: %s\nauthor: Someone\nsummary: Greets.\ncategory: traffic\nsoaig: ">=0.6.0"\n' "$1" > "$work/source/plugin/plugin.yaml"
+  echo '{}' > "$work/source/plugin/schema.json"
+  git -C "$work/source" add .
+  git -C "$work/source" -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit --quiet --message "$1"
+  git -C "$work/source" rev-parse HEAD
+}
+
+list() { # VERSION COMMIT...
+  printf 'plugins:\n  - name: hello\n    repository: %s\n    path: plugin\n    license: MIT\n    versions:\n' "$work/source"
+  while [ $# -gt 0 ]; do
+    printf '      - version: %s\n        commit: "%s"\n' "$1" "$2"
+    shift 2
+  done
+}
+
+build() {
+  rm -rf "$work/new"
+  tools/catalog.py build --owner "${owner:-}" --key "$work/key.pem" --plugins "$work/plugins.yaml" --catalog "$work/marketplace.json" --output "$work/new"
+}
+
+refuses() { # TEXT COMMAND...
+  text=$1
+  shift
+  if output=$("$@" 2>&1); then
+    echo "FAILED: accepted instead of: $text" >&2
+    exit 1
+  fi
+  case "$output" in
+    *"$text"*) echo "ok: refused, $text" ;;
+    *) echo "FAILED: '$output' instead of '$text'" >&2; exit 1 ;;
+  esac
+}
+
+verify() {
+  tools/catalog.py verify --key "$work/key.pub" --catalog "$1"
+}
+
+git init --quiet "$work/source"
+first=$(plugin 0.1.0)
+second=$(plugin 0.2.0)
+cp tests/empty.json "$work/marketplace.json"
+
+echo "plugins: []" > "$work/plugins.yaml"
+build
+[ "$(ls "$work/new")" = marketplace.json ] || { echo "FAILED: an empty list makes packages" >&2; exit 1; }
+echo "ok: an empty list has no package"
+
+list 0.1.0 "$first" > "$work/plugins.yaml"
+build
+# The packages are not on GitHub: verify reads them where build wrote them.
+sed "s#https://github.com/soaig-org/soaig-marketplace/releases/download#file://$work/new#" "$work/new/marketplace.json" > "$work/local.json"
+verify "$work/local.json"
+sed 's/"name": "hello"/"name": "other"/' "$work/local.json" > "$work/renamed.json"
+refuses "the signature is not valid" verify "$work/renamed.json"
+sed 's/"size": /"size": 1/' "$work/local.json" > "$work/resized.json"
+refuses "not the one of the catalog" verify "$work/resized.json"
+cp "$work/new/marketplace.json" "$work/marketplace.json"
+
+list 0.2.0 "$second" 0.1.0 "$first" > "$work/plugins.yaml"
+build
+[ "$(ls "$work/new")" = "hello-0.2.0
+marketplace.json" ] || { echo "FAILED: a published version is built again" >&2; exit 1; }
+echo "ok: only the new version is built"
+
+owner=https://github.com/soaig-org/
+refuses "this key does not sign the plugins of others: hello" build
+owner=
+
+list 0.2.0 "$second" > "$work/plugins.yaml"
+refuses "a published version never leaves the list" build
+list 0.1.0 "$second" > "$work/plugins.yaml"
+refuses "a published version never changes" build
+list 0.3.0 "$second" 0.1.0 "$first" > "$work/plugins.yaml"
+refuses "plugin.yaml has the version 0.2.0" build
+echo "plugins: []" > "$work/plugins.yaml"
+refuses "a published plugin never leaves the list" build
+list 0.1.0 "$first" > "$work/plugins.yaml"
+list 0.1.0 "$first" | sed 1d >> "$work/plugins.yaml"
+refuses "listed twice: hello" build
