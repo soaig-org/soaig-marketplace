@@ -1,5 +1,356 @@
 {
   "$schema": "./marketplace.schema.json",
   "format": "soaig-marketplace/v1",
-  "plugins": []
+  "plugins": [
+    {
+      "name": "agent-guard",
+      "summary": "Stops an AI agent that loops, or whose session is too long.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/agent-guard",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/agent-guard-0.1.1/agent-guard-0.1.1-any.tar.gz",
+              "size": 3062,
+              "sha256": "8abfd6b39da706826e56a80dcc6c7a070a1cd3c205dcb8feab7edd1ec0b23452",
+              "signature": "9EgIk30jSpOJH2Z1QBChDyfcDQlYRcsOQA8EeIXLWixJ45nHXEe+GJ2z5J25iXv9Glg49YN0z3hg1z+LetcJBw=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ban",
+      "summary": "Refuses for a while the addresses that attack, or pass their limits, again and again.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/ban",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/ban-0.1.1/ban-0.1.1-any.tar.gz",
+              "size": 7081,
+              "sha256": "4380e0953a376ef35094fab2fc2a666ca03be04fe5207f1f6cff34c36e8641c9",
+              "signature": "ZOoI0l22M9TvUpLbj06OI7Cpu/4za7aDxnPCbH3kRzpoecRFQtQ+2sKE9dNN349yEOUB0x5s3P392GovC3lWDg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "connection-limiting",
+      "summary": "Limits the requests that one address has in progress at the same time.",
+      "category": "traffic",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/connection-limiting",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/connection-limiting-0.1.1/connection-limiting-0.1.1-any.tar.gz",
+              "size": 2440,
+              "sha256": "60d942dd757ad79cafdc10dff3025155c64169746337e476fa65129b438fddff",
+              "signature": "FbHPKmnXSoWtDnOtVLCFETDi2aeuZYwgkovgnj+YtiulNEY4quAacvCfm6UIDhqC5ZKisPjaPwK5pmwLitb0BQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fluent-bit",
+      "summary": "Sends each request and its response, with headers and bodies, to Fluent Bit.",
+      "category": "observability",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.3.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/fluent-bit",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/fluent-bit-0.3.1/fluent-bit-0.3.1-any.tar.gz",
+              "size": 3922,
+              "sha256": "b7db4d736b2015be5368bbad2d00d02dbead1bf26aab6a256eba42b18115e6bd",
+              "signature": "faiiI9Z6f/u2Zrut9WFCoshpyB5kp0/kxZxExYEzTb/b3E/y/973ELGfm8uvvvp3K+SKWA3YHJfETdFu7aJoCA=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "llm-cache",
+      "summary": "Gives again the answer of a model to a request that is exactly the same, without paying for it twice.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/llm-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-cache-0.1.1/llm-cache-0.1.1-any.tar.gz",
+              "size": 5038,
+              "sha256": "55ac4463a9322e0be1354ad60fac76e531cb0e35068fbe3d9f80343937b2992c",
+              "signature": "nQci6nnErHkXD5Zl1rALV1nLfNcFqrzhinrrz1PJRLKNyW6421jUdaDnG/mUS4x7sch05WWrWXjguh3QVtyNCQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "llm-proxy",
+      "summary": "Calls an LLM provider with the key of the gateway and counts the tokens.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/llm-proxy",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-proxy-0.2.1/llm-proxy-0.2.1-any.tar.gz",
+              "size": 12235,
+              "sha256": "5030ce81b038ee980915e0d8f45d9c692029234416bb64aba95ada069057c908",
+              "signature": "AY18wUue7PiL9Vucq18R1bmZHtC1Xq3pa8n/LH9jB58CAxN9ULrx1X1mqa9j21eSnA7nMA/nzYCIzQBNiJ9oCQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mcp",
+      "summary": "Offers the operations of an API as tools for AI agents, over MCP.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/mcp",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/mcp-0.1.2/mcp-0.1.2-any.tar.gz",
+              "size": 10879,
+              "sha256": "a58bc47bc2444e973c9f1eefac48eece2a5ea12b1e36994209f9c92e66113d6e",
+              "signature": "P5HYfwzvNeIADZeTEq2bihJqv4/ow6sx5Ao7Sz2CnmAt0J9ApSkgoULiezegrb8lSbTPWCrLbB2RV8rAqFR/Cg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mock",
+      "summary": "Answers with a fixed response, without calling the service.",
+      "category": "traffic",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/mock",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/mock-0.1.2/mock-0.1.2-any.tar.gz",
+              "size": 1307,
+              "sha256": "75573185fb3fa5fc372ffb8f0b1f2e43e6d46d21ad082407e3ace179acd5786a",
+              "signature": "87t2SvSMFvdB06F2Ft+PeVxdcxXDZR4Qfr6PYjceAgRBb9/tkoBPA4ur3SdapSXxhXN0M8KbyWsau4AA+z7TDg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opentelemetry",
+      "summary": "Sends traces to an OpenTelemetry collector.",
+      "category": "observability",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.3.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/opentelemetry",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/opentelemetry-0.3.1/opentelemetry-0.3.1-any.tar.gz",
+              "size": 2583,
+              "sha256": "3f624427a9a33ad8c2f3911fe4c02c402e621f0fa778df5ac9521055c15b0ade",
+              "signature": "OIbzWLGK5czJwNGhhnrSSEUpSSB8YwOQlmZeoDRgT9nAAkCHSKcKw++h+hq8i2I1U25pY2LeKjPo8d/tTFuLAA=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "summary": "Gives a price to each call, for a cost by month, consumer and service.",
+      "category": "traffic",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/pricing",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/pricing-0.1.1/pricing-0.1.1-any.tar.gz",
+              "size": 2011,
+              "sha256": "4c399d9b97e63e6fe8b8cc70d38cb76e2de12e4693cea511c08c428155022e2e",
+              "signature": "7zBdUDtJRmrYsiT0WN489rMshngFRc3b3Ur6bjLkpTqitIZhZ2w2HZqSCHhTsO8/uKzMYbG9vDZKUHNWWjAuDQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "response-cache",
+      "summary": "Keeps the answers of a service in memory and gives them again, without mixing the clients.",
+      "category": "traffic",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/response-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/response-cache-0.1.1/response-cache-0.1.1-any.tar.gz",
+              "size": 5856,
+              "sha256": "f33e9316dfc82201099803406e5840333be31dc971a243ae46bdc50ffcd7846a",
+              "signature": "hG9/PpfLMDTBIKFmy71EkEOCJwZKCzv2zsAbAgDjnUOv28nEswy8wkxGEnK9a6jyL1NN04WKMpqWNxVYmKOYBA=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "token-budget",
+      "summary": "Gives each consumer an amount of LLM tokens per day or per month.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/token-budget",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/token-budget-0.2.1/token-budget-0.2.1-any.tar.gz",
+              "size": 5113,
+              "sha256": "9bc58ee3f8072f1a9e4218647fd72eb94e894c7221e14163296a8f28dafbb7fe",
+              "signature": "QGyuNu/1e4xV9lHTnUhXGcNXwWtHvEvGz2VsqC1Ksvww7GjsRxJ7xkJBx5lqDCAp2AM9zJ9xnHacb4nP3+8YDg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "under-attack",
+      "summary": "Slows down or refuses the clients without a key, for the time of an attack.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/under-attack",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/under-attack-0.1.0/under-attack-0.1.0-any.tar.gz",
+              "size": 3911,
+              "sha256": "927632e12b4f8439d220dae067312f29a7bff0ca5006f667b695e193ac246a42",
+              "signature": "vWBLElUAP1GK/w7PwSfxKTuJClZRPAuYAbakHFaWltzYu43b74SYXDqqFW5TexzfABNcb/YARlr77SZKhJJYCw=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "upstream-auth",
+      "summary": "Calls a service with an account that stays in the gateway, by API token, password or OAuth 2.0.",
+      "category": "authentication",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
+          "path": "plugins/upstream-auth",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/upstream-auth-0.1.1/upstream-auth-0.1.1-any.tar.gz",
+              "size": 5461,
+              "sha256": "bba2436f776e5c0ee473cb394ea0721fecd7e508cf9953db3788e012dcb85ed4",
+              "signature": "eBLitrMhQwTHb6TUarV/JSBx1F1mvlNXyshD0XkU3wndVutHlATZI4k0Arc6lfLnxlruLgYyCEX9UmAvusIbCw=="
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
