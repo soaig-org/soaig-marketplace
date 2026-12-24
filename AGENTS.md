@@ -11,6 +11,7 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A pl
 | `plugins.schema.json`, `marketplace.schema.json` | JSON Schemas of the two |
 | `CONTRIBUTING.md` | How to add a plugin, and what the review refuses |
 | `docs/format.md` | Contract with soaig-core: packages, catalog and signature |
+| `keys/official.pub` | Public key of the official plugins. The gateways trust it |
 | `tools/catalog.py` | Packs, signs and checks the versions of `plugins.yaml` |
 | `tests/` | Catalogs that the schemas must accept or refuse, and the test of `catalog.py` |
 

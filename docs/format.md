@@ -1,6 +1,6 @@
 # Format of the packages and of the catalog
 
-This is the contract between the marketplace and Soaig. It is a draft: no version of Soaig reads it yet.
+This is the contract between the marketplace and Soaig. It is a draft, which `soaigctl` 0.5.0 reads.
 
 ## Package
 
