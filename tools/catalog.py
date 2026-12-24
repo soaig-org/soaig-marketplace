@@ -1,0 +1,168 @@
+#!/usr/bin/env -S uv run --locked --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["cryptography==46.0.3", "pyyaml==6.0.3"]
+# ///
+"""Makes marketplace.json from plugins.yaml, and checks what it lists.
+
+catalog.py build --key FILE --output DIR   packs the versions that are not published yet
+catalog.py verify --key FILE               downloads each package, and checks its signature
+"""
+
+import argparse
+import base64
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import yaml
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.serialization import load_pem_public_key
+
+RELEASES = "https://github.com/soaig-org/soaig-marketplace/releases/download"
+
+
+class Refused(Exception):
+    """A plugin that cannot be published, and why."""
+
+
+def git(folder, *args):
+    subprocess.run(["git", "-C", folder, *args], check=True, stdout=subprocess.DEVNULL)
+
+
+def fetch(repository, commit, folder):
+    """Puts one commit of a repository in a folder."""
+    git(folder, "init", "--quiet")
+    git(folder, "fetch", "--quiet", "--depth=1", repository, commit)
+    git(folder, "checkout", "--quiet", "FETCH_HEAD")
+
+
+def pack(source, release, key, output):
+    """Makes the signed archive of a plugin. Returns its entry in the catalog."""
+    folder = output / release
+    folder.mkdir(parents=True)
+    command = ["soaigctl", "plugin", "pack", "--key", key, "--url", f"{RELEASES}/{release}", "--output", folder, source]
+    return json.loads(subprocess.run(command, check=True, capture_output=True, text=True).stdout)
+
+
+def publish(plugin, version, key, output):
+    """Builds a version. Returns what plugin.yaml says of the plugin, and the version."""
+    label = f"{plugin['name']} {version['version']}"
+    with tempfile.TemporaryDirectory() as source:
+        fetch(plugin["repository"], version["commit"], source)
+        folder = Path(source, plugin["path"])
+        manifest = yaml.safe_load((folder / "plugin.yaml").read_text())
+        for field in ("name", "version"):
+            declared = plugin["name"] if field == "name" else version["version"]
+            if str(manifest.get(field)) != declared:
+                raise Refused(f"{label}: plugin.yaml has the {field} {manifest.get(field)}")
+        missing = [field for field in ("summary", "category", "author", "soaig") if not manifest.get(field)]
+        if missing:
+            raise Refused(f"{label}: plugin.yaml has no {', '.join(missing)}")
+        package = pack(folder, f"{plugin['name']}-{version['version']}", key, output)
+    entry = {
+        "version": version["version"],
+        "soaig": manifest["soaig"],
+        "commit": version["commit"],
+        "path": plugin["path"],
+        "packages": [package],
+    }
+    return manifest, entry
+
+
+def build(plugins, catalog, key, output):
+    """Returns the catalog with every version of plugins.yaml."""
+    published = {plugin["name"]: plugin for plugin in catalog["plugins"]}
+    names = [plugin["name"] for plugin in plugins]
+    twice = {name for name in names if names.count(name) > 1}
+    if twice:
+        raise Refused(f"listed twice: {', '.join(sorted(twice))}")
+    gone = published.keys() - set(names)
+    if gone:
+        raise Refused(f"a published plugin never leaves the list: {', '.join(sorted(gone))}")
+    result = [merge(plugin, published.get(plugin["name"]), key, output) for plugin in plugins]
+    return catalog | {"plugins": sorted(result, key=lambda plugin: plugin["name"])}
+
+
+def merge(plugin, published, key, output):
+    """Returns the entry of a plugin: a published version stays as it is."""
+    known = {version["version"]: version for version in published["versions"]} if published else {}
+    gone = known.keys() - {version["version"] for version in plugin["versions"]}
+    if gone:
+        raise Refused(f"{plugin['name']}: a published version never leaves the list: {', '.join(sorted(gone))}")
+    about, versions = published, []
+    for index, version in enumerate(plugin["versions"]):
+        entry = known.get(version["version"])
+        if entry is None:
+            manifest, entry = publish(plugin, version, key, output)
+            if index == 0:
+                about = manifest
+        elif entry["commit"] != version["commit"]:
+            raise Refused(f"{plugin['name']} {version['version']}: a published version never changes")
+        withdrawn = {"withdrawn": version["withdrawn"]} if "withdrawn" in version else {}
+        versions.append({k: v for k, v in entry.items() if k != "withdrawn"} | withdrawn)
+    return {
+        "name": plugin["name"],
+        "summary": about["summary"],
+        "category": about["category"],
+        "author": about["author"],
+        "license": plugin["license"],
+        "repository": plugin["repository"],
+        "versions": versions,
+    }
+
+
+def verify(catalog, key):
+    """Checks the size, the SHA-256 and the signature of each package."""
+    for plugin in catalog["plugins"]:
+        for version in plugin["versions"]:
+            for package in version["packages"]:
+                label = f"{plugin['name']} {version['version']} {package['platform']}"
+                # The schema only accepts the address of a release on GitHub.
+                with urllib.request.urlopen(package["url"], timeout=60) as response:
+                    content = response.read()
+                digest = hashlib.sha256(content).hexdigest()
+                if (len(content), digest) != (package["size"], package["sha256"]):
+                    raise Refused(f"{label}: the package is not the one of the catalog")
+                lines = ["soaig-plugin/v1", plugin["name"], version["version"], package["platform"], digest, ""]
+                try:
+                    key.verify(base64.b64decode(package["signature"]), "\n".join(lines).encode())
+                except InvalidSignature:
+                    raise Refused(f"{label}: the signature is not valid") from None
+                print(f"ok: {label}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("build", "verify"):
+        command = commands.add_parser(name)
+        command.add_argument("--key", type=Path, required=True)
+        command.add_argument("--plugins", type=Path, default="plugins.yaml")
+        command.add_argument("--catalog", type=Path, default="marketplace.json")
+        if name == "build":
+            command.add_argument("--output", type=Path, required=True)
+            command.add_argument("--owner", default="", help="start of the addresses that this key may sign")
+    options = parser.parse_args()
+    catalog = json.loads(options.catalog.read_text())
+    try:
+        if options.command == "verify":
+            verify(catalog, load_pem_public_key(options.key.read_bytes()))
+            return
+        plugins = yaml.safe_load(options.plugins.read_text())["plugins"]
+        strangers = [plugin["name"] for plugin in plugins if not plugin["repository"].startswith(options.owner)]
+        if strangers:
+            raise Refused(f"this key does not sign the plugins of others: {', '.join(strangers)}")
+        result = build(plugins, catalog, options.key.resolve(), options.output.resolve())
+    except Refused as error:
+        sys.exit(f"refused: {error}")
+    options.output.mkdir(parents=True, exist_ok=True)
+    (options.output / "marketplace.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

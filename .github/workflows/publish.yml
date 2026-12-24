@@ -1,0 +1,57 @@
+# Packs, signs and publishes the versions of plugins.yaml that marketplace.json does not
+# list yet. The "release" environment holds MARKETPLACE_KEY, and waits for an approval.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [plugins.yaml]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write # creates the releases
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: ./test.sh
+      - run: tools/install-soaigctl.sh /usr/local/bin
+      - name: Pack and sign
+        run: |
+          key="$RUNNER_TEMP/key.pem"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$MARKETPLACE_KEY" > "$key")
+          # The gateways trust keys/official.pub: another key would sign for nobody.
+          openssl pkey -in "$key" -pubout | cmp - keys/official.pub
+          tools/catalog.py build --key "$key" --output packages --owner https://github.com/soaig-org/
+        env:
+          MARKETPLACE_KEY: ${{ secrets.MARKETPLACE_KEY }}
+      # A signature is always the same for the same package: a run that stopped halfway
+      # can start again.
+      - name: Publish
+        run: |
+          for folder in packages/*/; do
+            [ -d "$folder" ] || continue # nothing new
+            release=$(basename "$folder")
+            gh release view "$release" > /dev/null 2>&1 ||
+              gh release create "$release" "$folder"*.tar.gz packages/marketplace.json \
+                --target "$GITHUB_SHA" --title "$release" --notes "Package of the plugin, and the catalog that lists it."
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

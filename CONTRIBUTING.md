@@ -41,8 +41,9 @@ The commit is what we review and what people install. A tag or a branch can move
 | Check | Today |
 | --- | --- |
 | `plugins.yaml` follows [its schema](plugins.schema.json) | Runs on each pull request |
-| The name is free, and the name and the version are the ones of `plugin.yaml` | To build before the opening |
-| The package builds from the commit, and the tests of the plugin pass | To build before the opening |
+| The name is free, and the name and the version are the ones of `plugin.yaml` | Runs on each pull request |
+| The package builds from the commit | Runs on each pull request |
+| The tests of the plugin pass | To build before the opening |
 | The license is in the repository, and is the one that you declare | To build before the opening |
 
 ## 4. The review

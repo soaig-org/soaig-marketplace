@@ -31,7 +31,7 @@ jobs:
       - name: Secrets, in the whole history
         run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner --verbose
       - name: Shell scripts
-        run: shellcheck test.sh tools/*.sh
+        run: shellcheck test.sh tools/*.sh tests/*.sh
 
   test:
     runs-on: ubuntu-24.04
@@ -44,3 +44,10 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: ./test.sh
+      - run: tools/install-soaigctl.sh /usr/local/bin
+      - run: tests/catalog.sh
+      # Nobody trusts this key: it only shows that each new version can be packed.
+      - name: Pack the new versions
+        run: |
+          openssl genpkey -algorithm ed25519 -out "$RUNNER_TEMP/key.pem"
+          tools/catalog.py build --key "$RUNNER_TEMP/key.pem" --output "$RUNNER_TEMP/packages"
