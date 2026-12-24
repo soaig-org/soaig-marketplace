@@ -22,6 +22,16 @@ plugins:
     versions:
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: data-mapper
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/data-mapper
+    license: Apache-2.0
+    build:
+      file: docker/gateway.Dockerfile
+      target: package-data-mapper
+    versions:
+      - version: 0.1.1
+        commit: "6d1f6249115644bf9a8b66e3a28e183421d52342"
   - name: fluent-bit
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/fluent-bit
@@ -29,6 +39,16 @@ plugins:
     versions:
       - version: 0.3.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: geoip
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/geoip
+    license: Apache-2.0
+    build:
+      file: docker/gateway.Dockerfile
+      target: package-geoip
+    versions:
+      - version: 0.1.1
+        commit: "6d1f6249115644bf9a8b66e3a28e183421d52342"
   - name: llm-cache
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/llm-cache
@@ -99,3 +119,13 @@ plugins:
     versions:
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: waf
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/waf
+    license: Apache-2.0
+    build:
+      file: docker/gateway.Dockerfile
+      target: package-waf
+    versions:
+      - version: 0.2.2
+        commit: "6d1f6249115644bf9a8b66e3a28e183421d52342"
