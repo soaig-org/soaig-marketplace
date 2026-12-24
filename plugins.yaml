@@ -7,88 +7,95 @@ plugins:
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: ban
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/ban
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: connection-limiting
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/connection-limiting
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: fluent-bit
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/fluent-bit
     license: Apache-2.0
     versions:
       - version: 0.3.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: llm-cache
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/llm-cache
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: llm-proxy
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/llm-proxy
     license: Apache-2.0
     versions:
       - version: 0.2.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: mcp
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/mcp
     license: Apache-2.0
     versions:
       - version: 0.1.2
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: mock
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/mock
     license: Apache-2.0
     versions:
       - version: 0.1.2
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: opentelemetry
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/opentelemetry
     license: Apache-2.0
     versions:
       - version: 0.3.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: pricing
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/pricing
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: response-cache
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/response-cache
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: token-budget
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/token-budget
     license: Apache-2.0
     versions:
       - version: 0.2.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: under-attack
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/under-attack
+    license: Apache-2.0
+    versions:
+      - version: 0.1.0
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: upstream-auth
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/upstream-auth
     license: Apache-2.0
     versions:
       - version: 0.1.1
-        commit: "480c894c3504bd183a704ba51d51ce0e5497a21e"
+        commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
