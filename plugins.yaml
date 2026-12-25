@@ -31,7 +31,7 @@ plugins:
       target: package-data-mapper
     versions:
       - version: 0.1.1
-        commit: "d04923263cc5c46be60f03a5d7c3af98a63caec7"
+        commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
   - name: fluent-bit
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/fluent-bit
@@ -48,7 +48,7 @@ plugins:
       target: package-geoip
     versions:
       - version: 0.1.1
-        commit: "d04923263cc5c46be60f03a5d7c3af98a63caec7"
+        commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
   - name: llm-cache
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/llm-cache
@@ -62,7 +62,7 @@ plugins:
     license: Apache-2.0
     versions:
       - version: 0.2.2
-        commit: "d04923263cc5c46be60f03a5d7c3af98a63caec7"
+        commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
       - version: 0.2.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: mcp
@@ -91,6 +91,8 @@ plugins:
     path: plugins/pricing
     license: Apache-2.0
     versions:
+      - version: 0.2.0
+        commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: response-cache
@@ -130,4 +132,4 @@ plugins:
       target: package-waf
     versions:
       - version: 0.2.2
-        commit: "d04923263cc5c46be60f03a5d7c3af98a63caec7"
+        commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
