@@ -78,6 +78,38 @@
       ]
     },
     {
+      "name": "data-mapper",
+      "summary": "Changes the JSON of the requests and of the answers, with filters in the language of jq.",
+      "category": "transformation",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328",
+          "path": "plugins/data-mapper",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/data-mapper-0.1.1/data-mapper-0.1.1-linux-amd64.tar.gz",
+              "size": 1385798,
+              "sha256": "c26bdfb18b42b731b330aecd0b7373517e4ef020e205e43d73abf0f7d228a071",
+              "signature": "bdHy0afSKC+uxKGVGf/ran2yoT5E//iqMKek88JQQ+NQnBCFiJPfpGgxUr0stAthKt3nDQfRzxw+NtQTitMnDw=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/data-mapper-0.1.1/data-mapper-0.1.1-linux-arm64.tar.gz",
+              "size": 1297955,
+              "sha256": "67e7d07e61809bbb1656145e1bda2f30879d6f626fe0a85623d5fa0f46ee5840",
+              "signature": "urZvBUZRLtl8KxdQITQjRO45ds52RdGd7vLiWN+YZDT2XOzwe31YoLnpMi81UTvvcEariquD8rhPQmCbR1TaBQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "fluent-bit",
       "summary": "Sends each request and its response, with headers and bodies, to Fluent Bit.",
       "category": "observability",
@@ -135,6 +167,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.2.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328",
+          "path": "plugins/llm-proxy",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-proxy-0.2.2/llm-proxy-0.2.2-any.tar.gz",
+              "size": 12548,
+              "sha256": "ffa4b708f92b8b9997c11fcf7784c500fed2a4b771f8c19a0ded9b513634d887",
+              "signature": "1DD4lt6kyhPGSjtPFbk+NRqRqkQoZwamaK8NzYLE8RdWztznxU939hAmhDNU1d9Lwh8VPBw3FO50nzUGPLghDg=="
+            }
+          ]
+        },
         {
           "version": "0.2.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -229,12 +276,27 @@
     },
     {
       "name": "pricing",
-      "summary": "Gives a price to each call, for a cost by month, consumer and service.",
+      "summary": "Gives a price to each call and a budget to each API, for a cost by month, consumer and service.",
       "category": "traffic",
       "author": "Soaig",
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.2.0",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328",
+          "path": "plugins/pricing",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/pricing-0.2.0/pricing-0.2.0-any.tar.gz",
+              "size": 3027,
+              "sha256": "78d3a90e71c148c233e79ad87fdd3078dd04492e8e42e1d69d060c721f0c9e6f",
+              "signature": "Vo2dLCPs7njctVE+Ehb7DeuM9Qi8fJbitHsd/7WUJZmpRVhST1DimHtTD3+tLdDI2Lhqt9xc6J/kwWIJUj26BQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -347,6 +409,38 @@
               "size": 5461,
               "sha256": "bba2436f776e5c0ee473cb394ea0721fecd7e508cf9953db3788e012dcb85ed4",
               "signature": "eBLitrMhQwTHb6TUarV/JSBx1F1mvlNXyshD0XkU3wndVutHlATZI4k0Arc6lfLnxlruLgYyCEX9UmAvusIbCw=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "waf",
+      "summary": "Detects and blocks attacks in the requests, with the rules of OWASP.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.2.2",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328",
+          "path": "plugins/waf",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.2.2/waf-0.2.2-linux-amd64.tar.gz",
+              "size": 1827291,
+              "sha256": "442f73b5fc569dbcb391c52b47f83c916561bcdde84fc54ee4704ef3cf1396b3",
+              "signature": "6MUSIx/aD4SGuUgmF4EbyXCCIwlyQucH7c9rVz6AzHi3jCAQjzrU7vVwbAb5iiMnvsOK9WecWlf3vkBh7xF7CQ=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.2.2/waf-0.2.2-linux-arm64.tar.gz",
+              "size": 1648755,
+              "sha256": "3608304eea4b11973743dd22105879566c762badc0c51f255a82401c31ca5260",
+              "signature": "w/sZ66HYccqqItj83N34MJE4eGlo16v07eTw9mhkBSn6WCmL8q6vwJ7h7y0gtH+49Wc2zWqn6aYhwmC4Rx5xDA=="
             }
           ]
         }
