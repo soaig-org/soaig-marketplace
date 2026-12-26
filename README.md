@@ -7,7 +7,7 @@
 
 # soaig-marketplace
 
-The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), the 3A gateway (API / AI / APP), so that a gateway only holds the ones it needs.
+The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), the minimalist API Gateway + APP Gateway + AI Gateway + WAF, so that a gateway only holds the ones it needs.
 
 **In preparation.** The first official plugins need Soaig 0.6.0, which is not released yet. They are still in the image of the gateway too.
 
