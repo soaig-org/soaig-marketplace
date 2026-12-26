@@ -64,6 +64,8 @@ plugins:
     path: plugins/llm-proxy
     license: Apache-2.0
     versions:
+      - version: 0.2.3
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
       - version: 0.2.2
         commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
       - version: 0.2.1
@@ -82,6 +84,13 @@ plugins:
     versions:
       - version: 0.1.2
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: oidc
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/oidc
+    license: Apache-2.0
+    versions:
+      - version: 0.1.0
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
   - name: opentelemetry
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/opentelemetry
@@ -94,6 +103,8 @@ plugins:
     path: plugins/pricing
     license: Apache-2.0
     versions:
+      - version: 0.3.0
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
       - version: 0.2.0
         commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
       - version: 0.1.1
@@ -108,11 +119,27 @@ plugins:
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
         withdrawn: "Replaced by 0.2.0, for Soaig 0.8.0."
+  - name: semantic-cache
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/semantic-cache
+    license: Apache-2.0
+    versions:
+      - version: 0.1.0
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
+  - name: siem
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/siem
+    license: Apache-2.0
+    versions:
+      - version: 0.1.0
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
   - name: token-budget
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/token-budget
     license: Apache-2.0
     versions:
+      - version: 0.2.2
+        commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
       - version: 0.2.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: under-attack
