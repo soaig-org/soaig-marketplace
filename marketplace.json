@@ -135,6 +135,38 @@
       ]
     },
     {
+      "name": "geoip",
+      "summary": "Finds the country of the clients, to allow it, deny it, log it or send it to the service.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "84a9e2329c295d00a9a1235a89ffc2698cd9a159",
+          "path": "plugins/geoip",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/geoip-0.3.0/geoip-0.3.0-linux-amd64.tar.gz",
+              "size": 4100607,
+              "sha256": "f2b26dcbf52bd603f88883b873866d74ce9715d4579141eb66671880873c0985",
+              "signature": "euqCLcp8qPYXge4OBeY2VU2ndM+xsMwYTQnZzDf0ddgHC9r56jheEl0wl8wm28Q+dIvRV/9tn6Miw/zbK88nAw=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/geoip-0.3.0/geoip-0.3.0-linux-arm64.tar.gz",
+              "size": 4100607,
+              "sha256": "f2b26dcbf52bd603f88883b873866d74ce9715d4579141eb66671880873c0985",
+              "signature": "QrapA3096k+f5KOKc6cQApSPpKp15MlazNPXsYuZVAMn+2lUA6Qz3z9+MVBx3SHfgYOGChuFhk7P+nh4SkcnBw=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "llm-cache",
       "summary": "Gives again the answer of a model to a request that is exactly the same, without paying for it twice.",
       "category": "AI",
@@ -142,6 +174,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "84a9e2329c295d00a9a1235a89ffc2698cd9a159",
+          "path": "plugins/llm-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-cache-0.1.2/llm-cache-0.1.2-any.tar.gz",
+              "size": 5153,
+              "sha256": "9d83cea389cb745bedce859ee5cca3f6abfbe94d2b4665a92de7b1022e9dde62",
+              "signature": "RG4mgygDrqW4JOcHvmWxXfpmLwtXmcyPuDokDZkYoANrRpJzES3pCCOaQXjrLH4hCXT4UY3S3Ug7Hl3sfe5tCQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -155,7 +202,8 @@
               "sha256": "55ac4463a9322e0be1354ad60fac76e531cb0e35068fbe3d9f80343937b2992c",
               "signature": "nQci6nnErHkXD5Zl1rALV1nLfNcFqrzhinrrz1PJRLKNyW6421jUdaDnG/mUS4x7sch05WWrWXjguh3QVtyNCQ=="
             }
-          ]
+          ],
+          "withdrawn": "Replaced by 0.1.2, for Soaig 0.8.0."
         }
       ]
     },
@@ -323,6 +371,21 @@
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
         {
+          "version": "0.2.0",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "84a9e2329c295d00a9a1235a89ffc2698cd9a159",
+          "path": "plugins/response-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/response-cache-0.2.0/response-cache-0.2.0-any.tar.gz",
+              "size": 6228,
+              "sha256": "e1ede001730dfd3f9900d588f369d5148f2ea470a11a58278b19542b20fb991d",
+              "signature": "NuqQ8G/xN3a7Of/HER/KPKI5kIdAAyNYsC3xPS1hzUm7sSuhKCHp2yRt9d02cMFY920VUOvALgBiPpCHg5w2BA=="
+            }
+          ]
+        },
+        {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
           "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
@@ -335,7 +398,8 @@
               "sha256": "f33e9316dfc82201099803406e5840333be31dc971a243ae46bdc50ffcd7846a",
               "signature": "hG9/PpfLMDTBIKFmy71EkEOCJwZKCzv2zsAbAgDjnUOv28nEswy8wkxGEnK9a6jyL1NN04WKMpqWNxVYmKOYBA=="
             }
-          ]
+          ],
+          "withdrawn": "Replaced by 0.2.0, for Soaig 0.8.0."
         }
       ]
     },
@@ -422,6 +486,28 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.3.0",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "84a9e2329c295d00a9a1235a89ffc2698cd9a159",
+          "path": "plugins/waf",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.3.0/waf-0.3.0-linux-amd64.tar.gz",
+              "size": 1840059,
+              "sha256": "b1539372a22df133f47d7458b007fb1525512c55e97f4e991e520cd7426e1de6",
+              "signature": "Sb8vILc0WXe68HrdLdbCxP5A1llWd4Z0VXkmj5HUPwGi7eGH4JBuFdIxmZKHIsKZuDXL5PyjD1YvBOa/WQcDDA=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.3.0/waf-0.3.0-linux-arm64.tar.gz",
+              "size": 1663668,
+              "sha256": "3d77ea6b44238c33d9577b57860624e24b342f35b5d91d5c02a4ce4a9756b20a",
+              "signature": "iZQPn82hJl3wFQm/vjnu4tHsI8XTYcJDkLLvXStLvzSQpjd75PiGNq6GNiN8PPlUL5lxmN6Uf1+tbzPSBLrUBA=="
+            }
+          ]
+        },
         {
           "version": "0.2.2",
           "soaig": ">=0.7.0 <1.0.0",
