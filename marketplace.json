@@ -216,6 +216,21 @@
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
         {
+          "version": "0.2.3",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/llm-proxy",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-proxy-0.2.3/llm-proxy-0.2.3-any.tar.gz",
+              "size": 12560,
+              "sha256": "24c82126c8d61051d8525ef9d503b0af9cfe0a41c851ec8cc7fb9ac13303e80b",
+              "signature": "a5YQN0fVcIrDordEQ6bnFxnbiG54SAe7e03vrBXlR1U8IEqCRm2c7Vdkm0SYiacFEJC450kzfTvc2prXlBpsBA=="
+            }
+          ]
+        },
+        {
           "version": "0.2.2",
           "soaig": ">=0.6.0 <1.0.0",
           "commit": "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328",
@@ -298,6 +313,31 @@
       ]
     },
     {
+      "name": "oidc",
+      "summary": "Protects APIs and web applications with an OpenID Connect provider, from its address alone.",
+      "category": "authentication",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/oidc",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/oidc-0.1.0/oidc-0.1.0-any.tar.gz",
+              "size": 11538,
+              "sha256": "a9fceb74d9dd1d951267c6afac7d193cac646004fe3a5e070aefea1d8d49a064",
+              "signature": "gOYz5lvgBZvONhvMm9M2vxxcqJ9LB5nmPliU1dcRouOMEoF0q9GpNB5hamdiLcx1Aib2VzEdSXcx7oWSN6yrDA=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "opentelemetry",
       "summary": "Sends traces to an OpenTelemetry collector.",
       "category": "observability",
@@ -324,12 +364,27 @@
     },
     {
       "name": "pricing",
-      "summary": "Gives a price to each call and a budget to each API, for a cost by month, consumer and service.",
+      "summary": "Gives a price to the calls and to the tokens of the models, and a budget to each API and consumer.",
       "category": "traffic",
       "author": "Soaig",
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.3.0",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/pricing",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/pricing-0.3.0/pricing-0.3.0-any.tar.gz",
+              "size": 5489,
+              "sha256": "449c9f8edc8e08a31e82a6255c577ea8f7e139ab1698e0552af1b2c0b124ef14",
+              "signature": "ogolRUfEfw/rRi+5gQWNn06SuuRTKh6ANNTXBxt/X5ZgtEMi8hsMccQ3CS5ZVAipKqaKL8lrLHVxl6KvIovBAg=="
+            }
+          ]
+        },
         {
           "version": "0.2.0",
           "soaig": ">=0.7.0 <1.0.0",
@@ -404,6 +459,56 @@
       ]
     },
     {
+      "name": "semantic-cache",
+      "summary": "Gives again the final answer of an agent when the same question comes back in other words.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/semantic-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/semantic-cache-0.1.0/semantic-cache-0.1.0-any.tar.gz",
+              "size": 11323,
+              "sha256": "dd515e208371fcb1791e4522e9cf3e094ed330520597818edda3ceb26aa8c771",
+              "signature": "AfY0nMD9zFS+Lm1/eDwYaDCQG8BmmaJKOOQybuFPHIqRg9vrvwLpRfYaGQbC2vDpUuq2hw7xavGwpY3At0ibAw=="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "siem",
+      "summary": "Sends the attacks and the refused accesses to a SIEM, such as Splunk or Elastic, in the format OCSF.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/siem",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/siem-0.1.0/siem-0.1.0-any.tar.gz",
+              "size": 4446,
+              "sha256": "8b6ae9a74cea209a307462fc07a436b57cecac6e393487e4239a36c289895904",
+              "signature": "l4c2By0elktA5xOWTRPOL4loXqeFAc9Cr3MOmaCdeB5c9HzQYCXLRHeLPrOe7fTkUx3GGR7YbrvExdvdPI1zAg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "token-budget",
       "summary": "Gives each consumer an amount of LLM tokens per day or per month.",
       "category": "AI",
@@ -411,6 +516,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.2.2",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
+          "path": "plugins/token-budget",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/token-budget-0.2.2/token-budget-0.2.2-any.tar.gz",
+              "size": 4520,
+              "sha256": "b53c9d2edc77e6acfe8813efc698c5aaa666ffd45c48ac5352492c13ed24e843",
+              "signature": "lDEuanwsECxlNeCzYmuhg1L+B9QcNFLoo6mLB1wCrZnGuCAfhuH1V7Poxr2XE03Te0xjdsfLrc4Mz/5yIpmaDg=="
+            }
+          ]
+        },
         {
           "version": "0.2.1",
           "soaig": ">=0.6.0 <1.0.0",
