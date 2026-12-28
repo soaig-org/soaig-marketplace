@@ -175,3 +175,10 @@ plugins:
         commit: "84a9e2329c295d00a9a1235a89ffc2698cd9a159"
       - version: 0.2.2
         commit: "11cfd3ba12da240fdcfb7a91c1f5f5dcc61f9328"
+  - name: webhook-signature
+    repository: https://github.com/soaig-org/soaig-core
+    path: plugins/webhook-signature
+    license: Apache-2.0
+    versions:
+      - version: 0.1.0
+        commit: "f7b482fa53cbf884d25b1cc9d7350898cbe94e1b"
