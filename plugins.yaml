@@ -181,4 +181,4 @@ plugins:
     license: Apache-2.0
     versions:
       - version: 0.1.0
-        commit: "f7b482fa53cbf884d25b1cc9d7350898cbe94e1b"
+        commit: "7e02d26ed761eb751a712fb1e81b2f5e317c0a68"
