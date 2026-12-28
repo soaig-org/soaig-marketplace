@@ -459,6 +459,31 @@
       ]
     },
     {
+      "name": "secret-mask",
+      "summary": "Masks the emails, keys and card numbers of a request before a model receives them.",
+      "category": "AI",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "b69163e6f7a2424384925e8a722355c18674dcd8",
+          "path": "plugins/secret-mask",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/secret-mask-0.1.0/secret-mask-0.1.0-any.tar.gz",
+              "size": 5819,
+              "sha256": "8921d44e720a0407dee99098ed4144650110bf294e7437afdf448044fb221e80",
+              "signature": "bxX39PaaFvJd9YAGHoknshD4ZanEoWSGI0sYiJdPfD9MvV2fryF80MYItg76rJXZUgGnOXrLqsP8ES64lS+DBQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "semantic-cache",
       "summary": "Gives again the final answer of an agent when the same question comes back in other words.",
       "category": "AI",
