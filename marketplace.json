@@ -701,6 +701,31 @@
           ]
         }
       ]
+    },
+    {
+      "name": "webhook-signature",
+      "summary": "Checks that a webhook comes from GitHub, Stripe or Slack, before the service receives it.",
+      "category": "authentication",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "7e02d26ed761eb751a712fb1e81b2f5e317c0a68",
+          "path": "plugins/webhook-signature",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/webhook-signature-0.1.0/webhook-signature-0.1.0-any.tar.gz",
+              "size": 3223,
+              "sha256": "dfd79ecd4d0facd7e1cafb4b0e1d2f31fdb330186bac5cafd8873a53931281b8",
+              "signature": "mUDHEy9imGOFlfJEs11m9E71dW0hZgimzbnMBoN4OyvjK8iZlo8cO33TPfGpTG6lWD+n6YGimYTApx2s3fx3AQ=="
+            }
+          ]
+        }
+      ]
     }
   ]
 }
