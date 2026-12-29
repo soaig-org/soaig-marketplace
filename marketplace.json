@@ -418,6 +418,31 @@
       ]
     },
     {
+      "name": "request-validator",
+      "summary": "Refuses the requests that do not respect the OpenAPI document of the API.",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-core",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "673f26d5fecb7f30955aeabc3538fce2294ce2a8",
+          "path": "plugins/request-validator",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/request-validator-0.1.0/request-validator-0.1.0-any.tar.gz",
+              "size": 16225,
+              "sha256": "70adb02d2e411a208c77a96f9de61f6df2204086db068268d5f810e9ed0ef998",
+              "signature": "X/i/bCHjM8I3f6P3yWgYOt5cNc3Vg+BvXWzfdTFROgC2LeIRxgsDBrq1u+wf7sfaZcUkt1csF4qCgnyxuAcuDg=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "response-cache",
       "summary": "Keeps the answers of a service in memory and gives them again, without mixing the clients.",
       "category": "traffic",
