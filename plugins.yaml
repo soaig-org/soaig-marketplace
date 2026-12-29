@@ -115,7 +115,7 @@ plugins:
     license: Apache-2.0
     versions:
       - version: 0.1.0
-        commit: "a38bfa839c200c12de5c525288c006bc0cc35e70"
+        commit: "673f26d5fecb7f30955aeabc3538fce2294ce2a8"
   - name: response-cache
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/response-cache
