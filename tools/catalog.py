@@ -14,11 +14,14 @@ import argparse
 import base64
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
 import urllib.request
+from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -29,6 +32,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_public_key
 RELEASES = "https://github.com/soaig-org/soaig-marketplace/releases/download"
 PLATFORMS = ("linux/amd64", "linux/arm64")
 LOGO_MAX_SIZE = 16 * 1024
+SBOM = "sbom.spdx.json"
 
 
 class Refused(Exception):
@@ -46,10 +50,70 @@ def fetch(plugin, version, folder):
     git(folder, "checkout", "--quiet", "FETCH_HEAD")
 
 
+def commit_date(folder):
+    """Date of the commit that fetch put in a folder, in UTC."""
+    command = ["git", "-C", folder, "show", "--no-patch", "--format=%ct", "HEAD"]
+    seconds = int(subprocess.run(command, check=True, capture_output=True, text=True).stdout)
+    return datetime.fromtimestamp(seconds, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def scanned(file):
+    """Returns the packages and the relationships that the build found in the files of a
+    plugin. A plugin in Lua only is not built: it brings nothing but its own code."""
+    if not file.is_file():
+        return [], [], []
+    found = json.loads(file.read_text())["predicate"]
+    # What the scanner calls the root is the folder that it read. The plugin takes its place.
+    roots = {r["relatedSpdxElement"] for r in found["relationships"] if r["relationshipType"] == "DESCRIBES"}
+    packages = [package for package in found["packages"] if package["SPDXID"] not in roots]
+    names = {package["SPDXID"] for package in packages}
+    relationships = [r for r in found["relationships"] if {r["spdxElementId"], r["relatedSpdxElement"]} <= names]
+    return packages, relationships, found["creationInfo"]["creators"]
+
+
+def write_sbom(folder, plugin, version, release, platform, created):
+    """Writes the SBOM of a package in its folder, in SPDX. The same commit always gives the
+    same text, or a run that starts again would sign another package."""
+    packages, relationships, creators = scanned(folder / SBOM)
+    root = {
+        "SPDXID": "SPDXRef-Plugin",
+        "name": f"soaig-plugin-{plugin['name']}",
+        "versionInfo": version["version"],
+        "downloadLocation": f"git+{version.get('repository', plugin['repository'])}@{version['commit']}#{plugin['path']}",
+        "filesAnalyzed": False,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": plugin["license"],
+        "copyrightText": "NOASSERTION",
+    }
+    contains = [
+        {"spdxElementId": root["SPDXID"], "relationshipType": "CONTAINS", "relatedSpdxElement": package["SPDXID"]}
+        for package in packages
+    ]
+    describes = {"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": root["SPDXID"]}
+    document = {
+        "spdxVersion": "SPDX-2.3",
+        "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": f"{release}-{platform}",
+        "documentNamespace": f"{RELEASES}/{release}/{sbom_name(release, platform)}",
+        "creationInfo": {"created": created, "creators": sorted({*creators, "Tool: catalog.py"})},
+        "packages": [root, *packages],
+        "relationships": [describes, *contains, *relationships],
+    }
+    (folder / SBOM).write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
+
+
+def sbom_name(release, platform):
+    """Name of the SBOM of a package in the release, next to its archive."""
+    return f"{release}-{platform.replace('/', '-')}.spdx.json"
+
+
 def pack(source, release, platform, key, output):
-    """Makes the signed archive of a plugin. Returns its entry in the catalog."""
+    """Makes the signed archive of a plugin, and a copy of its SBOM to download. Returns its
+    entry in the catalog."""
     folder = output / release
     folder.mkdir(parents=True, exist_ok=True)
+    shutil.copy(source / SBOM, folder / sbom_name(release, platform))
     command = ["soaigctl", "plugin", "pack", "--key", key, "--platform", platform]
     command += ["--url", f"{RELEASES}/{release}", "--output", folder, source]
     return json.loads(subprocess.run(command, check=True, capture_output=True, text=True).stdout)
@@ -73,11 +137,12 @@ def compile_new(plugins, catalog, platform, output):
             with tempfile.TemporaryDirectory() as source:
                 fetch(plugin, version, source)
                 command = ["docker", "buildx", "build", "--platform", platform, "--file", Path(source, plugin["build"]["file"])]
-                command += ["--target", plugin["build"]["target"], "--output", f"type=tar,dest={archive}", source]
+                # The tar then has the SBOM, which write_sbom completes.
+                command += ["--sbom=true", "--target", plugin["build"]["target"], "--output", f"type=tar,dest={archive}", source]
                 subprocess.run(command, check=True)
 
 
-def pack_compiled(manifest, release, key, compiled, output):
+def pack_compiled(manifest, release, key, compiled, output, describe):
     """Makes one package for each platform, from what compile wrote."""
     packages = []
     for platform in PLATFORMS:
@@ -88,7 +153,8 @@ def pack_compiled(manifest, release, key, compiled, output):
             content.extractall(folder, filter="data")
             if (Path(folder) / "plugin.yaml").read_text() != manifest:
                 raise Refused(f"{release}: the plugin.yaml for {platform} is not the one of the commit")
-            packages.append(pack(folder, release, platform, key, output))
+            describe(Path(folder), platform)
+            packages.append(pack(Path(folder), release, platform, key, output))
     return packages
 
 
@@ -128,9 +194,11 @@ def publish(plugin, version, key, compiled, output):
         if not manifest.get("issues", "https://").startswith("https://"):
             raise Refused(f"{label}: issues of plugin.yaml must start with https://")
         manifest["logo"] = read_logo(folder, label)
+        describe = partial(write_sbom, plugin=plugin, version=version, release=release, created=commit_date(source))
         if "build" in plugin:
-            packages = pack_compiled(text, release, key, compiled, output)
+            packages = pack_compiled(text, release, key, compiled, output, lambda folder, platform: describe(folder, platform=platform))
         else:
+            describe(folder, platform="any")
             packages = [pack(folder, release, "any", key, output)]
     entry = {
         "version": version["version"],

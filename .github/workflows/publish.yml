@@ -60,8 +60,8 @@ jobs:
             [ -d "$folder" ] || continue # nothing new
             release=$(basename "$folder")
             gh release view "$release" > /dev/null 2>&1 ||
-              gh release create "$release" "$folder"*.tar.gz packages/marketplace.json \
-                --target "$GITHUB_SHA" --title "$release" --notes "Package of the plugin, and the catalog that lists it."
+              gh release create "$release" "$folder"*.tar.gz "$folder"*.spdx.json packages/marketplace.json \
+                --target "$GITHUB_SHA" --title "$release" --notes "Package of the plugin, its SBOM, and the catalog that lists it."
           done
         env:
           GH_TOKEN: ${{ github.token }}

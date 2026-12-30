@@ -78,6 +78,18 @@ jobs:
         env:
           PART: ${{ matrix.part }}
 
+  sbom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - run: tests/sbom.sh
+
   compile:
     permissions:
       contents: read
@@ -96,6 +108,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: ./test.sh
       - run: tools/install-soaigctl.sh /usr/local/bin
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - run: tests/catalog.sh
       - name: Check the published packages
         run: tools/catalog.py verify --key keys/official.pub
