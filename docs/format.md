@@ -10,8 +10,19 @@ A package is a `.tar.gz` archive with one folder, named after the plugin.
 | --- | --- |
 | `plugin.yaml` | Name, version, priority, phases, scopes, and the versions of Soaig that it supports |
 | `schema.json` | JSON Schema of its settings |
+| `logo.svg` | Its drawing, that the portal shows |
 | `handler.lua` | Its code, with the other Lua files next to it |
 | Other files | A compiled program, rules or a database, when the plugin needs them |
+
+`plugin.yaml` also presents the plugin. Soaig shows these fields from the version 0.12.0, and an older one ignores them.
+
+| Field | Content |
+| --- | --- |
+| `summary` | What the plugin does, in one line of 160 characters at most |
+| `description` | For whom it is, and what to know before using it: one paragraph of plain text, of 1000 characters at most |
+| `issues` | Where to report a problem, an address that starts with `https://`. Optional |
+
+`logo.svg` is an SVG image of 16 KiB at most. It holds everything that it draws: the portal shows it as an image, so its scripts do not run and it loads nothing. Draw it on a square, and look at it on a light and on a dark background. A new version needs the description and the logo to enter the catalog.
 
 The archive holds regular files and folders only. Soaig refuses links, absolute paths and paths with `..`.
 
@@ -26,7 +37,7 @@ There are two files, because people and Soaig do not need the same things.
 | File | Who writes it | Content |
 | --- | --- | --- |
 | [`plugins.yaml`](../plugins.yaml) | The authors, with a pull request | Repository and license of each plugin, commit of each version |
-| [`marketplace.json`](../marketplace.json) | The publication | The same, with the summary, the category and the author from `plugin.yaml`, and the packages |
+| [`marketplace.json`](../marketplace.json) | The publication | The same, with what `plugin.yaml` and `logo.svg` say of the plugin, and the packages |
 
 Soaig only reads the second one. Their schemas, [`plugins.schema.json`](../plugins.schema.json) and [`marketplace.schema.json`](../marketplace.schema.json), describe each field.
 

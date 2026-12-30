@@ -20,6 +20,7 @@ import tarfile
 import tempfile
 import urllib.request
 from pathlib import Path
+from xml.etree import ElementTree
 
 import yaml
 from cryptography.exceptions import InvalidSignature
@@ -27,6 +28,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 RELEASES = "https://github.com/soaig-org/soaig-marketplace/releases/download"
 PLATFORMS = ("linux/amd64", "linux/arm64")
+LOGO_MAX_SIZE = 16 * 1024
 
 
 class Refused(Exception):
@@ -90,8 +92,25 @@ def pack_compiled(manifest, release, key, compiled, output):
     return packages
 
 
+def read_logo(folder, label):
+    """Returns the drawing of a plugin, that Soaig accepts under the same conditions."""
+    file = folder / "logo.svg"
+    if not file.is_file():
+        raise Refused(f"{label}: no logo.svg")
+    if file.stat().st_size > LOGO_MAX_SIZE:
+        raise Refused(f"{label}: logo.svg is larger than {LOGO_MAX_SIZE // 1024} KiB")
+    text = file.read_text()
+    try:
+        root = ElementTree.fromstring(text).tag
+    except ElementTree.ParseError:
+        root = None
+    if root != "{http://www.w3.org/2000/svg}svg":
+        raise Refused(f"{label}: logo.svg is not an SVG image, or lacks its namespace")
+    return text
+
+
 def publish(plugin, version, key, compiled, output):
-    """Builds a version. Returns what plugin.yaml says of the plugin, and the version."""
+    """Builds a version. Returns what its folder says of the plugin, and the version."""
     label = f"{plugin['name']} {version['version']}"
     release = f"{plugin['name']}-{version['version']}"
     with tempfile.TemporaryDirectory() as source:
@@ -103,9 +122,12 @@ def publish(plugin, version, key, compiled, output):
             declared = plugin["name"] if field == "name" else version["version"]
             if str(manifest.get(field)) != declared:
                 raise Refused(f"{label}: plugin.yaml has the {field} {manifest.get(field)}")
-        missing = [field for field in ("summary", "category", "author", "soaig") if not manifest.get(field)]
+        missing = [field for field in ("summary", "description", "category", "author", "soaig") if not manifest.get(field)]
         if missing:
             raise Refused(f"{label}: plugin.yaml has no {', '.join(missing)}")
+        if not manifest.get("issues", "https://").startswith("https://"):
+            raise Refused(f"{label}: issues of plugin.yaml must start with https://")
+        manifest["logo"] = read_logo(folder, label)
         if "build" in plugin:
             packages = pack_compiled(text, release, key, compiled, output)
         else:
@@ -155,6 +177,8 @@ def merge(plugin, published, key, compiled, output):
     return {
         "name": plugin["name"],
         "summary": about["summary"],
+        # A plugin whose versions are all older than these fields has none of them.
+        **{field: about[field] for field in ("description", "issues", "logo") if about.get(field)},
         "category": about["category"],
         "author": about["author"],
         "license": plugin["license"],
