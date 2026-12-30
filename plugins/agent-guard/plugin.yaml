@@ -1,7 +1,13 @@
 name: agent-guard
-version: 0.1.2
+version: 0.1.3
 author: Soaig
 summary: Stops an AI agent that loops, or whose session is too long.
+description: >-
+  Protects your budget from an AI agent that goes wrong. It stops an agent that repeats the same
+  tool call, and ends a session that has too many calls or tokens. The agent names its session
+  itself, so this protects it from its own mistakes: to limit a client, use token-budget. It
+  needs llm-proxy on the same route.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 770
 phases: [access, log]

@@ -1,7 +1,13 @@
 name: request-validator
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Refuses the requests that do not respect the OpenAPI document of the API.
+description: >-
+  Compares each request with the OpenAPI document of your API, and refuses what the document
+  does not describe: an unknown path, a wrong parameter, a wrong JSON body. By default, it only
+  tells what it would refuse: correct the document or the clients first, then let it block. It
+  does not check the answers of the service.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: security
 priority: 840
 phases: [access]

@@ -1,7 +1,14 @@
 name: semantic-cache
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Gives again the final answer of an agent when the same question comes back in other words.
+description: >-
+  Gives again the final answer of an agent when someone asks the same thing in other words,
+  without calling its tools nor its model. It helps for support, FAQ and search in a
+  documentation, not for an agent that acts. A model compares the questions and another one
+  confirms. By default it only observes: read what it would have answered, then let it serve. It
+  needs llm-proxy.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 764
 phases: [access, header_filter, log]

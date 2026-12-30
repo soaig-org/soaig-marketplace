@@ -7,7 +7,7 @@ local sealed = require "plugins.oidc.sealed"
 local sessions = require "plugins.oidc.sessions"
 local soaig = require "soaig"
 
-local _M = { name = "oidc", version = "0.1.0", priority = 1005 }
+local _M = { name = "oidc", version = "0.1.1", priority = 1005 }
 
 local CHALLENGE = 'Bearer realm="soaig"'
 local UNREACHABLE = "The provider cannot be reached."

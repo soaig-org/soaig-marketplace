@@ -5,7 +5,7 @@ local soaig = require "soaig"
 
 local ceil = math.ceil
 
-local _M = { name = "token-budget", version = "0.2.3", priority = 760 }
+local _M = { name = "token-budget", version = "0.2.4", priority = 760 }
 
 -- A counter outlives its window, for the calls that end after it.
 local MARGIN_SECONDS = 3600

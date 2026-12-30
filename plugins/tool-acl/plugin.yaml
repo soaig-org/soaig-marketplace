@@ -1,7 +1,13 @@
 name: tool-acl
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Chooses which MCP tools each consumer sees and calls.
+description: >-
+  Gives each consumer, or each group, its own list of MCP tools. An agent does not see the tools
+  that it may not call, and a new tool stays closed until you open it. A route with this plugin
+  only serves agents: the clients that call the API directly need another route. It needs mcp,
+  and a plugin that tells who the client is, such as key-auth.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 860
 phases: [access, header_filter, body_filter]

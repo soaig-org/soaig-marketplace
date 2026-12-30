@@ -3,7 +3,7 @@ local countries = require "plugins.geoip.countries"
 local soaig = require "soaig"
 local traffic = require "plugins.geoip.traffic"
 
-local _M = { name = "geoip", version = "0.3.0", priority = 1890 }
+local _M = { name = "geoip", version = "0.3.1", priority = 1890 }
 
 -- Reserved by ISO 3166 for private use: it never becomes the code of a country.
 local UNKNOWN = "XX"

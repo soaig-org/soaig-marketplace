@@ -1,7 +1,13 @@
 name: fluent-bit
-version: 0.3.2
+version: 0.3.3
 author: Soaig
 summary: Sends each request and its response, with headers and bodies, to Fluent Bit.
+description: >-
+  Sends each request and its response to Fluent Bit, with the headers and the bodies that you
+  choose. Use it to keep a full trace of the exchanges, or to look for an error. The values of
+  the usual secret headers are hidden, but bodies are sent as they are: leave them out on a
+  route that receives passwords or personal data.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: observability
 priority: 20
 phases: [access, body_filter, log]

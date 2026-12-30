@@ -7,7 +7,7 @@ local soaig = require "soaig"
 local values = require "plugins.request-validator.values"
 
 -- After mcp: the call of a tool is checked as the request that it stands for.
-local _M = { name = "request-validator", version = "0.1.0", priority = 840 }
+local _M = { name = "request-validator", version = "0.1.1", priority = 840 }
 
 local REQUESTS = "soaig_request_validator_requests_total"
 soaig.metrics.define(REQUESTS, "counter", "Requests compared with the OpenAPI document of their API, by finding.")

@@ -1,7 +1,13 @@
 name: connection-limiting
-version: 0.1.1
+version: 0.1.2
 author: Soaig
 summary: Limits the requests that one address has in progress at the same time.
+description: >-
+  Limits how many requests one address has open at the same time. A client that keeps many slow
+  requests or streams open uses up your services without ever passing a rate: this plugin stops
+  it, where rate-limiting sees nothing. Many people may share one address, so start with a high
+  limit.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: traffic
 priority: 1940
 phases: [access, log]

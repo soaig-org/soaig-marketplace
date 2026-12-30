@@ -3,7 +3,7 @@
 local soaig = require "soaig"
 local tokens = require "plugins.pricing.tokens"
 
-local _M = { name = "pricing", version = "0.3.0", priority = 5 }
+local _M = { name = "pricing", version = "0.3.1", priority = 5 }
 
 local function refuse(reset)
   local message = "The budget of these calls is spent until the end of the month."
