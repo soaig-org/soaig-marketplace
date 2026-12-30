@@ -7,9 +7,9 @@ The plugins of [Soaig](https://github.com/soaig-org/soaig-core) that are not in 
 | File | Role |
 | --- | --- |
 | `plugins/<name>/` | Official plugins: `README.md`, `plugin.yaml`, `schema.json`, `handler.lua`, `spec/` |
-| `waf/` | `soaig-waf`, engine of the plugin `waf`, in Rust: zentinel-modsec and the OWASP rules. `reference/` compares it with Coraza |
-| `mapper/` | `soaig-mapper`, engine of the plugin `data-mapper`, in Rust: filters of jq, on jaq |
-| `docker/` | `packages.Dockerfile` makes the folders of the plugins that have a program, a library or a database. The others test the engines |
+| `plugins/waf/source/` | `soaig-waf`, engine of the plugin `waf`, in Rust: zentinel-modsec and the OWASP rules. `reference/` compares it with Coraza |
+| `plugins/data-mapper/source/` | `soaig-mapper`, engine of the plugin `data-mapper`, in Rust: filters of jq, on jaq |
+| `docker/` | `packages.Dockerfile` makes the folders of the plugins that have a program, a library or a database. The one that tests an engine is in its folder |
 | `licenses/` | `collect.sh` puts the texts in the packages, `check.sh` refuses a license that is not in `allowed.txt` |
 | `plugins.yaml` | The plugins and their versions, official and community. People write it |
 | `marketplace.json` | The catalog that Soaig reads: packages and signatures. The publication writes it |

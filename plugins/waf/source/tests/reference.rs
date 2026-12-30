@@ -1,5 +1,5 @@
 //! Compares the engine with the tests of OWASP, and with Coraza on the same requests.
-//! `go run ./waf/reference > waf/reference.jsonl` writes them.
+//! `go -C reference run . > reference.jsonl` writes them.
 use std::{path::Path, thread};
 
 use serde::Deserialize;
@@ -85,7 +85,7 @@ fn is_listed(list: &[(&str, &str)], name: &str) -> bool {
 #[test]
 fn agrees_with_the_tests_of_owasp_and_with_coraza() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let text = std::fs::read_to_string(folder.join("reference.jsonl")).expect("run waf/reference first");
+    let text = std::fs::read_to_string(folder.join("reference.jsonl")).expect("run reference first");
     let cases: Vec<Case> = text.lines().map(|line| serde_json::from_str(line).unwrap()).collect();
     assert!(cases.len() > 4000, "only {} requests", cases.len());
     let engine = Engine::new(&folder.join("crs"));

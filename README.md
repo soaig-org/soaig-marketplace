@@ -24,7 +24,7 @@ To install a plugin, open the page Marketplace of the portal, as an administrato
 | [`marketplace.json`](marketplace.json) | The catalog that Soaig reads, with the packages |
 | [`plugins.schema.json`](plugins.schema.json), [`marketplace.schema.json`](marketplace.schema.json) | JSON Schemas of the two |
 | [`plugins/`](plugins) | Code of the official plugins |
-| [`waf/`](waf), [`mapper/`](mapper) | Engines of the plugins `waf` and `data-mapper`, in Rust |
+| [`plugins/waf/source/`](plugins/waf/source), [`plugins/data-mapper/source/`](plugins/data-mapper/source) | Engines of the plugins `waf` and `data-mapper`, in Rust. They are compiled in the packages, without their source |
 | [`docs/format.md`](docs/format.md) | Format of the packages, and how they are signed |
 
 ## Add your plugin

@@ -1,4 +1,4 @@
-module github.com/soaig-org/soaig-core/waf/reference
+module github.com/soaig-org/soaig-marketplace/plugins/waf/source/reference
 
 go 1.26.0
 

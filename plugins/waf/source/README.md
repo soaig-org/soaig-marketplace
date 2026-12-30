@@ -1,6 +1,6 @@
 # soaig-waf
 
-The engine of the plugin [`waf`](../plugins/waf): it runs the rules of OWASP and the ones of the administrator on the requests that the gateway gives it, on a Unix socket. It is written in Rust, on [zentinel-modsec](https://crates.io/crates/zentinel-modsec). The reasons are in the decisions [0016](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0016-waf.md) and [0024](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0024-waf-engine-in-rust.md).
+The engine of the plugin [`waf`](..): it runs the rules of OWASP and the ones of the administrator on the requests that the gateway gives it, on a Unix socket. It is written in Rust, on [zentinel-modsec](https://crates.io/crates/zentinel-modsec). The reasons are in the decisions [0016](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0016-waf.md) and [0024](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0024-waf-engine-in-rust.md).
 
 | File | Role |
 | --- | --- |
@@ -18,9 +18,9 @@ The engine of the plugin [`waf`](../plugins/waf): it runs the rules of OWASP and
 `tests/plugins.sh waf` runs everything in Docker. Without it, on Linux with Go and Rust:
 
 ```bash
-waf/rules.sh waf/crs
-go -C waf/reference run . > waf/reference.jsonl
-cd waf
+cd plugins/waf/source
+./rules.sh crs
+go -C reference run . > reference.jsonl
 cargo test --release
 cargo run --release -- /tmp/waf.sock crs
 ```

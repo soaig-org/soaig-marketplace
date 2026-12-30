@@ -20,12 +20,12 @@ lua() {
 
 waf() {
   echo "== Engine of the plugin waf: linter, unit tests and comparison with Coraza"
-  in_image docker/waf-test.Dockerfile .
+  in_image plugins/waf/source/test.Dockerfile .
 }
 
 mapper() {
   echo "== Engine of the plugin data-mapper: linter and unit tests"
-  in_image docker/mapper-test.Dockerfile .
+  in_image plugins/data-mapper/source/test.Dockerfile .
 }
 
 stack() {

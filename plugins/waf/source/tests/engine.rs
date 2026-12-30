@@ -305,7 +305,7 @@ fn reads_what_is_not_utf_8() {
 /// A field that the schema of the plugin accepts must not make the inspections fail.
 #[test]
 fn knows_the_fields_of_the_schema() {
-    let schema = include_str!("../../plugins/waf/schema.json");
+    let schema = include_str!("../../schema.json");
     let names = schema.split("\"^(").nth(1).and_then(|text| text.split(')').next()).unwrap();
     for name in names.split('|') {
         let field = format!("{name}:a");

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-for engine in waf mapper; do
+for engine in plugins/*/source; do
   for target in x86_64 aarch64; do
     (cd "$engine" && cargo tree --quiet --locked --edges normal --target "$target-unknown-linux-musl" --prefix none --format '{p} | {l}') || exit 1
   done
