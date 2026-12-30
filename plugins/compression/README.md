@@ -31,7 +31,7 @@ The gain mostly depends on the content: the more an answer repeats the same text
 | A package, PyPI | 10 KB | −62% | −64% | −63% |
 | A repository, GitHub | 7.3 KB | −76% | −77% | −77% |
 | An HTML page, the home of soaig.org | 119 KB | −81% | −83% | −81% |
-| A list of commits, GitHub | 114 KB | −83% | −82% | −82% |
+| A list of commits, GitHub | 114 KB | −83% | −82% | −81% |
 | Every version of a package, npm | 453 KB | −90% | −91% | −88% |
 | A list of issues, GitHub | 131 KB | −93% | −94% | −92% |
 
@@ -46,8 +46,8 @@ Here is what each level gives, and the processor time that each answer takes, on
 | `br`, `balanced` | −77%, 0.032 ms | −92%, 0.16 ms | −95%, 2.9 ms | 0.8 MB |
 | `br`, `small` | −78%, 0.037 ms | −92%, 0.26 ms | −95%, 5.0 ms | 1.6 MB |
 | `gzip`, `fast` | −75%, 0.023 ms | −89%, 0.053 ms | −92%, 1.4 ms | 0.3 MB |
-| `gzip`, `balanced` | −76%, 0.027 ms | −91%, 0.089 ms | −93%, 2.1 ms | 0.3 MB |
-| `gzip`, `small` | −76%, 0.030 ms | −91%, 0.16 ms | −94%, 4.2 ms | 0.3 MB |
+| `gzip`, `balanced` | −76%, 0.027 ms | −91%, 0.086 ms | −93%, 2.0 ms | 0.3 MB |
+| `gzip`, `small` | −76%, 0.028 ms | −91%, 0.13 ms | −94%, 2.8 ms | 0.3 MB |
 
 This time only counts the compression, and changes with the processor and with the answers. In the gateway, count what surrounds it too. On the same machine, with a single worker, answers of 32 KB and the level `balanced`:
 
