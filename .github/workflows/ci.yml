@@ -52,6 +52,8 @@ jobs:
           working-directory: waf/reference
       - name: go.mod is tidy
         run: go -C tests/integration mod tidy -diff && go -C waf/reference mod tidy -diff
+      - name: Interface of the plugin mcp, in Chrome
+        run: go -C tests/integration test ./view
       - name: Licenses of what the engines hold
         run: licenses/check.sh
 
