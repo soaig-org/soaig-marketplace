@@ -1,12 +1,15 @@
 plugins:
   - name: geoip
-    repository: https://github.com/soaig-org/soaig-core
+    repository: https://github.com/soaig-org/soaig-marketplace
     path: plugins/geoip
-    build: { file: docker/gateway.Dockerfile, target: package-geoip }
+    build: { file: docker/packages.Dockerfile, target: package-geoip }
     license: Apache-2.0
     versions:
+      - version: 1.1.0
+        commit: "4444444444444444444444444444444444444444"
       - version: 1.0.0
         commit: "1111111111111111111111111111111111111111"
+        repository: https://github.com/soaig-org/soaig-core
   - name: hello
     repository: https://github.com/example/soaig-plugin-hello
     path: plugin

@@ -7,12 +7,14 @@
 
 # soaig-marketplace
 
-The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), the minimalist API Gateway + APP Gateway + AI Gateway + WAF, so that a gateway only holds the ones it needs.
+The plugins of [Soaig](https://github.com/soaig-org/soaig-core), the minimalist API Gateway + APP Gateway + AI Gateway + WAF, so that a gateway only holds the ones it needs.
 
-This repository holds no code of a plugin. It lists the plugins, and a workflow builds, signs and publishes their packages in the [releases](https://github.com/soaig-org/soaig-marketplace/releases):
+A workflow builds, signs and publishes the packages in the [releases](https://github.com/soaig-org/soaig-marketplace/releases):
 
-- **Official plugins.** Their code is in [`plugins/`](https://github.com/soaig-org/soaig-core/tree/main/plugins) of soaig-core, with the gateway that they are tested with. They are in the image of the gateway too. A plugin that you install here replaces the one of the image, and changes without a new version of Soaig.
+- **Official plugins.** Their code is in [`plugins/`](plugins), each with its documentation. The few plugins that an API gateway cannot do without are in [soaig-core](https://github.com/soaig-org/soaig-core/tree/main/plugins), and in the image of the gateway.
 - **Plugins of the community.** Their code stays in the repository of their author.
+
+An installed plugin replaces the one of the image, and changes without a new version of Soaig.
 
 To install a plugin, open the page Marketplace of the portal, as an administrator.
 
@@ -21,6 +23,8 @@ To install a plugin, open the page Marketplace of the portal, as an administrato
 | [`plugins.yaml`](plugins.yaml) | The plugins, official and community, each with its repository and its commits |
 | [`marketplace.json`](marketplace.json) | The catalog that Soaig reads, with the packages |
 | [`plugins.schema.json`](plugins.schema.json), [`marketplace.schema.json`](marketplace.schema.json) | JSON Schemas of the two |
+| [`plugins/`](plugins) | Code of the official plugins |
+| [`waf/`](waf), [`mapper/`](mapper) | Engines of the plugins `waf` and `data-mapper`, in Rust |
 | [`docs/format.md`](docs/format.md) | Format of the packages, and how they are signed |
 
 ## Add your plugin
@@ -31,10 +35,9 @@ Soaig is not responsible for the code of the plugins of third parties. A plugin 
 
 ## Check a change
 
-[uv](https://docs.astral.sh/uv/) is the only requirement.
-
 ```bash
-./test.sh
+./test.sh           # the catalog: needs uv
+tests/plugins.sh    # the plugins, on a running Soaig: needs Docker
 ```
 
 ## License

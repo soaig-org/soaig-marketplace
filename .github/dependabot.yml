@@ -4,3 +4,27 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
+  - package-ecosystem: gomod
+    directories: [/tests/integration, /waf/reference]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      go: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: cargo
+    directories: [/waf, /mapper]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    # The reason is in waf/Cargo.toml.
+    ignore:
+      - { dependency-name: quick-xml, versions: [">=0.42"] }
+    groups:
+      rust: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: docker
+    directory: /docker
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    # The reason is in docker/packages.Dockerfile.
+    ignore:
+      - { dependency-name: rust, versions: [">=1.99"] }
+    groups:
+      images: { patterns: ["*"] }

@@ -78,6 +78,21 @@ build
 marketplace.json" ] || { echo "FAILED: a published version is built again" >&2; exit 1; }
 echo "ok: only the new version is built"
 
+# The plugin moves to another repository, and its versions stay where they are.
+git clone --quiet "$work/source" "$work/moved"
+moved_from() { # REPOSITORY of the versions
+  list 0.2.0 "$second" 0.1.0 "$first" | sed -e "s#repository: .*#repository: $work/moved#" -e "s#^        commit: .*#&\n        repository: $1#"
+}
+rm -r "$work/moved/plugin"
+moved_from "$work/source" > "$work/plugins.yaml"
+build
+[ "$(grep -c "\"repository\": \"$work/source\"" "$work/new/marketplace.json")" = 2 ] ||
+  { echo "FAILED: the versions do not say where their commit is" >&2; exit 1; }
+owner=$work/moved
+refuses "this key does not sign the plugins of others: hello" build
+owner=
+echo "ok: a version names the repository that it was built from"
+
 with_program() {
   list "$@" | sed 's/^    path: plugin$/&\n    build: { file: Dockerfile, target: package }/'
 }

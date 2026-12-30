@@ -37,10 +37,10 @@ def git(folder, *args):
     subprocess.run(["git", "-C", folder, *args], check=True, stdout=subprocess.DEVNULL)
 
 
-def fetch(repository, commit, folder):
-    """Puts one commit of a repository in a folder."""
+def fetch(plugin, version, folder):
+    """Puts the commit of a version in a folder."""
     git(folder, "init", "--quiet")
-    git(folder, "fetch", "--quiet", "--depth=1", repository, commit)
+    git(folder, "fetch", "--quiet", "--depth=1", version.get("repository", plugin["repository"]), version["commit"])
     git(folder, "checkout", "--quiet", "FETCH_HEAD")
 
 
@@ -69,7 +69,7 @@ def compile_new(plugins, catalog, platform, output):
                 continue
             archive = output / archive_of(f"{plugin['name']}-{version['version']}", platform)
             with tempfile.TemporaryDirectory() as source:
-                fetch(plugin["repository"], version["commit"], source)
+                fetch(plugin, version, source)
                 command = ["docker", "buildx", "build", "--platform", platform, "--file", Path(source, plugin["build"]["file"])]
                 command += ["--target", plugin["build"]["target"], "--output", f"type=tar,dest={archive}", source]
                 subprocess.run(command, check=True)
@@ -95,7 +95,7 @@ def publish(plugin, version, key, compiled, output):
     label = f"{plugin['name']} {version['version']}"
     release = f"{plugin['name']}-{version['version']}"
     with tempfile.TemporaryDirectory() as source:
-        fetch(plugin["repository"], version["commit"], source)
+        fetch(plugin, version, source)
         folder = Path(source, plugin["path"])
         text = (folder / "plugin.yaml").read_text()
         manifest = yaml.safe_load(text)
@@ -149,8 +149,9 @@ def merge(plugin, published, key, compiled, output):
                 about = manifest
         elif entry["commit"] != version["commit"]:
             raise Refused(f"{plugin['name']} {version['version']}: a published version never changes")
-        withdrawn = {"withdrawn": version["withdrawn"]} if "withdrawn" in version else {}
-        versions.append({k: v for k, v in entry.items() if k != "withdrawn"} | withdrawn)
+        # What can be said later of a version that does not change.
+        notes = {field: version[field] for field in ("repository", "withdrawn") if field in version}
+        versions.append({k: v for k, v in entry.items() if k not in ("repository", "withdrawn")} | notes)
     return {
         "name": plugin["name"],
         "summary": about["summary"],
@@ -208,7 +209,11 @@ def main():
         if options.command == "compile":
             compile_new(plugins, catalog, options.platform, options.output.resolve())
             return
-        strangers = [plugin["name"] for plugin in plugins if not plugin["repository"].startswith(options.owner)]
+        strangers = [
+            plugin["name"]
+            for plugin in plugins
+            if not all(source.get("repository", options.owner).startswith(options.owner) for source in (plugin, *plugin["versions"]))
+        ]
         if strangers:
             raise Refused(f"this key does not sign the plugins of others: {', '.join(strangers)}")
         result = build(plugins, catalog, options.key.resolve(), options.compiled, options.output.resolve())
