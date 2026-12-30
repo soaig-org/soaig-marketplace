@@ -1,7 +1,13 @@
 name: ban
-version: 0.1.1
+version: 0.1.2
 author: Soaig
 summary: Refuses for a while the addresses that attack, or pass their limits, again and again.
+description: >-
+  Closes the door for a while to the addresses that waf refuses again and again, and to those
+  that keep passing their limits if you ask for it. Each new ban lasts longer. AbuseIPDB can
+  confirm a ban first. The page Security of the portal lists the bans and lifts them. Behind a
+  load balancer, set SOAIG_TRUSTED_PROXIES first.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: security
 priority: 1950
 phases: [access, log]

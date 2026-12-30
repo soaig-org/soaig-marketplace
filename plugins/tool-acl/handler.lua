@@ -4,7 +4,7 @@
 local cjson = require "cjson.safe"
 local soaig = require "soaig"
 
-local _M = { name = "tool-acl", version = "0.1.0", priority = 860 }
+local _M = { name = "tool-acl", version = "0.1.1", priority = 860 }
 
 local MAX_MESSAGE_BYTES = 1048576
 local INVALID_REQUEST, INVALID_PARAMS, INTERNAL_ERROR = -32600, -32602, -32603

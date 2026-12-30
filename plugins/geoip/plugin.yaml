@@ -1,7 +1,13 @@
 name: geoip
-version: 0.3.0
+version: 0.3.1
 author: Soaig
 summary: Finds the country of the clients, to allow it, deny it, log it or send it to the service.
+description: >-
+  Finds the country of each client from its address, with a database that comes with the plugin:
+  the gateway calls nobody. It can allow or refuse countries, and tell the country to your
+  service and to your logs. The portal shows the traffic on a map. The country is a guess, and a
+  VPN changes it: do not rely on it alone to protect something.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: security
 priority: 1890
 phases: [access]

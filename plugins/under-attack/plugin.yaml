@@ -1,7 +1,13 @@
 name: under-attack
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Slows down or refuses the clients without a key, for the time of an attack.
+description: >-
+  Keeps your API available for the clients that have a key while an attack goes on. The others
+  are slowed down, or refused. It stops by itself at the time that you give, even when the
+  control plane is down. Give keys to your clients before you need it. An attack that fills your
+  internet connection must be stopped before the gateway, by your host.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: security
 priority: 945
 phases: [access, log]

@@ -1,7 +1,13 @@
 name: webhook-signature
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Checks that a webhook comes from GitHub, Stripe or Slack, before the service receives it.
+description: >-
+  Checks the signature of the webhooks of GitHub, Stripe and Slack, and refuses the others.
+  Anyone can call the address of a webhook, but only the provider can sign it with the secret
+  that you share. The secret stays in a file of the gateway. Use one route for each provider.
+  The service receives the webhook as it was sent.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: authentication
 priority: 990
 phases: [access]
