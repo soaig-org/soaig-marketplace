@@ -17,6 +17,16 @@ plugins:
     versions:
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+  - name: compression
+    repository: https://github.com/soaig-org/soaig-marketplace
+    path: plugins/compression
+    license: Apache-2.0
+    build:
+      file: docker/packages.Dockerfile
+      target: package-compression
+    versions:
+      - version: 0.1.0
+        commit: "662eb1c0a3e08d200796b03e94af8c3580316d38"
   - name: connection-limiting
     repository: https://github.com/soaig-org/soaig-core
     path: plugins/connection-limiting
@@ -123,14 +133,18 @@ plugins:
       - version: 0.1.0
         commit: "673f26d5fecb7f30955aeabc3538fce2294ce2a8"
   - name: response-cache
-    repository: https://github.com/soaig-org/soaig-core
+    repository: https://github.com/soaig-org/soaig-marketplace
     path: plugins/response-cache
     license: Apache-2.0
     versions:
+      - version: 0.3.0
+        commit: "662eb1c0a3e08d200796b03e94af8c3580316d38"
       - version: 0.2.0
         commit: "84a9e2329c295d00a9a1235a89ffc2698cd9a159"
+        repository: https://github.com/soaig-org/soaig-core
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
+        repository: https://github.com/soaig-org/soaig-core
         withdrawn: "Replaced by 0.2.0, for Soaig 0.8.0."
   - name: secret-mask
     repository: https://github.com/soaig-org/soaig-core
