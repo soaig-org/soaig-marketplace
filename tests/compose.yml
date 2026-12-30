@@ -1,5 +1,5 @@
 # Adds to the development stack of soaig-core a marketplace in a folder, and the tests of
-# the plugins. tests/stack.sh writes the folder.
+# the plugins, both from tests/stack.sh.
 services:
   gateway:
     environment:
@@ -18,7 +18,7 @@ services:
     hostname: test-plugins
     image: golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
     working_dir: /src
-    entrypoint: [go, test, -count=1, ./...]
+    entrypoint: [go, test, -count=1, .]
     environment:
       SOAIG_ADMIN_URL: http://control-plane:8001
       SOAIG_ADMIN_TOKEN: "${SOAIG_ADMIN_TOKEN:?}"
@@ -27,5 +27,5 @@ services:
       SOAIG_REDIS_ADDRESS: valkey:6379
       SOAIG_SECRETS_DIR: /secrets
     volumes:
-      - "${MARKET:?}/../tests/integration:/src:ro"
+      - "${INTEGRATION:?}:/src:ro"
       - ./dev/secrets:/secrets

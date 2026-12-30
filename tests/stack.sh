@@ -3,6 +3,7 @@
 # a folder that plays the marketplace, and tests them. Sourced by tests/plugins.sh.
 
 export MARKET="$PWD/.core/deploy/dev/market"
+export INTEGRATION="$PWD/tests/integration"
 stack=$PWD/.core
 plugins=$(cd plugins && echo *)
 
