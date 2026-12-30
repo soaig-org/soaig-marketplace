@@ -529,6 +529,34 @@
       ]
     },
     {
+      "name": "scheduler",
+      "summary": "Closes an API at given hours of the week.",
+      "description": "Closes a service or a route at the hours that you choose for each day of the week: at night, at the weekend, during a maintenance. The hours follow the clock of your time zone, summer time included. Meanwhile, clients get a 503 that says when to come back. What is already in progress goes on: a stream or a WebSocket connection stays open until its end.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\"/>\n    <path d=\"M12 12V3a9 9 0 0 1 7.8 13.5z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n  </g>\n</svg>\n",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.11.0 <1.0.0",
+          "commit": "cca6ea2601f7b3ee81241a0145260f6a2846c583",
+          "path": "plugins/scheduler",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/scheduler-0.1.0/scheduler-0.1.0-any.tar.gz",
+              "size": 8411,
+              "sha256": "fc406ff6f480d0f9cabd2c18dea423747998397e4cb773b234a8c85156f99ec4",
+              "signature": "s8Lt2ICVqaIZ9fN5xslZhdyt1i2JrSlJ0gPFbEh3HGhCOb+6OaKGu4Ag03CISleGc7/c/r37VyGWDtsCJHZCAQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "secret-mask",
       "summary": "Masks the emails, keys and card numbers of a request before a model receives them.",
       "category": "AI",
