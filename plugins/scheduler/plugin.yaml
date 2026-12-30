@@ -1,0 +1,16 @@
+name: scheduler
+version: 0.1.0
+author: Soaig
+summary: Closes an API at given hours of the week.
+description: >-
+  Closes a service or a route at the hours that you choose for each day of the week: at night, at
+  the weekend, during a maintenance. The hours follow the clock of your time zone, summer time
+  included. Meanwhile, clients get a 503 that says when to come back. What is already in
+  progress goes on: a stream or a WebSocket connection stays open until its end.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
+category: security
+priority: 1870
+phases: [access]
+scopes: [global, service, route]
+protocols: [http, grpc]
+soaig: ">=0.11.0 <1.0.0"
