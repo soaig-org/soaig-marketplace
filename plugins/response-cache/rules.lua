@@ -113,12 +113,13 @@ local function compile_condition(condition)
   end
   local values_of = FIELDS[field]
   local is_wanted = wildcard(name == "" and "*" or name)
-  local test = compile_all(condition.values, OPERATORS[condition.operator])
-  local found, missing = not condition["not"], condition["not"] == true
+  local operator = condition.operator:gsub("^not_", "")
+  local test = compile_all(condition.values, OPERATORS[operator])
+  local missing = operator ~= condition.operator
   return function()
     for key, value in pairs(values_of()) do
       if is_wanted(key) and passes(value, test) then
-        return found
+        return not missing
       end
     end
     return missing

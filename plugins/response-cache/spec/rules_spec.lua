@@ -70,7 +70,7 @@ describe("response-cache.rules", function()
 
   it("reverses a condition, also for an absent field", function()
     local function without(field, value)
-      return matches({ args = { a = "1" } }, { field = field, operator = "equals", values = { value }, ["not"] = true })
+      return matches({ args = { a = "1" } }, { field = field, operator = "not_equals", values = { value } })
     end
     assert.is_false(without("ARGS:a", "1"))
     assert.is_true(without("ARGS:a", "2"))

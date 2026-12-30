@@ -36,7 +36,7 @@ plugins:
             - {field: "ARGS:page", operator: equals, values: ["1", "2"]}
           ttl: 1
         - name: others
-          conditions: [{field: "ARGS:keep", operator: equals, values: ["yes"], not: true}]
+          conditions: [{field: "ARGS:keep", operator: not_equals, values: ["yes"]}]
           cache: false
   - {name: key, plugin: key-auth, route: private}
   - {name: cors, plugin: cors, route: open, config: {origins: ["https://a.test"]}}

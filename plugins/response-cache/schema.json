@@ -54,14 +54,30 @@
                   ]
                 },
                 "operator": {
-                  "description": "How to compare the field with the values. Capital letters count. In a pattern, a * stands for any text, such as `/products/*/image`.",
-                  "enum": ["equals", "contains", "starts_with", "ends_with", "wildcard"],
+                  "description": "Capital letters count. In a pattern, a * stands for any text, such as `/products/*/image`. A negative operator is also true when the field is absent.",
+                  "enum": [
+                    "equals",
+                    "not_equals",
+                    "contains",
+                    "not_contains",
+                    "starts_with",
+                    "not_starts_with",
+                    "ends_with",
+                    "not_ends_with",
+                    "wildcard",
+                    "not_wildcard"
+                  ],
                   "x-soaig-choices": [
                     { "value": "equals", "label": "is" },
+                    { "value": "not_equals", "label": "is not" },
                     { "value": "contains", "label": "contains" },
+                    { "value": "not_contains", "label": "does not contain" },
                     { "value": "starts_with", "label": "starts with" },
+                    { "value": "not_starts_with", "label": "does not start with" },
                     { "value": "ends_with", "label": "ends with" },
-                    { "value": "wildcard", "label": "follows a pattern with *" }
+                    { "value": "not_ends_with", "label": "does not end with" },
+                    { "value": "wildcard", "label": "follows a pattern with *" },
+                    { "value": "not_wildcard", "label": "does not follow a pattern with *" }
                   ]
                 },
                 "values": {
@@ -70,11 +86,6 @@
                   "minItems": 1,
                   "maxItems": 20,
                   "items": { "type": "string", "minLength": 1, "maxLength": 100 }
-                },
-                "not": {
-                  "description": "The condition is true when none of the values is found, or when the field is absent.",
-                  "type": "boolean",
-                  "default": false
                 }
               }
             },
