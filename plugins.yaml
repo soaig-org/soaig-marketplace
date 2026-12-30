@@ -33,7 +33,7 @@ plugins:
       target: package-compression
     versions:
       - version: 0.1.0
-        commit: "28f65afead5946af54cac2cfb2cfb6eaeb1f4330"
+        commit: "ef4462fe92235620ff6a28caaf286008b25588e6"
   - name: connection-limiting
     repository: https://github.com/soaig-org/soaig-marketplace
     path: plugins/connection-limiting
