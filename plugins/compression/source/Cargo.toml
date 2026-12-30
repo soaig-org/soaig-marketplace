@@ -1,0 +1,25 @@
+[package]
+name = "soaig-gzip"
+description = "Library of gzip of the plugin compression: zlib-rs with the interface of zlib"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.94.1"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "z"
+crate-type = ["cdylib"]
+
+[dependencies]
+libz-rs-sys = { version = "0.6.10", default-features = false, features = ["c-allocator", "export-symbols", "std"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+# A panic must not go through the code in C that calls this library.
+panic = "abort"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
