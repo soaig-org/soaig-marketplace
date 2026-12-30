@@ -49,7 +49,8 @@ local room = ffi.new("uint8_t[?]", ROOM)
 
 local gzip = {
   library = "libz.so.1",
-  levels = { fast = 1, balanced = 5, small = 9 },
+  -- For zlib-rs, whose level 1 leaves the answers much larger.
+  levels = { fast = 2, balanced = 6, small = 9 },
 }
 
 local Z_FLUSHES = { [_M.PART] = 0, [_M.FLUSH] = 2, [_M.LAST] = 4 }
@@ -152,7 +153,7 @@ function zstd.close(z, context)
   z.ZSTD_freeCCtx(context)
 end
 
--- The package of the plugin brings the libraries that the image does not have.
+-- The package of the plugin brings its libraries. The image only has zlib, which is slower.
 local folder
 
 --- Tells where the package is.

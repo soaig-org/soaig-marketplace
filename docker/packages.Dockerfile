@@ -54,17 +54,28 @@ FROM scratch AS package-geoip
 COPY plugins/geoip /
 COPY --from=countries /country.mmdb /
 
-# The image of the gateway does not have the libraries of the plugin compression. Brotli
-# has two of them: the first one looks for the other in its own folder.
+# Library of gzip of the plugin compression, faster than the one of the image. Rust only
+# makes a library for musl when it links the C library dynamically.
+FROM rust AS gzip
+COPY plugins/compression/source/Cargo.toml plugins/compression/source/Cargo.lock ./
+COPY plugins/compression/source/src src
+RUN RUSTFLAGS="-C target-feature=-crt-static" cargo auditable build --release --locked
+COPY licenses licenses
+RUN licenses/collect.sh rust . > /licenses.txt
+
+# The image of the gateway does not have the other libraries. Brotli has two of them: the
+# first one looks for the other in its own folder.
 FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS encoders
 RUN apk add --no-cache brotli-libs patchelf zstd-libs \
  && mkdir /lib-compression \
  && cp -L /usr/lib/libbrotlicommon.so.1 /usr/lib/libbrotlienc.so.1 /usr/lib/libzstd.so.1 /lib-compression/ \
  && patchelf --set-rpath '$ORIGIN' /lib-compression/libbrotlienc.so.1
 COPY licenses licenses
-RUN licenses/collect.sh texts brotli zstd > /licenses.txt
+COPY --from=gzip /licenses.txt /gzip.txt
+RUN { licenses/collect.sh texts brotli zstd; cat /gzip.txt; } > /licenses.txt
 
 FROM scratch AS package-compression
-COPY plugins/compression /
+COPY --exclude=source plugins/compression /
 COPY --from=encoders /lib-compression /lib
+COPY --from=gzip /src/target/release/libz.so /lib/libz.so.1
 COPY --from=encoders /licenses.txt /
