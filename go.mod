@@ -1,4 +1,4 @@
-module github.com/soaig-org/soaig-marketplace/tests/integration
+module github.com/soaig-org/soaig-marketplace
 
 go 1.27
 

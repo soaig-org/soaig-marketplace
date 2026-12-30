@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"context"
@@ -18,6 +18,8 @@ import (
 	"google.golang.org/grpc/interop/grpc_testing"
 	"google.golang.org/grpc/metadata"
 	grpcstatus "google.golang.org/grpc/status"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 // callee is a gRPC service. canceled receives a value when a client leaves.
@@ -104,7 +106,7 @@ func dial(t *testing.T, address, authority string, security credentials.Transpor
 
 func dialGateway(t *testing.T, authority string) grpc_testing.TestServiceClient {
 	t.Helper()
-	return dial(t, strings.TrimPrefix(gateway, "http://"), authority, insecure.NewCredentials())
+	return dial(t, strings.TrimPrefix(stack.Gateway, "http://"), authority, insecure.NewCredentials())
 }
 
 func connect(t *testing.T, address, authority string, security credentials.TransportCredentials) *grpc.ClientConn {

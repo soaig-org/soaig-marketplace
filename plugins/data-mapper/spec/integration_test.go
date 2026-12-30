@@ -1,10 +1,12 @@
-package integration
+package spec
 
 import (
 	"fmt"
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const mapped = `
@@ -37,7 +39,7 @@ plugins:
 const order = `{"order":{"number":42,"items":[{"price":49.9},{"price":12.5}]}}`
 
 func TestDataMapper(t *testing.T) {
-	host := workspace(t, mapped)
+	host := stack.Workspace(t, mapped)
 	engineAnswers(t, host)
 	result := func(method string) string {
 		return fmt.Sprintf(`{"received":{"id":42,"total":62.4},"method":%q,"type":"application/json"}`, method)
@@ -61,7 +63,7 @@ func TestDataMapper(t *testing.T) {
 		{"GET", "/slow/delay/1000", "", 504, "upstream_timeout"},
 		{"GET", "/closed", "", 502, "upstream_unreachable"},
 	} {
-		response, body := send(t, host, test.method, test.path, test.body, nil)
+		response, body := stack.Send(t, host, test.method, test.path, test.body, nil)
 		if response.StatusCode != test.status || !strings.Contains(body, test.answer) {
 			t.Errorf("%s %s %s: got %d %s", test.method, test.path, test.body, response.StatusCode, body)
 		}
@@ -70,27 +72,27 @@ func TestDataMapper(t *testing.T) {
 		}
 	}
 
-	waitForMetrics(t, `soaig_http_upstream_duration_seconds_count{workspace="testdatamapper",service="slow",route="slow"} `)
+	stack.WaitForMetrics(t, `soaig_http_upstream_duration_seconds_count{workspace="testdatamapper",service="slow",route="slow"} `)
 }
 
 // An upgraded connection, or bytes that the filter cannot read, would let the client
 // receive what the filter hides.
 func TestDataMapperHasNoWayAround(t *testing.T) {
-	host := workspace(t, mapped)
+	host := stack.Workspace(t, mapped)
 	engineAnswers(t, host)
-	response, _ := send(t, host, "GET", "/both/upgrade", "", map[string]string{"Connection": "Upgrade", "Upgrade": "websocket"})
+	response, _ := stack.Send(t, host, "GET", "/both/upgrade", "", map[string]string{"Connection": "Upgrade", "Upgrade": "websocket"})
 	if response.StatusCode != http.StatusUpgradeRequired {
 		t.Errorf("the connection was upgraded: %d", response.StatusCode)
 	}
-	_, body := send(t, host, "GET", "/both", "", map[string]string{"Range": "bytes=0-10", "Accept-Encoding": "gzip"})
+	_, body := stack.Send(t, host, "GET", "/both", "", map[string]string{"Range": "bytes=0-10", "Accept-Encoding": "gzip"})
 	if !strings.HasPrefix(body, `{"received":null`) {
 		t.Errorf("got %s", body)
 	}
-	response, _ = send(t, host, "GET", "/.soaig/held", "", nil)
+	response, _ = stack.Send(t, host, "GET", "/.soaig/held", "", nil)
 	if response.StatusCode != http.StatusNotFound {
 		t.Errorf("the inner location answers %d", response.StatusCode)
 	}
-	response, body = send(t, host, "HEAD", "/both", "", nil)
+	response, body = stack.Send(t, host, "HEAD", "/both", "", nil)
 	if response.StatusCode != 200 || body != "" || response.ContentLength > 0 {
 		t.Errorf("HEAD: got %d, %d bytes", response.StatusCode, response.ContentLength)
 	}
@@ -98,11 +100,11 @@ func TestDataMapperHasNoWayAround(t *testing.T) {
 
 // The cache keeps what the filter gave, and not the answer of the service.
 func TestDataMapperFillsTheCache(t *testing.T) {
-	host := workspace(t, mapped)
+	host := stack.Workspace(t, mapped)
 	engineAnswers(t, host)
 	const answer = `{"method":"GET"}`
-	eventually(t, "Soaig; hit "+answer, func() string {
-		response, body := send(t, host, "GET", "/cached", "", nil)
+	stack.Eventually(t, "Soaig; hit "+answer, func() string {
+		response, body := stack.Send(t, host, "GET", "/cached", "", nil)
 		if body != answer {
 			t.Errorf("got %d %s", response.StatusCode, body)
 		}
@@ -111,10 +113,10 @@ func TestDataMapperFillsTheCache(t *testing.T) {
 }
 
 func TestDataMapperSurvivesItsFilters(t *testing.T) {
-	host := workspace(t, mapped)
+	host := stack.Workspace(t, mapped)
 	for range 10 {
 		for _, path := range []string{"/loops", "/grows"} {
-			if response, body := send(t, host, "POST", path, "{}", nil); response.StatusCode != 503 || !strings.Contains(body, "mapping_unavailable") {
+			if response, body := stack.Send(t, host, "POST", path, "{}", nil); response.StatusCode != 503 || !strings.Contains(body, "mapping_unavailable") {
 				t.Errorf("%s: got %d %s", path, response.StatusCode, body)
 			}
 		}
@@ -125,24 +127,24 @@ func TestDataMapperSurvivesItsFilters(t *testing.T) {
 // engineAnswers waits for the engine, which starts with the first configuration.
 func engineAnswers(t *testing.T, host string) {
 	t.Helper()
-	eventually(t, "200 OK", func() string {
-		response, _ := send(t, host, "POST", "/both", order, nil)
+	stack.Eventually(t, "200 OK", func() string {
+		response, _ := stack.Send(t, host, "POST", "/both", order, nil)
 		return response.Status
 	})
 }
 
 func TestFiltersAreChecked(t *testing.T) {
-	outcome := manage(t, "POST", "/v1/filters/preview", `{"filter":".a","input":"{\"a\":[1]}"}`, 200)
+	outcome := stack.Manage(t, "POST", "/v1/filters/preview", `{"filter":".a","input":"{\"a\":[1]}"}`, 200)
 	if outcome["output"] != "[\n  1\n]" {
 		t.Errorf("got %v", outcome)
 	}
-	outcome = manage(t, "POST", "/v1/filters/preview", `{"filter":"last(range(infinite))","input":"1"}`, 200)
+	outcome = stack.Manage(t, "POST", "/v1/filters/preview", `{"filter":"last(range(infinite))","input":"1"}`, 200)
 	if problem, _ := outcome["error"].(map[string]any); problem["source"] != "result" {
 		t.Errorf("got %v", outcome)
 	}
 
-	workspace(t, mapped)
-	refused := manage(t, "PUT", "/v1/workspaces/"+strings.ToLower(t.Name())+"/config",
+	stack.Workspace(t, mapped)
+	refused := stack.Manage(t, "PUT", "/v1/workspaces/"+strings.ToLower(t.Name())+"/config",
 		"format: soaig/v1\nworkspace: "+strings.ToLower(t.Name())+"\nplugins: [{name: bad, plugin: data-mapper, config: {request: {filter: '.a |'}}}]\n", 422)
 	if text := fmt.Sprint(refused); !strings.Contains(text, "line 1, column 5: expected term, found the end") {
 		t.Errorf("got %s", text)

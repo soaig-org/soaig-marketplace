@@ -1,8 +1,10 @@
-package integration
+package spec
 
 import (
 	"net/http"
 	"testing"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const closeQuestions = `
@@ -28,14 +30,14 @@ plugins:
 `
 
 func TestSemanticCache(t *testing.T) {
-	host := workspace(t, closeQuestions)
-	settle(t)
+	host := stack.Workspace(t, closeQuestions)
+	stack.Settle(t)
 
 	// The answer of the false model holds what it received.
 	ask := func(path, messages, more, status string) string {
 		t.Helper()
 		body := `{"model":"m","messages":[` + messages + `]` + more + `}`
-		response, answer := send(t, host, "POST", path, body, map[string]string{"Content-Type": "application/json"})
+		response, answer := stack.Send(t, host, "POST", path, body, map[string]string{"Content-Type": "application/json"})
 		if response.StatusCode != http.StatusOK {
 			t.Fatalf("got %d %s", response.StatusCode, answer)
 		}
@@ -75,5 +77,11 @@ func TestSemanticCache(t *testing.T) {
 	ask(chat, question("Buy a red bicycle")+step("buy"), "", stored)
 	ask(chat, question("Buy a bicycle, red"), "", miss)
 
-	waitForMetrics(t, `soaig_semantic_cache_requests_total{workspace="testsemanticcache",route="anthropic",result="similar",served="true"} 2`)
+	stack.WaitForMetrics(t, `soaig_semantic_cache_requests_total{workspace="testsemanticcache",route="anthropic",result="similar",served="true"} 2`)
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "semantic-cache", map[string]string{
+		`"service":"s","config":{"ttl":60,"embeddings":{"provider":"ollama","model":"m"}}`: "judge",
+	})
 }

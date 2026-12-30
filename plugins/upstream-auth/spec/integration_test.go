@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"net/http"
@@ -8,6 +8,8 @@ import (
 
 	"google.golang.org/grpc/interop/grpc_testing"
 	"google.golang.org/grpc/metadata"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const accounts = `
@@ -49,13 +51,13 @@ plugins:
 `
 
 func TestUpstreamAuth(t *testing.T) {
-	saas := secret(t, "testupstreamauth", "saas")
+	saas := stack.Secret(t, "testupstreamauth", "saas")
 	name, port, _ := serveGRPC(t, &callee{canceled: make(chan struct{}, 1)})
-	host := workspace(t, strings.NewReplacer("GRPC_NAME", name, "GRPC_PORT", port).Replace(accounts))
-	key := manage(t, "POST", "/v1/workspaces/testupstreamauth/keys", `{"name":"ann","consumer":"ann"}`, 201)["key"].(string)
-	settle(t)
+	host := stack.Workspace(t, strings.NewReplacer("GRPC_NAME", name, "GRPC_PORT", port).Replace(accounts))
+	key := stack.Manage(t, "POST", "/v1/workspaces/testupstreamauth/keys", `{"name":"ann","consumer":"ann"}`, 201)["key"].(string)
+	stack.Settle(t)
 	ask := func(path string) (*http.Response, string) {
-		return send(t, host, "GET", path, "", map[string]string{"X-API-Key": key, "Authorization": "Bearer mine", "Cookie": "a=1"})
+		return stack.Send(t, host, "GET", path, "", map[string]string{"X-API-Key": key, "Authorization": "Bearer mine", "Cookie": "a=1"})
 	}
 	// The gateway reads its secrets again every 10 seconds.
 	deadline := time.Now().Add(20 * time.Second)
@@ -65,7 +67,7 @@ func TestUpstreamAuth(t *testing.T) {
 		response, body = ask("/token/session")
 	}
 
-	received := decode(t, body)
+	received := stack.Decode(t, body)
 	if received.Headers["x-token"] != saas || response.Header.Get("Set-Cookie") != "" {
 		t.Errorf("got %v %s", response.Header, body)
 	}
@@ -75,21 +77,21 @@ func TestUpstreamAuth(t *testing.T) {
 		}
 	}
 	_, body = ask("/query/items?page=2&api_key=mine")
-	if e := decode(t, body); !strings.Contains(e.URI, "api_key="+saas) || !strings.Contains(e.URI, "page=2") ||
+	if e := stack.Decode(t, body); !strings.Contains(e.URI, "api_key="+saas) || !strings.Contains(e.URI, "page=2") ||
 		strings.Contains(e.URI, "mine") || e.Headers["x-consumer-name"] != "ann" {
 		t.Errorf("got %s", body)
 	}
 	_, body = ask("/password/")
-	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, gateway, nil)
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, stack.Gateway, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	request.SetBasicAuth("bot", saas)
-	if e := decode(t, body); e.Headers["authorization"] != request.Header.Get("Authorization") {
+	if e := stack.Decode(t, body); e.Headers["authorization"] != request.Header.Get("Authorization") {
 		t.Errorf("got %s", body)
 	}
 	for path, want := range map[string]string{"/oauth/": "Bearer app:1:" + saas + ":read+write:", "/form/": "Bearer app2:" + saas + "::"} {
-		if _, body := ask(path); !strings.HasPrefix(decode(t, body).Headers["authorization"], want) {
+		if _, body := ask(path); !strings.HasPrefix(stack.Decode(t, body).Headers["authorization"], want) {
 			t.Errorf("got %s, want %s", body, want)
 		}
 	}
@@ -100,4 +102,14 @@ func TestUpstreamAuth(t *testing.T) {
 	if err != nil || answer.GetOauthScope() != "Bearer "+saas || answer.GetUsername() != "" {
 		t.Errorf("got %v, %v", answer, err)
 	}
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "upstream-auth", map[string]string{
+		`"service":"s","config":{"secret":"../other/key"}`:                                                        "config.secret",
+		`"service":"s","config":{"secret":"s","header_name":"Host"}`:                                              "config.header_name",
+		`"service":"s","config":{"secret":"s","username":"a","query_name":"b"}`:                                   "config.query_name",
+		`"service":"s","config":{"secret":"s","query_name":"b","scheme":"c"}`:                                     "config.scheme",
+		`"service":"s","config":{"secret":"s","username":"a","oauth2":{"token_url":"https://a","client_id":"b"}}`: "config.oauth2",
+	})
 }

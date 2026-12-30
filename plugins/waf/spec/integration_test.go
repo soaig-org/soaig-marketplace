@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"encoding/json"
@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const firewall = `
@@ -27,7 +29,7 @@ plugins:
 `
 
 func TestFirewall(t *testing.T) {
-	host := workspace(t, firewall)
+	host := stack.Workspace(t, firewall)
 	const (
 		query   = "?id=1%27%20OR%20%271%27=%271"
 		harmful = `{"items":[{"note":"1' OR '1'='1"}]}`
@@ -52,7 +54,7 @@ func TestFirewall(t *testing.T) {
 		{"POST", "/except/orders", harmful, 200, ""},
 		{"GET", "/except/orders" + query, "", 403, "request_blocked"},
 	} {
-		response, body := send(t, host, test.method, test.path, test.body, map[string]string{"Content-Type": "application/json"})
+		response, body := stack.Send(t, host, test.method, test.path, test.body, map[string]string{"Content-Type": "application/json"})
 		if response.StatusCode != test.status || !strings.Contains(body, test.code) {
 			t.Errorf("%s %s %s: got %d %s", test.method, test.path, test.body, response.StatusCode, body)
 		}
@@ -60,7 +62,7 @@ func TestFirewall(t *testing.T) {
 
 	want := `soaig_waf_requests_total{workspace="testfirewall",route="detect",finding="attack",refused="false"} 1`
 	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(100 * time.Millisecond) {
-		if _, body := call(t, http.MethodGet, status+"/metrics", "", nil); strings.Contains(body, want) {
+		if _, body := stack.Call(t, http.MethodGet, stack.Status+"/metrics", "", nil); strings.Contains(body, want) {
 			break
 		} else if time.Now().After(deadline) {
 			t.Fatalf("missing %s in:\n%s", want, body)
@@ -70,15 +72,15 @@ func TestFirewall(t *testing.T) {
 
 // The gateways tell the control plane what they found, for the portal.
 func TestFindings(t *testing.T) {
-	host := workspace(t, firewall)
+	host := stack.Workspace(t, firewall)
 	// The private network of the tests has no country, XX. PostgreSQL refuses a NUL in a JSON document: the report would be lost.
-	send(t, host, "GET", "/detect/orders?a%00b=1%27%20OR%20%271%27=%271", "", nil)
-	send(t, host, "GET", "/block/legacy", "", nil)
+	stack.Send(t, host, "GET", "/detect/orders?a%00b=1%27%20OR%20%271%27=%271", "", nil)
+	stack.Send(t, host, "GET", "/block/legacy", "", nil)
 
 	var got string
 	for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); time.Sleep(500 * time.Millisecond) {
 		var found []string
-		for _, item := range manage(t, "GET", "/v1/findings", "", 200)["requests"].([]any) {
+		for _, item := range stack.Manage(t, "GET", "/v1/findings", "", 200)["requests"].([]any) {
 			if entry := item.(map[string]any); entry["workspace"] == "testfindings" {
 				rules, _ := json.Marshal(entry["rules"])
 				found = append(found, fmt.Sprintf("%v %v %v %s", entry["path"], entry["country"], entry["refused"], rules))
@@ -94,52 +96,19 @@ func TestFindings(t *testing.T) {
 	t.Errorf("got %s", got)
 }
 
-func TestSecurityEvents(t *testing.T) {
-	type event struct {
-		Class    int `json:"class_uid"`
-		Action   int `json:"action_id"`
-		Metadata struct {
-			Code string `json:"event_code"`
-		} `json:"metadata"`
-	}
-	received := make(chan event, 100)
-	receiver := serve(t, func(_ http.ResponseWriter, r *http.Request) {
-		var events []event
-		if err := json.NewDecoder(r.Body).Decode(&events); err != nil {
-			t.Errorf("not a JSON array: %v", err)
-		}
-		for _, e := range events {
-			received <- e
-		}
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "waf", map[string]string{
+		`"config":{"rules":[{"name":"r","field":"ARGS","pattern":"("}]}`:                                                        "config.rules.0.pattern",
+		`"config":{"rules":[{"name":"r","field":"ARGS","pattern":"\\w{0,999}"}]}`:                                               "config.rules.0.pattern",
+		`"config":{"rules":[{"name":"r","field":"ARGS","pattern":1}]}`:                                                          "config.rules.0.pattern",
+		`"config":{"rules":[{"name":"r","field":"ARGS"}]}`:                                                                      "config.rules.0",
+		`"config":{"rules":[{"name":"r","field":"ARGS","conditions":[{"field":"ARGS","operator":"equals","values":["a"]}]}]}`:   "config.rules.0.field",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"OTHER","operator":"equals","values":["a"]}]}]}`:                 "config.rules.0.conditions.0.field",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"ARGS","operator":"is","values":["a"]}]}]}`:                      "config.rules.0.conditions.0.operator",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"ARGS","operator":"matches","values":["("]}]}]}`:                 "config.rules.0.conditions.0.values.0",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"ARGS","operator":"matches","values":["a","b"]}]}]}`:             "config.rules.0.conditions.0.values",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"CLIENT_IP","operator":"in_range","values":["10.0.0.0/64"]}]}]}`: "config.rules.0.conditions.0.values.0",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"ARGS","operator":"in_range","values":["10.0.0.0/8"]}]}]}`:       "config.rules.0.conditions.0.field",
+		`"config":{"rules":[{"name":"r","conditions":[{"field":"CLIENT_IP","operator":"equals","values":["10.0.0.1"]}]}]}`:      "config.rules.0.conditions.0.field",
 	})
-	host := workspace(t, `
-services: [{name: api, host: echo, port: 8080}]
-routes:
-  - {name: detect, service: api, hosts: [HOST], paths: [/detect]}
-  - {name: key, service: api, hosts: [HOST], paths: [/key]}
-plugins:
-  - {name: waf, plugin: waf, route: detect}
-  - {name: key, plugin: key-auth, route: key}
-  - {name: siem, plugin: siem, config: {url: "`+receiver+`", batch_size: 1}}
-`)
-	const observed, denied = 3, 2
-	for _, test := range []struct {
-		path, code string
-		action     int
-	}{
-		{"/detect?id=1%27%20OR%20%271%27=%271", "attack", observed},
-		{"/key", "unauthorized", denied},
-	} {
-		// Nothing is sent for this one.
-		send(t, host, "GET", "/detect", "", nil)
-		send(t, host, "GET", test.path, "", nil)
-		select {
-		case got := <-received:
-			if got.Class != 4002 || got.Metadata.Code != test.code || got.Action != test.action {
-				t.Errorf("%s: got %+v", test.path, got)
-			}
-		case <-time.After(10 * time.Second):
-			t.Fatalf("%s: no event came", test.path)
-		}
-	}
 }

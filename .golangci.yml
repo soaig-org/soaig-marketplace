@@ -53,9 +53,10 @@ linters:
   exclusions:
     generated: strict
     rules:
-      - path: _test\.go
+      # The tests, and what they share.
+      - path: (_test\.go$|^tests/)
         linters: [bodyclose, cyclop, dupl, funlen, gocognit, gosec, noctx]
-      - path: _test\.go
+      - path: (_test\.go$|^tests/)
         text: argument-limit
 formatters:
   enable:

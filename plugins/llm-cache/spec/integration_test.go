@@ -1,10 +1,12 @@
-package integration
+package spec
 
 import (
 	"net/http"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const cachedModels = `
@@ -23,18 +25,18 @@ plugins:
 `
 
 func TestModelCache(t *testing.T) {
-	host := workspace(t, cachedModels)
+	host := stack.Workspace(t, cachedModels)
 	keys := map[string]string{}
 	for _, name := range []string{"ann", "bob"} {
 		document := `{"name":"` + name + `","consumer":"` + name + `"}`
-		keys[name] = manage(t, "POST", "/v1/workspaces/testmodelcache/keys", document, 201)["key"].(string)
+		keys[name] = stack.Manage(t, "POST", "/v1/workspaces/testmodelcache/keys", document, 201)["key"].(string)
 	}
-	settle(t)
+	stack.Settle(t)
 
 	ask := func(consumer, path, body string) (*http.Response, string) {
 		t.Helper()
 		headers := map[string]string{"Authorization": "Bearer " + keys[consumer], "Content-Type": "application/json"}
-		response, answer := send(t, host, "POST", path, body, headers)
+		response, answer := stack.Send(t, host, "POST", path, body, headers)
 		if response.StatusCode != http.StatusOK {
 			t.Fatalf("got %d %s", response.StatusCode, answer)
 		}
@@ -76,17 +78,23 @@ func TestModelCache(t *testing.T) {
 	expect("ann", "/openai/chat/completions", `{"model":"f","messages":[],"seed":2}`, miss)
 
 	// Six calls of ann reached the provider, for 110 tokens each.
-	_, budget := send(t, host, "GET", "/openai/token-budget", "", map[string]string{"Authorization": "Bearer " + keys["ann"]})
+	_, budget := stack.Send(t, host, "GET", "/openai/token-budget", "", map[string]string{"Authorization": "Bearer " + keys["ann"]})
 	if !strings.Contains(budget, `"used":660`) {
 		t.Errorf("got %s", budget)
 	}
-	waitForMetrics(t, `soaig_llm_cache_requests_total{workspace="testmodelcache",route="anthropic",result="hit"} 2`)
+	stack.WaitForMetrics(t, `soaig_llm_cache_requests_total{workspace="testmodelcache",route="anthropic",result="hit"} 2`)
 
 	// The other gateways find them in Redis.
 	count := `EVAL "return #redis.call('keys','soaig:cache:llm-cache:*')" 0`
-	for deadline := time.Now().Add(5 * time.Second); redis(t, count) < 10; time.Sleep(50 * time.Millisecond) {
+	for deadline := time.Now().Add(5 * time.Second); stack.Redis(t, count) < 10; time.Sleep(50 * time.Millisecond) {
 		if time.Now().After(deadline) {
-			t.Fatalf("Redis holds %d answers", redis(t, count))
+			t.Fatalf("Redis holds %d answers", stack.Redis(t, count))
 		}
 	}
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "llm-cache", map[string]string{
+		`"service":"s","config":{}`: "ttl",
+	})
 }

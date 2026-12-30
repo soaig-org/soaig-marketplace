@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"fmt"
@@ -6,6 +6,8 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const banning = `
@@ -20,9 +22,9 @@ plugins:
 `
 
 func TestBan(t *testing.T) {
-	host := workspace(t, banning)
+	host := stack.Workspace(t, banning)
 	outcome := func(path string) string {
-		_, body := send(t, host, "GET", path, "", nil)
+		_, body := stack.Send(t, host, "GET", path, "", nil)
 		for _, code := range []string{"address_banned", "request_blocked", "unauthorized"} {
 			if strings.Contains(body, `"`+code+`"`) {
 				return code
@@ -45,7 +47,7 @@ func TestBan(t *testing.T) {
 	var address string
 	list := func() string {
 		address = ""
-		for _, item := range manage(t, "GET", "/v1/bans?workspace=testban", "", http.StatusOK)["items"].([]any) {
+		for _, item := range stack.Manage(t, "GET", "/v1/bans?workspace=testban", "", http.StatusOK)["items"].([]any) {
 			address = item.(map[string]any)["address"].(string)
 		}
 		if address == "" {
@@ -53,36 +55,44 @@ func TestBan(t *testing.T) {
 		}
 		return "banned"
 	}
-	eventually(t, "banned", list)
-	manage(t, "DELETE", "/v1/workspaces/testban/bans/"+url.PathEscape(address), "", http.StatusNoContent)
+	stack.Eventually(t, "banned", list)
+	stack.Manage(t, "DELETE", "/v1/workspaces/testban/bans/"+url.PathEscape(address), "", http.StatusNoContent)
 	if got := list(); got != "empty" {
 		t.Errorf("the ban is still in the list")
 	}
-	eventually(t, "", func() string { return outcome("/open") })
+	stack.Eventually(t, "", func() string { return outcome("/open") })
 	if got := outcome("/private"); got != "unauthorized" {
 		t.Errorf("got %q", got)
 	}
 }
 
 func TestBanOverTheLimit(t *testing.T) {
-	host := workspace(t, plain+`
+	host := stack.Workspace(t, stack.Plain+`
 plugins:
   - {name: speed, plugin: rate-limiting, config: {by: ip, limits: [{window: day, limit: 1}]}}
   - {name: ban, plugin: ban, config: {refusals: 10, private_addresses: true}}
 `)
 	codes := map[int]int{}
 	for range 15 {
-		response, _ := send(t, host, "GET", "/", "", nil)
+		response, _ := stack.Send(t, host, "GET", "/", "", nil)
 		codes[response.StatusCode]++
 	}
 	if codes[200] != 1 || codes[429] != 10 || codes[403] != 4 {
 		t.Errorf("got %v, want 1 answer, 10 refusals, then a ban", codes)
 	}
-	eventually(t, "0 attacks, 10 refusals", func() string {
-		for _, item := range manage(t, "GET", "/v1/bans?workspace=testbanoverthelimit", "", http.StatusOK)["items"].([]any) {
+	stack.Eventually(t, "0 attacks, 10 refusals", func() string {
+		for _, item := range stack.Manage(t, "GET", "/v1/bans?workspace=testbanoverthelimit", "", http.StatusOK)["items"].([]any) {
 			ban := item.(map[string]any)
 			return fmt.Sprintf("%v attacks, %v refusals", ban["attacks"], ban["refusals"])
 		}
 		return ""
+	})
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "ban", map[string]string{
+		`"config":{"never":["10.0.0.0/40"]}`:  "config.never.0",
+		`"config":{"abuseipdb":{"score":90}}`: "config.abuseipdb",
+		`"config":{"refusals":1}`:             "config.refusals",
 	})
 }

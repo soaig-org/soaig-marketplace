@@ -5,7 +5,7 @@ updates:
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
   - package-ecosystem: gomod
-    directories: [/tests/integration, /plugins/waf/source/reference]
+    directories: [/, /plugins/waf/source/reference]
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
     groups:

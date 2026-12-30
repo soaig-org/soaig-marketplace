@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"crypto/ecdsa"
@@ -18,6 +18,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const chained = `
@@ -104,10 +106,10 @@ func failingTLS(t *testing.T, calls chan<- string) (name, port, authority string
 func TestCertificatesOfAChain(t *testing.T) {
 	calls := make(chan string, 100)
 	name, port, authority := failingTLS(t, calls)
-	host := workspace(t, strings.NewReplacer("NAME", name, "PORT", port, "ROOT", authority).Replace(chained))
+	host := stack.Workspace(t, strings.NewReplacer("NAME", name, "PORT", port, "ROOT", authority).Replace(chained))
 	workspace := strings.TrimSuffix(host, ".test")
 
-	secret(t, workspace, "unused") // creates the folder, and removes it at the end
+	stack.Secret(t, workspace, "unused") // creates the folder, and removes it at the end
 	for _, client := range []string{"first", "last"} {
 		certificate, key := newPair(t, client)
 		file := filepath.Join(os.Getenv("SOAIG_SECRETS_DIR"), workspace, client)
@@ -116,11 +118,11 @@ func TestCertificatesOfAChain(t *testing.T) {
 		}
 	}
 	chain := func() string {
-		response, _ := send(t, host, "POST", "/chat/completions", `{"model":"a","messages":[]}`, map[string]string{"Content-Type": "application/json"})
+		response, _ := stack.Send(t, host, "POST", "/chat/completions", `{"model":"a","messages":[]}`, map[string]string{"Content-Type": "application/json"})
 		return response.Status[:3]
 	}
 	// The gateway reads the files again every 10 seconds.
-	eventually(t, "200", chain)
+	stack.Eventually(t, "200", chain)
 	for len(calls) > 0 {
 		<-calls
 	}
@@ -128,7 +130,7 @@ func TestCertificatesOfAChain(t *testing.T) {
 		t.Fatalf("got %s", got)
 	}
 	// The gateway keeps this answer before it gives it: the service still sees the certificate.
-	if _, body := send(t, host, "GET", "/kept/it", "", nil); body != `{"kept":{}}` {
+	if _, body := stack.Send(t, host, "GET", "/kept/it", "", nil); body != `{"kept":{}}` {
 		t.Errorf("got %s", body)
 	}
 	close(calls)

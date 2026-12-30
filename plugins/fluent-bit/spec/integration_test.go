@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"encoding/json"
@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 func TestExchangesToFluentBit(t *testing.T) {
@@ -25,7 +27,7 @@ func TestExchangesToFluentBit(t *testing.T) {
 		Response message `json:"response"`
 	}
 	received := make(chan exchange, 100)
-	receiver := serve(t, func(w http.ResponseWriter, r *http.Request) {
+	receiver := stack.Serve(t, func(w http.ResponseWriter, r *http.Request) {
 		var exchanges []exchange
 		if err := json.NewDecoder(r.Body).Decode(&exchanges); err != nil {
 			t.Errorf("not a JSON array: %v", err)
@@ -35,7 +37,7 @@ func TestExchangesToFluentBit(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusCreated)
 	})
-	answer := serve(t, func(w http.ResponseWriter, r *http.Request) {
+	answer := stack.Serve(t, func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.Copy(io.Discard, r.Body)
 		w.Header().Set("Set-Cookie", "session=secret")
 		_, _ = w.Write([]byte("first,"))
@@ -46,7 +48,7 @@ func TestExchangesToFluentBit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	host := workspace(t, `
+	host := stack.Workspace(t, `
 services: [{name: answer, host: `+target.Hostname()+`, port: `+target.Port()+`, max_body_size: 200000}]
 routes: [{name: all, service: answer, hosts: [HOST]}]
 plugins:
@@ -54,7 +56,7 @@ plugins:
 `)
 	exchangeOf := func(path, body string) exchange {
 		t.Helper()
-		send(t, host, "POST", path, body, map[string]string{"Authorization": "Bearer secret", "X-Trace": "visible"})
+		stack.Send(t, host, "POST", path, body, map[string]string{"Authorization": "Bearer secret", "X-Trace": "visible"})
 		select {
 		case e := <-received:
 			return e
