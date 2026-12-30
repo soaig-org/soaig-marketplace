@@ -11,6 +11,21 @@
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
         {
+          "version": "0.1.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "57392750e69ad6b039d35f3687704a58354d665d",
+          "path": "plugins/agent-guard",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/agent-guard-0.1.2/agent-guard-0.1.2-any.tar.gz",
+              "size": 3076,
+              "sha256": "f8247fbe76f0c22f5ed1128067880398a0edf48d2e6e44b3a745c3e85c2a8fa4",
+              "signature": "QNVGPOyNrB4E+NPhj9/DFwFc3nJNDJH0IcfStRZJwZwU2wBHljp9l9AIikd8DvUBGViro8KJbBXaU/U4a/mnDg=="
+            }
+          ]
+        },
+        {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
           "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
@@ -118,6 +133,21 @@
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
         {
+          "version": "0.3.2",
+          "soaig": ">=0.11.0 <1.0.0",
+          "commit": "57392750e69ad6b039d35f3687704a58354d665d",
+          "path": "plugins/fluent-bit",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/fluent-bit-0.3.2/fluent-bit-0.3.2-any.tar.gz",
+              "size": 4020,
+              "sha256": "fd6b4bfff830773420d2dd08e4d6c6251c77627852bb5b63f9db8ebc5f663af5",
+              "signature": "WcZwexU3c44qnEUmEVkmaxbf8SqXKJeva/i3qU4jpMMOzWPVaAX8TyBQgUry8jtd11ZJJeYJUHl4vpoH571SCA=="
+            }
+          ]
+        },
+        {
           "version": "0.3.1",
           "soaig": ">=0.6.0 <1.0.0",
           "commit": "757118760db0ec20ceaa43c0cf27d030ba02e80a",
@@ -215,6 +245,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.2.4",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "57392750e69ad6b039d35f3687704a58354d665d",
+          "path": "plugins/llm-proxy",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-proxy-0.2.4/llm-proxy-0.2.4-any.tar.gz",
+              "size": 12599,
+              "sha256": "09a9b11db15da30d5337f2d157cbe5d7b69f4a94a14e2d3c4519971814d8e608",
+              "signature": "LKHtjH1qZsepzs4dsFmZ09KEgvAToD1hxVaooIT+VLoH5hahDDm81GKU6n8mTndKYBrgbGHt4sNdtvQvXOJDAA=="
+            }
+          ]
+        },
         {
           "version": "0.2.3",
           "soaig": ">=0.6.0 <1.0.0",
@@ -567,6 +612,21 @@
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
         {
+          "version": "0.2.3",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "57392750e69ad6b039d35f3687704a58354d665d",
+          "path": "plugins/token-budget",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/token-budget-0.2.3/token-budget-0.2.3-any.tar.gz",
+              "size": 4625,
+              "sha256": "e938abde6c3998ced0471adbff317a31126b535d2d4ac86f815f602b52824328",
+              "signature": "UO1vr8jqeyXfqttxjXdpht2ljOBiL4QFfZMnuFr8EyzPqiKyGALCvNWpjKpKXYbybTth8j4ASg3h+zkkTdcjAg=="
+            }
+          ]
+        },
+        {
           "version": "0.2.2",
           "soaig": ">=0.9.0 <1.0.0",
           "commit": "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1",
@@ -656,6 +716,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-core",
       "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.11.0 <1.0.0",
+          "commit": "57392750e69ad6b039d35f3687704a58354d665d",
+          "path": "plugins/upstream-auth",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/upstream-auth-0.1.2/upstream-auth-0.1.2-any.tar.gz",
+              "size": 5476,
+              "sha256": "56682839a4b86b9126b36a8ec41b621e20b1b6cad08674427f2da9c1a813135d",
+              "signature": "HHeCWMCBaYGtHXjA/WKJTb2etgyAlLU1rD3aYENePd09y5wEXgMvBXUD2svza/PUBrNqZx4QsGCO7AcmcfVQDA=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
