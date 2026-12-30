@@ -9,7 +9,12 @@
 
 The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core), the minimalist API Gateway + APP Gateway + AI Gateway + WAF, so that a gateway only holds the ones it needs.
 
-**In preparation.** The first official plugins need Soaig 0.6.0, which is not released yet. They are still in the image of the gateway too.
+This repository holds no code of a plugin. It lists the plugins, and a workflow builds, signs and publishes their packages in the [releases](https://github.com/soaig-org/soaig-marketplace/releases):
+
+- **Official plugins.** Their code is in [`plugins/`](https://github.com/soaig-org/soaig-core/tree/main/plugins) of soaig-core, with the gateway that they are tested with. They are in the image of the gateway too. A plugin that you install here replaces the one of the image, and changes without a new version of Soaig.
+- **Plugins of the community.** Their code stays in the repository of their author.
+
+To install a plugin, open the page Marketplace of the portal, as an administrator.
 
 | File | Role |
 | --- | --- |
