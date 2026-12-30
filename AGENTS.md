@@ -6,7 +6,11 @@ The plugins of [Soaig](https://github.com/soaig-org/soaig-core) that are not in 
 
 | File | Role |
 | --- | --- |
+<<<<<<< HEAD
 | `plugins/<name>/` | Official plugins: `README.md`, `plugin.yaml`, `schema.json`, `logo.svg`, `handler.lua`, and its tests in `spec/` |
+=======
+| `plugins/<name>/` | Official plugins: `README.md`, `plugin.yaml`, `schema.json`, `handler.lua`, and its tests in `spec/` |
+>>>>>>> origin/main
 | `plugins/waf/source/` | `soaig-waf`, engine of the plugin `waf`, in Rust: zentinel-modsec and the OWASP rules. `reference/` compares it with Coraza |
 | `plugins/data-mapper/source/` | `soaig-mapper`, engine of the plugin `data-mapper`, in Rust: filters of jq, on jaq |
 | `docker/` | `packages.Dockerfile` makes the folders of the plugins that have a program, a library or a database. The one that tests an engine is in its folder |
