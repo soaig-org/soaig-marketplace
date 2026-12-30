@@ -25,8 +25,11 @@ services:
   - {name: first, protocol: https, host: NAME, port: PORT, path: /fail/1, client_certificate: first, authorities: ROOT}
   - {name: second, protocol: https, host: NAME, port: PORT, path: /fail/2, authorities: ROOT}
   - {name: last, protocol: https, host: NAME, port: PORT, path: /last, client_certificate: last, authorities: ROOT}
-routes: [{name: chain, service: first, hosts: [HOST]}]
+routes:
+  - {name: chain, service: first, hosts: [HOST]}
+  - {name: kept, service: last, hosts: [HOST], paths: [/kept]}
 plugins:
+  - {name: kept, plugin: data-mapper, route: kept, config: {response: {filter: "{ kept: . }"}}}
   - name: chain
     plugin: llm-proxy
     route: chain
@@ -124,12 +127,16 @@ func TestCertificatesOfAChain(t *testing.T) {
 	if got := chain(); got != "200" {
 		t.Fatalf("got %s", got)
 	}
+	// The gateway keeps this answer before it gives it: the service still sees the certificate.
+	if _, body := send(t, host, "GET", "/kept/it", "", nil); body != `{"kept":{}}` {
+		t.Errorf("got %s", body)
+	}
 	close(calls)
 	var got []string
 	for call := range calls {
 		got = append(got, call)
 	}
-	want := []string{"/fail/1/chat/completions first", "/fail/2/chat/completions ", "/last/chat/completions last"}
+	want := []string{"/fail/1/chat/completions first", "/fail/2/chat/completions ", "/last/chat/completions last", "/last/it last"}
 	if !slices.Equal(got, want) {
 		t.Errorf("got %q", got)
 	}
