@@ -72,7 +72,7 @@ To keep only some answers, end with a rule without `conditions`, which is for ev
       cache: false
 ```
 
-The conditions are written as in the plugin [`waf`](../waf). One of the `values` is enough. `not: true` is true when no value is found, and so when the field is absent.
+The conditions are written as in the plugin [`waf`](../waf). One of the `values` is enough.
 
 | Field | What it holds |
 | --- | --- |
@@ -84,6 +84,7 @@ The conditions are written as in the plugin [`waf`](../waf). One of the `values`
 | --- | --- |
 | `equals`, `contains`, `starts_with`, `ends_with` | Is, holds, starts or ends with the text. Capital letters count |
 | `wildcard` | Is like the text, where `*` stands for any text, `/` included. `"*"` alone means that the field is there |
+| `not_equals`, `not_contains`, `not_starts_with`, `not_ends_with`, `not_wildcard` | The opposite: none of the `values` is found, or the field is absent |
 
 There is no `matches` as in `waf`: a regular expression could stop the gateway for seconds on a path written for that.
 
