@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1
+# Folders of the plugins that have a program, a library or a database. The others are
+# packed as they are. plugins.yaml names the stage of each one:
+#
+#   docker build --file docker/packages.Dockerfile --target package-waf --output FOLDER .
+
+# cargo-auditable writes the list of the crates in the programs, for the scanners. Not Rust
+# 1.99 or later: its LLVM 23 compiles is_ascii_alphanumeric() to slower code, and the engine
+# of the plugin waf inspects 4% fewer requests. Measure again before an update, and remove
+# the limit from .github/dependabot.yml.
+FROM rust:1.98.1-alpine@sha256:7cc1c22d77d9432f7fe012a70e6d3e555af54c2a6832700ed7d553f1769ae89f AS rust
+RUN apk add --no-cache build-base \
+ && cargo install --locked --version 0.7.8 cargo-auditable
+WORKDIR /src
+
+# Engine of the plugin waf.
+FROM rust AS waf
+COPY waf/Cargo.toml waf/Cargo.lock waf/rules.conf ./
+COPY waf/src src
+RUN cargo auditable build --release --locked
+COPY licenses licenses
+RUN licenses/collect.sh rust . > /licenses.txt
+
+# The rules of OWASP, from their Go module.
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS rules
+COPY waf waf
+RUN waf/rules.sh /rules
+
+FROM scratch AS package-waf
+COPY plugins/waf /
+COPY --from=waf /src/target/release/soaig-waf /bin/
+COPY --from=waf /licenses.txt /
+COPY --from=rules /rules /rules
+
+# Engine of the plugin data-mapper.
+FROM rust AS mapper
+COPY mapper/Cargo.toml mapper/Cargo.lock ./
+COPY mapper/src src
+RUN cargo auditable build --release --locked
+COPY licenses licenses
+RUN licenses/collect.sh rust . > /licenses.txt
+
+FROM scratch AS package-data-mapper
+COPY plugins/data-mapper /
+COPY --from=mapper /src/target/release/soaig-mapper /bin/
+COPY --from=mapper /licenses.txt /
+
+# Countries of the addresses, for the plugin geoip. In the public domain (PDDL). It changes
+# every day under the same name: this is the only download without a fixed version.
+FROM scratch AS countries
+ADD --chmod=644 https://github.com/sapics/ip-location-db/releases/download/latest/user-country.mmdb /country.mmdb
+
+FROM scratch AS package-geoip
+COPY plugins/geoip /
+COPY --from=countries /country.mmdb /
+
+# The image of the gateway does not have the libraries of the plugin compression. Brotli
+# has two of them: the first one looks for the other in its own folder.
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS encoders
+RUN apk add --no-cache brotli-libs patchelf zstd-libs \
+ && mkdir /lib-compression \
+ && cp -L /usr/lib/libbrotlicommon.so.1 /usr/lib/libbrotlienc.so.1 /usr/lib/libzstd.so.1 /lib-compression/ \
+ && patchelf --set-rpath '$ORIGIN' /lib-compression/libbrotlienc.so.1
+COPY licenses licenses
+RUN licenses/collect.sh texts brotli zstd > /licenses.txt
+
+FROM scratch AS package-compression
+COPY plugins/compression /
+COPY --from=encoders /lib-compression /lib
+COPY --from=encoders /licenses.txt /

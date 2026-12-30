@@ -34,7 +34,7 @@ The official plugins and those of the community have the same format. The owner 
 
 > This plugin comes from a third party. Soaig is not responsible for its code, which sees all the traffic of the gateway. Install it only if you trust its author.
 
-- `commit` is the source of a version. A tag can move, a commit cannot.
+- `commit` is the source of a version. A tag can move, a commit cannot. When a plugin moves to another repository, its older versions name the one of their commit in their own `repository`.
 - `sha256` is what is installed. The commit is not enough: a compiled program is not in Git, and GitHub can compress an archive of the source in another way.
 - `withdrawn` marks a version that nobody should use any more. It stays in the list, with the reason.
 - A published version never changes. A fix is a new version.

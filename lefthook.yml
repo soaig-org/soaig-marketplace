@@ -8,6 +8,16 @@ pre-commit:
       run: gitleaks git --pre-commit --staged --redact --no-banner
       skip:
         - run: "! command -v gitleaks"
+    - name: lua lint
+      glob: "*.lua"
+      run: luacheck --quiet {staged_files}
+      skip:
+        - run: "! command -v luacheck"
+    - name: go format
+      glob: "*.go"
+      run: golangci-lint fmt --diff {staged_files}
+      skip:
+        - run: "! command -v golangci-lint"
     - name: shell lint
       glob: "*.sh"
       run: shellcheck -x {staged_files}

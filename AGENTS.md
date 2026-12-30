@@ -1,11 +1,16 @@
 # Soaig marketplace, instructions for coding agents
 
-The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A plugin runs inside the gateway and sees all the traffic: what this repository lists is trusted by every installation.
+The plugins of [Soaig](https://github.com/soaig-org/soaig-core) that are not in the image of the gateway, and the catalog of all of them. A plugin runs inside the gateway and sees all the traffic: what this repository lists is trusted by every installation.
 
 ## Structure
 
 | File | Role |
 | --- | --- |
+| `plugins/<name>/` | Official plugins: `README.md`, `plugin.yaml`, `schema.json`, `handler.lua`, `spec/` |
+| `waf/` | `soaig-waf`, engine of the plugin `waf`, in Rust: zentinel-modsec and the OWASP rules. `reference/` compares it with Coraza |
+| `mapper/` | `soaig-mapper`, engine of the plugin `data-mapper`, in Rust: filters of jq, on jaq |
+| `docker/` | `packages.Dockerfile` makes the folders of the plugins that have a program, a library or a database. The others test the engines |
+| `licenses/` | `collect.sh` puts the texts in the packages, `check.sh` refuses a license that is not in `allowed.txt` |
 | `plugins.yaml` | The plugins and their versions, official and community. People write it |
 | `marketplace.json` | The catalog that Soaig reads: packages and signatures. The publication writes it |
 | `plugins.schema.json`, `marketplace.schema.json` | JSON Schemas of the two |
@@ -13,17 +18,25 @@ The catalog of plugins of [Soaig](https://github.com/soaig-org/soaig-core). A pl
 | `docs/format.md` | Contract with soaig-core: packages, catalog and signature |
 | `keys/official.pub` | Public key of the official plugins. The gateways trust it |
 | `tools/catalog.py` | Packs, signs and checks the versions of `plugins.yaml` |
-| `tests/` | Catalogs that the schemas must accept or refuse, and the test of `catalog.py` |
+| `tools/core.sh` | Commit of soaig-core on which the plugins are tested |
+| `tests/` | Catalogs that the schemas must accept or refuse, test of `catalog.py`, `integration/`: the plugins on a running Soaig |
 
 ## Commands
 
 ```bash
 ./test.sh                 # needs uv
 tests/catalog.sh          # needs uv, openssl, docker and soaigctl
+tests/plugins.sh          # every test of the plugins, needs docker, curl and openssl
+tests/plugins.sh lua      # or waf, mapper, stack
 ```
 
 ## Rules of this repository
 
+- A plugin only uses the SDK, `require "soaig"`, documented in [its source](https://github.com/soaig-org/soaig-core/blob/main/dataplane/soaig/init.lua). It never calls the internal modules of the gateway.
+- On the path of a request, nothing blocks, and what `prepare` can compute once is not computed again.
+- Name, version, priority and phases are the same in `handler.lua` and `plugin.yaml`. A change of a plugin that must reach the users has a new version, in both.
+- The code of a version is on `main` before `plugins.yaml` names its commit: two pull requests.
+- Coverage stays above 99% for Lua and 97% for Rust. Never lower a threshold, disable a linter or skip a test to pass.
 - A published version never changes. A fix is a new version, and a dangerous one gets `withdrawn`.
 - The format changes in `docs/format.md`, in the schemas and in soaig-core together.
 - What runs the code of a plugin, `catalog.py compile`, never runs next to the private key.

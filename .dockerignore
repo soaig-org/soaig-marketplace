@@ -1,0 +1,10 @@
+.core
+.git
+docs
+packages
+compiled
+tests
+waf/crs
+waf/reference.jsonl
+waf/target
+mapper/target

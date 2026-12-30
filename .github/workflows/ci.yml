@@ -37,7 +37,45 @@ jobs:
       - name: Secrets, in the whole history
         run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner --verbose
       - name: Shell scripts
-        run: shellcheck test.sh tools/*.sh tests/*.sh
+        run: shellcheck -x test.sh tools/*.sh tests/*.sh waf/*.sh mapper/*.sh licenses/*.sh
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tests/integration/go.mod
+          cache: false
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: v2.16.0
+          working-directory: tests/integration
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: v2.16.0
+          working-directory: waf/reference
+      - name: go.mod is tidy
+        run: go -C tests/integration mod tidy -diff && go -C waf/reference mod tidy -diff
+      - name: Licenses of what the engines hold
+        run: licenses/check.sh
+
+  # The code of the plugins of this repository, on the commit of soaig-core of tools/core.sh.
+  plugins:
+    name: plugins (${{ matrix.part }}, ${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [lua, waf, mapper, stack]
+        architecture: [amd64]
+        include:
+          - { part: stack, architecture: arm64 }
+    runs-on: ${{ matrix.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tests/plugins.sh "$PART"
+        env:
+          PART: ${{ matrix.part }}
 
   compile:
     permissions:

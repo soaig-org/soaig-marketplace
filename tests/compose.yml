@@ -1,0 +1,31 @@
+# Adds to the development stack of soaig-core a marketplace in a folder, and the tests of
+# the plugins. tests/stack.sh writes the folder.
+services:
+  gateway:
+    environment:
+      SOAIG_MARKETPLACE_KEYS: /market/key.pub
+    volumes: ["${MARKET:?}:/market:ro"]
+
+  control-plane:
+    environment:
+      SOAIG_MARKETPLACE: /market
+      SOAIG_MARKETPLACE_KEYS: /market/key.pub
+    volumes: ["${MARKET:?}:/market:ro"]
+
+  test-plugins:
+    profiles: [test]
+    # The tests write it in YAML: the number of the container may read as a number there.
+    hostname: test-plugins
+    image: golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+    working_dir: /src
+    entrypoint: [go, test, -count=1, ./...]
+    environment:
+      SOAIG_ADMIN_URL: http://control-plane:8001
+      SOAIG_ADMIN_TOKEN: "${SOAIG_ADMIN_TOKEN:?}"
+      SOAIG_GATEWAY_URL: http://gateway:8000
+      SOAIG_STATUS_URL: http://gateway:8100
+      SOAIG_REDIS_ADDRESS: valkey:6379
+      SOAIG_SECRETS_DIR: /secrets
+    volumes:
+      - "${MARKET:?}/../tests/integration:/src:ro"
+      - ./dev/secrets:/secrets

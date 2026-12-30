@@ -1,0 +1,9 @@
+plugins:
+  - name: hello
+    repository: https://github.com/example/hello
+    path: plugin
+    license: MIT
+    versions:
+      - version: 0.1.0
+        commit: "2222222222222222222222222222222222222222"
+        repository: https://example.com/hello
