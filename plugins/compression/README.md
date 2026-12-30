@@ -35,30 +35,24 @@ The gain mostly depends on the content: the more an answer repeats the same text
 | Every version of a package, npm | 453 KB | −90% | −91% | −88% |
 | A list of issues, GitHub | 131 KB | −93% | −94% | −92% |
 
-Here is what each level gives, and the processor time that each answer takes, on one core of a development machine (Intel Xeon at 2.1 GHz). The answer of 2 KB is an invented list of orders, the two others are lists of issues of GitHub, among the answers that compress the best:
+Here is what each level gives on a JSON answer of 32 KB, taken from the public API of GitHub, with a gateway limited to one core of an Apple M5 Pro. The memory was measured on a Linux server:
 
-| | 2 KB | 32 KB | 723 KB | Memory for each answer in progress |
-| --- | --- | --- | --- | --- |
-| `zstd`, `fast` | −76%, 0.022 ms | −91%, 0.043 ms | −94%, 0.54 ms | 0.3 MB |
-| `zstd`, `balanced` | −76%, 0.025 ms | −91%, 0.048 ms | −94%, 0.56 ms | 0.5 MB |
-| `zstd`, `small` | −77%, 0.032 ms | −92%, 0.23 ms | −95%, 2.4 ms | 2.8 MB |
-| `br`, `fast` | −75%, 0.010 ms | −85%, 0.078 ms | −83%, 2.5 ms | 0.1 MB |
-| `br`, `balanced` | −77%, 0.032 ms | −92%, 0.16 ms | −95%, 2.9 ms | 0.8 MB |
-| `br`, `small` | −78%, 0.037 ms | −92%, 0.26 ms | −95%, 5.0 ms | 1.6 MB |
-| `gzip`, `fast` | −75%, 0.023 ms | −89%, 0.053 ms | −92%, 1.4 ms | 0.3 MB |
-| `gzip`, `balanced` | −76%, 0.027 ms | −91%, 0.086 ms | −93%, 2.0 ms | 0.3 MB |
-| `gzip`, `small` | −76%, 0.028 ms | −91%, 0.13 ms | −94%, 2.8 ms | 0.3 MB |
+| Encoding | Level | Size removed | Answers per second | More processor time for each answer | Memory for each answer in progress |
+| --- | --- | --- | --- | --- | --- |
+| Without the plugin | | | 49,100 | | |
+| `zstd` | `fast` | −86% | 16,200 | 0.04 ms | 0.3 MB |
+| `zstd` | `balanced` | −87% | 16,100 | 0.04 ms | 0.5 MB |
+| `zstd` | `small` | −87% | 7,600 | 0.11 ms | 2.8 MB |
+| `gzip` | `fast` | −85% | 11,500 | 0.07 ms | 0.3 MB |
+| `gzip` | `balanced` | −86% | 9,900 | 0.08 ms | 0.3 MB |
+| `gzip` | `small` | −87% | 8,200 | 0.10 ms | 0.3 MB |
+| `br` | `fast` | −82% | 11,100 | 0.07 ms | 0.1 MB |
+| `br` | `balanced` | −87% | 7,500 | 0.11 ms | 0.8 MB |
+| `br` | `small` | −87% | 5,700 | 0.16 ms | 1.6 MB |
 
-This time only counts the compression, and changes with the processor and with the answers. In the gateway, count what surrounds it too. On the same machine, with a single worker, answers of 32 KB and the level `balanced`:
+The time grows with the answer. For an HTML page of 119 KB at the level `balanced`, count 0.13 ms with `zstd`, 0.32 ms with `gzip` and 0.50 ms with `br`.
 
-| | Answers per second | More time for each answer |
-| --- | --- | --- |
-| Without the plugin | 19,400 | |
-| `zstd` | 5,600 | 0.13 ms |
-| `gzip` | 4,100 | 0.19 ms |
-| `br` | 2,400 | 0.36 ms |
-
-Multiply this extra time by the number of compressed answers per second to know what you need: 1,000 answers per second with `zstd` take 0.13 core more.
+These numbers change with the processor and with the answers. Multiply the extra time by the number of compressed answers per second to know what you need: 1,000 answers of 32 KB per second with `zstd` at the level `balanced` take 0.04 core more.
 
 This time is taken from the other requests. On a fast network between your own services, leave the plugin out.
 
