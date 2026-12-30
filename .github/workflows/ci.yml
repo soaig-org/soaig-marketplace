@@ -80,7 +80,7 @@ jobs:
   compile:
     permissions:
       contents: read
-    uses: ./.github/workflows/compile.yml
+    uses: ./.github/workflows/compile.yml # zizmor: ignore[self-repository]
 
   test:
     needs: compile

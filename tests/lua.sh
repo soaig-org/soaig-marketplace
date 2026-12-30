@@ -9,7 +9,7 @@ distribution() {
   env -u LUA_CPATH LUA_PATH="/opt/luacov/src/?.lua;;" "$@"
 }
 
-distribution luacheck --quiet plugins
+distribution luacheck --quiet plugins tests
 
 rm -f /tmp/luacov.*.out
 # The memory zones that the gateway declares.

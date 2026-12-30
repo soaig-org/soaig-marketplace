@@ -19,7 +19,7 @@ The plugins of [Soaig](https://github.com/soaig-org/soaig-core) that are not in 
 | `keys/official.pub` | Public key of the official plugins. The gateways trust it |
 | `tools/catalog.py` | Packs, signs and checks the versions of `plugins.yaml` |
 | `tools/core.sh` | Commit of soaig-core on which the plugins are tested |
-| `tests/` | Catalogs that the schemas must accept or refuse, test of `catalog.py`, `integration/`: the plugins on a running Soaig |
+| `tests/` | Catalogs that the schemas must accept or refuse, test of `catalog.py`, `manifests_spec.lua`: the files of a plugin agree, `integration/`: the plugins on a running Soaig |
 
 ## Commands
 

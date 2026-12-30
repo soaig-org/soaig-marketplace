@@ -19,7 +19,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
-    uses: ./.github/workflows/compile.yml
+    uses: ./.github/workflows/compile.yml # zizmor: ignore[self-repository]
 
   publish:
     needs: compile

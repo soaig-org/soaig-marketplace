@@ -7,5 +7,5 @@ require("jit").off()
 require("luacov.runner").init(".luacov")
 
 _G.helpers = dofile(".core/dataplane/spec/helpers.lua")
-_G.arg = { [0] = "busted", "--output=plainTerminal", "plugins" }
+_G.arg = { [0] = "busted", "--output=plainTerminal", "tests/manifests_spec.lua", "plugins" }
 require "busted.runner"({ standalone = false })
