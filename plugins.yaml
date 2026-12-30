@@ -6,6 +6,8 @@ plugins:
     path: plugins/agent-guard
     license: Apache-2.0
     versions:
+      - version: 0.1.2
+        commit: "57392750e69ad6b039d35f3687704a58354d665d"
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: ban
@@ -37,6 +39,8 @@ plugins:
     path: plugins/fluent-bit
     license: Apache-2.0
     versions:
+      - version: 0.3.2
+        commit: "57392750e69ad6b039d35f3687704a58354d665d"
       - version: 0.3.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: geoip
@@ -64,6 +68,8 @@ plugins:
     path: plugins/llm-proxy
     license: Apache-2.0
     versions:
+      - version: 0.2.4
+        commit: "57392750e69ad6b039d35f3687704a58354d665d"
       - version: 0.2.3
         commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
       - version: 0.2.2
@@ -152,6 +158,8 @@ plugins:
     path: plugins/token-budget
     license: Apache-2.0
     versions:
+      - version: 0.2.3
+        commit: "57392750e69ad6b039d35f3687704a58354d665d"
       - version: 0.2.2
         commit: "1c6cd37a5b9a0ce49dc25b4067ce91fc58aca7c1"
       - version: 0.2.1
@@ -175,6 +183,8 @@ plugins:
     path: plugins/upstream-auth
     license: Apache-2.0
     versions:
+      - version: 0.1.2
+        commit: "57392750e69ad6b039d35f3687704a58354d665d"
       - version: 0.1.1
         commit: "757118760db0ec20ceaa43c0cf27d030ba02e80a"
   - name: waf
