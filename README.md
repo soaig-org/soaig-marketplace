@@ -25,6 +25,7 @@ To install a plugin, open the page Marketplace of the portal, as an administrato
 | [`plugins.schema.json`](plugins.schema.json), [`marketplace.schema.json`](marketplace.schema.json) | JSON Schemas of the two |
 | [`plugins/`](plugins) | Code of the official plugins |
 | [`plugins/waf/source/`](plugins/waf/source), [`plugins/data-mapper/source/`](plugins/data-mapper/source) | Engines of the plugins `waf` and `data-mapper`, in Rust. They are compiled in the packages, without their source |
+| [`plugins/compression/source/`](plugins/compression/source) | Library of gzip of the plugin `compression`, in Rust, compiled the same way |
 | [`docs/format.md`](docs/format.md) | Format of the packages, and how they are signed |
 
 ## Add your plugin
