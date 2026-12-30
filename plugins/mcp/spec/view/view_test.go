@@ -34,7 +34,7 @@ func TestView(t *testing.T) {
 	report := make(chan string, 1)
 	pages := http.NewServeMux()
 	pages.HandleFunc("GET /{$}", serve("host.html"))
-	pages.HandleFunc("GET /view", serve("../../../plugins/mcp/view.html"))
+	pages.HandleFunc("GET /view", serve("../../view.html"))
 	pages.HandleFunc("POST /report", func(_ http.ResponseWriter, r *http.Request) {
 		failures, _ := io.ReadAll(r.Body)
 		report <- string(failures)

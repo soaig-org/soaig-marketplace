@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"net/http"
@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const cached = `
@@ -52,17 +54,17 @@ func cacheOf(generation string) string {
 }
 
 func TestResponseCache(t *testing.T) {
-	host := workspace(t, cacheOf("1"))
+	host := stack.Workspace(t, cacheOf("1"))
 	keys := map[string]string{}
 	for _, name := range []string{"ann", "bob"} {
 		document := `{"name":"` + name + `","consumer":"` + name + `"}`
-		keys[name] = manage(t, "POST", "/v1/workspaces/testresponsecache/keys", document, 201)["key"].(string)
+		keys[name] = stack.Manage(t, "POST", "/v1/workspaces/testresponsecache/keys", document, 201)["key"].(string)
 	}
-	settle(t)
+	stack.Settle(t)
 
 	get := func(path string, headers map[string]string) (*http.Response, string) {
 		t.Helper()
-		return send(t, host, "GET", path, "", headers)
+		return stack.Send(t, host, "GET", path, "", headers)
 	}
 	// repeat asks twice, and tells whether the second answer came from the cache.
 	repeat := func(path string, headers map[string]string) (*http.Response, bool) {
@@ -188,12 +190,12 @@ func TestResponseCache(t *testing.T) {
 
 	t.Run("does not keep half an answer", func(t *testing.T) {
 		for range 2 {
-			request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, gateway+"/open/cut", nil)
+			request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, stack.Gateway+"/open/cut", nil)
 			if err != nil {
 				t.Fatal(err)
 			}
 			request.Host = host
-			response, err := client.Do(request)
+			response, err := stack.Client.Do(request)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -206,7 +208,7 @@ func TestResponseCache(t *testing.T) {
 
 	t.Run("answers the tools of agents", func(t *testing.T) {
 		use := func() string {
-			response, body := send(t, host, "POST", "/tools/mcp", `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"number","arguments":{}}}`,
+			response, body := stack.Send(t, host, "POST", "/tools/mcp", `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"number","arguments":{}}}`,
 				map[string]string{"Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
 			if response.StatusCode != http.StatusOK || !strings.Contains(body, `"text"`) {
 				t.Fatalf("got %d %s", response.StatusCode, body)
@@ -220,16 +222,24 @@ func TestResponseCache(t *testing.T) {
 
 	t.Run("forgets", func(t *testing.T) {
 		_, first := get("/open/number", nil)
-		send(t, host, "PUT", "/open/number", "{}", nil)
+		stack.Send(t, host, "PUT", "/open/number", "{}", nil)
 		_, second := get("/open/number", nil)
 		if first == second {
 			t.Error("an answer survived a change")
 		}
-		apply(t, "testresponsecache", cacheOf("2"))
+		stack.Apply(t, "testresponsecache", cacheOf("2"))
 		if _, third := get("/open/number", nil); second == third {
 			t.Error("an answer survived a new generation")
 		}
 	})
 
-	waitForMetrics(t, `soaig_cache_requests_total{workspace="testresponsecache",route="tools",result="hit"}`)
+	stack.WaitForMetrics(t, `soaig_cache_requests_total{workspace="testresponsecache",route="tools",result="hit"}`)
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "response-cache", map[string]string{
+		`"service":"s","config":{}`: "ttl",
+		`"service":"s","config":{"ttl":60,"rules":[{"name":"r","conditions":[{"field":"REQUEST_BODY","operator":"equals","values":["a"]}]}]}`: "config.rules.0.conditions.0.field",
+		`"service":"s","config":{"ttl":60,"rules":[{"name":"r","conditions":[{"field":"ARGS:a","operator":"matches","values":["a"]}]}]}`:      "config.rules.0.conditions.0.operator",
+	})
 }

@@ -1,9 +1,11 @@
-package integration
+package spec
 
 import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const maskedPrompts = `
@@ -22,12 +24,12 @@ plugins:
 `
 
 func TestSecretMask(t *testing.T) {
-	host := workspace(t, maskedPrompts)
-	settle(t)
+	host := stack.Workspace(t, maskedPrompts)
+	stack.Settle(t)
 	ask := func(path, text string) (int, string) {
 		t.Helper()
 		body := `{"model":"m","messages":[{"role":"user","content":"` + text + `"}]}`
-		response, answer := send(t, host, "POST", path, body, map[string]string{"Content-Type": "application/json"})
+		response, answer := stack.Send(t, host, "POST", path, body, map[string]string{"Content-Type": "application/json"})
 		return response.StatusCode, answer
 	}
 	const text = "bob@example.com paid with 4111 1111 1111 1111"
@@ -44,8 +46,14 @@ func TestSecretMask(t *testing.T) {
 		}
 	}
 
-	if response, answer := send(t, host, "POST", "/messages/messages", text, nil); response.StatusCode != http.StatusBadRequest {
+	if response, answer := stack.Send(t, host, "POST", "/messages/messages", text, nil); response.StatusCode != http.StatusBadRequest {
 		t.Errorf("a body that is not JSON: got %d %s", response.StatusCode, answer)
 	}
-	waitForMetrics(t, `soaig_secret_mask_values_total{workspace="testsecretmask",route="chat",type="card"} 1`)
+	stack.WaitForMetrics(t, `soaig_secret_mask_values_total{workspace="testsecretmask",route="chat",type="card"} 1`)
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "secret-mask", map[string]string{
+		`"service":"s","config":{"types":["phone"]}`: "config.types",
+	})
 }

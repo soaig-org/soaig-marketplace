@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"crypto"
@@ -7,12 +7,13 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"net/url"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 // openIDProvider is a false provider, which signs everybody in as ann.
@@ -74,7 +75,7 @@ func newOpenIDProvider(t *testing.T, secret string) *openIDProvider {
 		t.Fatal(err)
 	}
 	provider := &openIDProvider{t: t, key: key, secret: secret}
-	provider.address = serve(t, func(w http.ResponseWriter, r *http.Request) {
+	provider.address = stack.Serve(t, func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(provider.answer(r))
 	})
 	return provider
@@ -83,7 +84,7 @@ func newOpenIDProvider(t *testing.T, secret string) *openIDProvider {
 // browse asks for a page without following the redirections.
 func browse(t *testing.T, host, path string, cookies map[string]string) (int, *url.URL, string) {
 	t.Helper()
-	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, gateway+path, nil)
+	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, stack.Gateway+path, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +94,7 @@ func browse(t *testing.T, host, path string, cookies map[string]string) (int, *u
 	for name, value := range cookies {
 		request.AddCookie(&http.Cookie{Name: name, Value: value}) // #nosec G124 -- sent by the browser
 	}
-	browser := *client
+	browser := *stack.Client
 	browser.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	response, err := browser.Do(request)
 	if err != nil {
@@ -113,8 +114,8 @@ func browse(t *testing.T, host, path string, cookies map[string]string) (int, *u
 }
 
 func TestOpenIDConnect(t *testing.T) {
-	provider := newOpenIDProvider(t, secret(t, "testopenidconnect", "sso"))
-	host := workspace(t, strings.ReplaceAll(`
+	provider := newOpenIDProvider(t, stack.Secret(t, "testopenidconnect", "sso"))
+	host := stack.Workspace(t, strings.ReplaceAll(`
 services: [{name: echo, host: echo, port: 8080}]
 routes:
   - {name: api, service: echo, hosts: [HOST], paths: [/api]}
@@ -143,8 +144,8 @@ plugins:
 			"": 401, "opaque": 200, "unknown": 401,
 			provider.token(map[string]any{"aud": "api"}): 200, provider.token(map[string]any{"aud": "web"}): 401,
 		} {
-			response, body := send(t, host, "GET", "/api", "", map[string]string{"Authorization": "Bearer " + token})
-			if response.StatusCode != want || (want == 200 && decode(t, body).Headers["x-consumer-name"] != "ann") {
+			response, body := stack.Send(t, host, "GET", "/api", "", map[string]string{"Authorization": "Bearer " + token})
+			if response.StatusCode != want || (want == 200 && stack.Decode(t, body).Headers["x-consumer-name"] != "ann") {
 				t.Errorf("%.20s: got %d, want %d: %s", token, response.StatusCode, want, body)
 			}
 		}
@@ -170,7 +171,7 @@ plugins:
 		if status != http.StatusOK {
 			t.Fatalf("got %d: %s", status, body)
 		}
-		received := decode(t, body).Headers
+		received := stack.Decode(t, body).Headers
 		if received["x-email"] != "ann@example.com" || received["x-consumer-name"] != "ann" || received["cookie"] != "" {
 			t.Errorf("the service received %v", received)
 		}
@@ -189,33 +190,10 @@ func awaitSecret(t *testing.T, host, path string) {
 	t.Helper()
 	deadline := time.Now().Add(20 * time.Second)
 	for time.Now().Before(deadline) {
-		if response, _ := send(t, host, "GET", path, "", nil); response.StatusCode != http.StatusServiceUnavailable {
+		if response, _ := stack.Send(t, host, "GET", path, "", nil); response.StatusCode != http.StatusServiceUnavailable {
 			return
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
 	t.Fatal("the gateway did not read its secret")
-}
-
-// tokenIssuer starts an identity provider. It returns its address, and what signs a token.
-func tokenIssuer(t *testing.T) (string, func(subject string, expires time.Time) string) {
-	t.Helper()
-	key, err := rsa.GenerateKey(rand.Reader, 2048)
-	if err != nil {
-		t.Fatal(err)
-	}
-	encode := base64.RawURLEncoding.EncodeToString
-	address := serve(t, func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = fmt.Fprintf(w, `{"keys":[{"kty":"RSA","kid":"k1","use":"sig","n":%q,"e":"AQAB"}]}`, encode(key.N.Bytes()))
-	})
-	return address, func(subject string, expires time.Time) string {
-		signed := encode([]byte(`{"alg":"RS256","kid":"k1"}`)) + "." +
-			encode(fmt.Appendf(nil, `{"iss":"test","aud":"api","sub":%q,"exp":%d}`, subject, expires.Unix()))
-		digest := sha256.Sum256([]byte(signed))
-		signature, err := rsa.SignPKCS1v15(nil, key, crypto.SHA256, digest[:])
-		if err != nil {
-			t.Fatal(err)
-		}
-		return "Bearer " + signed + "." + encode(signature)
-	}
 }

@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"fmt"
@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 // waitForCosts waits until the costs of a workspace are these lines, which start with the
@@ -16,7 +18,7 @@ func waitForCosts(t *testing.T, workspace, want string) {
 	t.Helper()
 	var got string
 	for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); time.Sleep(500 * time.Millisecond) {
-		_, file := call(t, "GET", admin+"/v1/costs?format=csv&workspace="+workspace, "", map[string]string{"Authorization": "Bearer " + token})
+		_, file := stack.Call(t, "GET", stack.Admin+"/v1/costs?format=csv&workspace="+workspace, "", map[string]string{"Authorization": "Bearer " + stack.Token})
 		_, lines, _ := strings.Cut(file, "\n")
 		got = regexp.MustCompile(`(?m)^[0-9-]+,`+workspace+`,`).ReplaceAllString(lines, "")
 		if got == want {
@@ -29,7 +31,7 @@ func waitForCosts(t *testing.T, workspace, want string) {
 // The first provider is down: the prices of the one that answers apply. Each consumer has
 // its own budget.
 func TestCostsOfTokens(t *testing.T) {
-	host := workspace(t, `
+	host := stack.Workspace(t, `
 services: [{name: closed, host: echo, port: 1}, {name: llm, host: echo, port: 8080, path: /llm/v1}]
 consumers: [{name: ann}, {name: bob}]
 plugins:
@@ -51,11 +53,11 @@ plugins:
 	name := strings.TrimSuffix(host, ".test")
 	keys := map[string]string{}
 	for _, consumer := range []string{"ann", "bob"} {
-		keys[consumer] = manage(t, "POST", "/v1/workspaces/"+name+"/keys", `{"name":"`+consumer+`","consumer":"`+consumer+`"}`, 201)["key"].(string)
+		keys[consumer] = stack.Manage(t, "POST", "/v1/workspaces/"+name+"/keys", `{"name":"`+consumer+`","consumer":"`+consumer+`"}`, 201)["key"].(string)
 	}
-	settle(t)
+	stack.Settle(t)
 	ask := func(consumer string) (*http.Response, string) {
-		return send(t, host, "POST", "/ai/chat/completions", `{"model":"m"}`, map[string]string{"Authorization": "Bearer " + keys[consumer]})
+		return stack.Send(t, host, "POST", "/ai/chat/completions", `{"model":"m"}`, map[string]string{"Authorization": "Bearer " + keys[consumer]})
 	}
 	// Each call costs 60 x 0.001 + 40 x 0.0001 + 10 x 0.005 = 0.114.
 	for i, want := range []int{http.StatusOK, http.StatusOK, http.StatusTooManyRequests} {
@@ -80,7 +82,7 @@ plugins:
 	waitForCosts(t, name, lines("ann", 2)+lines("bob", 1))
 
 	var budgets []string
-	for _, item := range manage(t, "GET", "/v1/cost-budgets?workspace="+name, "", 200)["items"].([]any) {
+	for _, item := range stack.Manage(t, "GET", "/v1/cost-budgets?workspace="+name, "", 200)["items"].([]any) {
 		b := item.(map[string]any)
 		budgets = append(budgets, fmt.Sprintf("%v %v/%v %v", b["consumer"], b["spent"], b["budget"], b["each_consumer"]))
 	}
@@ -91,7 +93,7 @@ plugins:
 
 // Each answer of a service has its price, by consumer. A failure has none.
 func TestCosts(t *testing.T) {
-	host := workspace(t, `
+	host := stack.Workspace(t, `
 services: [{name: echo, host: echo, port: 8080}, {name: closed, host: echo, port: 1}]
 routes:
   - {name: echo, service: echo, hosts: [HOST], paths: [/echo]}
@@ -104,14 +106,23 @@ plugins:
 `)
 	name := strings.TrimSuffix(host, ".test")
 	for consumer, calls := range map[string]int{"mobile": 3, "partner": 2} {
-		key := manage(t, "POST", "/v1/workspaces/"+name+"/keys", `{"name":"`+consumer+`","consumer":"`+consumer+`"}`, 201)["key"].(string)
-		settle(t)
+		key := stack.Manage(t, "POST", "/v1/workspaces/"+name+"/keys", `{"name":"`+consumer+`","consumer":"`+consumer+`"}`, 201)["key"].(string)
+		stack.Settle(t)
 		for range calls {
-			send(t, host, "GET", "/echo", "", map[string]string{"X-API-Key": key})
-			send(t, host, "GET", "/closed", "", map[string]string{"X-API-Key": key})
-			send(t, host, "GET", "/echo", "", nil)
+			stack.Send(t, host, "GET", "/echo", "", map[string]string{"X-API-Key": key})
+			stack.Send(t, host, "GET", "/closed", "", map[string]string{"X-API-Key": key})
+			stack.Send(t, host, "GET", "/echo", "", nil)
 		}
 	}
 	const want = "echo,echo,mobile,0.1,EUR,3,0.3,,,,0\n" + "echo,echo,partner,0.00001,USD,2,0.00002,,,,0\n"
 	waitForCosts(t, name, want)
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "pricing", map[string]string{
+		`"config":{"price":-1}`:                               "config.price",
+		`"config":{"token_prices":[{"model":"m","input":1}]}`: "config.token_prices.0",
+		`"config":{"price":1,"currency":"euro"}`:              "config.currency",
+		`"config":{"price":1,"budget":0}`:                     "config.budget",
+	})
 }

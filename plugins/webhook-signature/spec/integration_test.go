@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"crypto/hmac"
@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const webhooks = `
@@ -28,8 +30,8 @@ plugins:
 `
 
 func TestWebhookSignature(t *testing.T) {
-	key := secret(t, "testwebhooksignature", "hook")
-	host := workspace(t, webhooks)
+	key := stack.Secret(t, "testwebhooksignature", "hook")
+	host := stack.Workspace(t, webhooks)
 	sign := func(text string) string {
 		mac := hmac.New(sha256.New, []byte(key))
 		mac.Write([]byte(text))
@@ -49,10 +51,10 @@ func TestWebhookSignature(t *testing.T) {
 
 	// The gateway reads its secrets again every 10 seconds.
 	deadline := time.Now().Add(20 * time.Second)
-	response, _ := send(t, host, "POST", "/github", "{}", github("{}"))
+	response, _ := stack.Send(t, host, "POST", "/github", "{}", github("{}"))
 	for response.StatusCode == http.StatusServiceUnavailable && time.Now().Before(deadline) {
 		time.Sleep(250 * time.Millisecond)
-		response, _ = send(t, host, "POST", "/github", "{}", github("{}"))
+		response, _ = stack.Send(t, host, "POST", "/github", "{}", github("{}"))
 	}
 
 	// Larger than what nginx keeps in memory: the gateway reads it from a file.
@@ -71,11 +73,17 @@ func TestWebhookSignature(t *testing.T) {
 		{"/slack", "a=1&b=%20", slack("a=1&b=%20", 100), http.StatusUnauthorized},
 		{"/small", large, github(large), http.StatusRequestEntityTooLarge},
 	} {
-		response, answer := send(t, host, "POST", c.path, c.body, c.headers)
+		response, answer := stack.Send(t, host, "POST", c.path, c.body, c.headers)
 		if response.StatusCode != c.status {
 			t.Errorf("%s: got %d, want %d", c.path, response.StatusCode, c.status)
-		} else if c.status == http.StatusOK && decode(t, answer).Body != c.body {
+		} else if c.status == http.StatusOK && stack.Decode(t, answer).Body != c.body {
 			t.Errorf("%s: the service did not receive the body as it was sent", c.path)
 		}
 	}
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "webhook-signature", map[string]string{
+		`"service":"s","config":{"provider":"github"}`: "secret",
+	})
 }

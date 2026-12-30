@@ -7,7 +7,7 @@ Your plugin stays in your repository, and you stay its owner. The marketplace on
 ## 1. Write the plugin
 
 1. Create a public repository from [soaig-plugin-template](https://github.com/soaig-org/soaig-plugin-template): click **Use this template**. A fork works too.
-2. Write the plugin, with a check in `test.sh` for each of its behaviors.
+2. Write the plugin, with a check in `test.sh` for each of its behaviors. A plugin holds its own tests, in its repository. The ones in the folder `spec` of the plugin never enter its package.
 3. Fill in `plugin/plugin.yaml`: the name, the version, the author, the summary, the category, and the versions of Soaig that it supports. The marketplace reads them there.
 4. Add a license that allows everyone to use and share the plugin.
 5. Push, and wait until the CI of your repository is green.

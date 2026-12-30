@@ -1,9 +1,11 @@
-package integration
+package spec
 
 import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const validated = `
@@ -52,7 +54,7 @@ plugins:
 `
 
 func TestRequestValidator(t *testing.T) {
-	host := workspace(t, validated)
+	host := stack.Workspace(t, validated)
 	jsonType := map[string]string{"Content-Type": "application/json"}
 	for _, test := range []struct {
 		method, path, body string
@@ -78,13 +80,20 @@ func TestRequestValidator(t *testing.T) {
 		{"POST", "/shop/mcp", `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_order","arguments":{"id":"42"}}}`, 200, `\/orders\/42`},
 		{"POST", "/shop/mcp", `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_order","arguments":{"id":"abc"}}}`, 200, "path.id must be of type integer."},
 	} {
-		response, answer := send(t, host, test.method, test.path, test.body, jsonType)
+		response, answer := stack.Send(t, host, test.method, test.path, test.body, jsonType)
 		if response.StatusCode != test.status || !strings.Contains(answer, test.answer) {
 			t.Errorf("%s %s %.60s: got %d %.300s", test.method, test.path, test.body, response.StatusCode, answer)
 		}
 	}
-	response, _ := send(t, host, http.MethodPost, "/shop/orders", "items=1", map[string]string{"Content-Type": "application/x-www-form-urlencoded"})
+	response, _ := stack.Send(t, host, http.MethodPost, "/shop/orders", "items=1", map[string]string{"Content-Type": "application/x-www-form-urlencoded"})
 	if response.StatusCode != http.StatusUnsupportedMediaType {
 		t.Errorf("a form got %d", response.StatusCode)
 	}
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "request-validator", map[string]string{
+		`"service":"s"`: "config",
+		`"service":"s","config":{"document":{"swagger":"2.0","paths":{"/":{}}}}`: "config.document",
+	})
 }

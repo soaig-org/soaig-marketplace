@@ -1,4 +1,4 @@
-package integration
+package spec
 
 import (
 	"bufio"
@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/soaig-org/soaig-marketplace/tests/stack"
 )
 
 const compressed = `
@@ -29,14 +31,14 @@ plugins:
 `
 
 func TestCompression(t *testing.T) {
-	host := workspace(t, compressed)
+	host := stack.Workspace(t, compressed)
 	get := func(path, accepted string, headers map[string]string) (*http.Response, string) {
 		t.Helper()
 		all := map[string]string{"Accept-Encoding": accepted}
 		for name, value := range headers {
 			all[name] = value
 		}
-		return send(t, host, "GET", path, "", all)
+		return stack.Send(t, host, "GET", path, "", all)
 	}
 	unzip := func(body string) string {
 		t.Helper()
@@ -70,7 +72,7 @@ func TestCompression(t *testing.T) {
 			}
 		}
 		response, body := get("/any/a", "gzip", nil)
-		if response.ContentLength != -1 || decode(t, unzip(body)).URI != "/a" {
+		if response.ContentLength != -1 || stack.Decode(t, unzip(body)).URI != "/a" {
 			t.Errorf("got %v %q", response.Header, body)
 		}
 	})
@@ -86,11 +88,11 @@ func TestCompression(t *testing.T) {
 	})
 
 	t.Run("sends the events of a stream at once", func(t *testing.T) {
-		request, _ := http.NewRequestWithContext(t.Context(), "GET", gateway+"/any/stream/10", nil)
+		request, _ := http.NewRequestWithContext(t.Context(), "GET", stack.Gateway+"/any/stream/10", nil)
 		request.Host = host
 		request.Header.Set("Accept-Encoding", "gzip")
 		start := time.Now()
-		response, err := client.Do(request)
+		response, err := stack.Client.Do(request)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -120,5 +122,12 @@ func TestCompression(t *testing.T) {
 		if response.Header.Get("Cache-Status") != "Soaig; hit" || unzip(first) != second {
 			t.Errorf("got %q then %q with %v", first, second, response.Header)
 		}
+	})
+}
+
+func TestRefusedSettings(t *testing.T) {
+	stack.Refuses(t, "compression", map[string]string{
+		`"service":"s","config":{"encodings":["deflate"]}`: "config.encodings",
+		`"service":"s","config":{"types":["text/*"]}`:      "config.types",
 	})
 }
