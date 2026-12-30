@@ -1,9 +1,10 @@
 # shellcheck shell=sh
 # Starts the development stack of soaig-core, installs every plugin of this repository from
-# a folder that plays the marketplace, and tests them. Sourced by tests/plugins.sh.
+# a folder that plays the marketplace, and runs the tests that each one has in its folder
+# spec: the ones in Go, then stack.sh. Sourced by tests/plugins.sh.
 
 export MARKET="$PWD/.core/deploy/dev/market"
-export INTEGRATION="$PWD/tests/integration"
+export REPOSITORY="$PWD"
 stack=$PWD/.core
 plugins=$(cd plugins && echo *)
 
@@ -37,12 +38,32 @@ with_plugin() {
   { cat "$stack/examples/orders.yaml"; printf '%s\n' "$@"; } | soaigctl apply - > /dev/null
 }
 
+request() {
+  compose exec -T gateway wget -qO /dev/null --header 'X-API-Key: demo-key-do-not-use-in-production' http://127.0.0.1:8000/orders/1
+}
+running() { compose exec -T gateway pgrep -x "$1" > /dev/null; }
+stopped() { ! running "$1"; }
+
+# engine PROGRAM PLUGIN CONFIG: the gateway only runs the engine of a plugin that a route
+# uses, and starts it again when it breaks.
+engine() {
+  wait_for 60 "$1 runs without its plugin" stopped "$1"
+  with_plugin "  - { name: engine, plugin: $2, route: orders, config: $3 }"
+  wait_for 20 "$1 does not start" running "$1"
+  compose exec -T gateway sh -c "kill -9 \$(pgrep -x $1)"
+  wait_for 20 "$1 does not start again" running "$1"
+  wait_for 20 "the gateway does not serve once $1 is back" request
+  with_plugin
+  echo "ok: $1 starts with its first route, and again after a crash"
+}
+
 packages() {
   rm -rf "$MARKET"
   mkdir -p "$MARKET/native" "$MARKET/other"
   cp -R plugins "$MARKET/any"
   for name in waf data-mapper geoip compression; do
     docker build --quiet --file docker/packages.Dockerfile --target "package-$name" --output "$MARKET/native/$name" .
+    [ ! -e "$MARKET/native/$name/source" ] || fail "the package of $name holds the source of its engine"
     cp -R "$MARKET/native/$name" "$MARKET/other/$name"
     echo "another platform" > "$MARKET/other/$name/licenses.txt"
   done
@@ -76,10 +97,8 @@ export SOAIG_ADMIN_TOKEN
 install_plugins
 
 compose run --rm --use-aliases test-plugins
-# shellcheck source=tests/engines.sh
-. tests/engines.sh
-# shellcheck source=tests/countries.sh
-. tests/countries.sh
-# shellcheck source=tests/costs.sh
-. tests/costs.sh
-with_plugin
+for script in plugins/*/spec/stack.sh; do
+  # shellcheck source=/dev/null
+  . "$script"
+  with_plugin
+done

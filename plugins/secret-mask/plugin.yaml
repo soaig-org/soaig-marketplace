@@ -1,7 +1,13 @@
 name: secret-mask
-version: 0.1.0
+version: 0.1.1
 author: Soaig
 summary: Masks the emails, keys and card numbers of a request before a model receives them.
+description: >-
+  Masks the email addresses, payment cards, keys and passwords of URLs in a request, before a
+  model or any other service that takes JSON receives it. The model reads a name in their place,
+  the same each time, and can still tell two people apart. It does not recognize names, phone
+  numbers nor postal addresses, and the answer keeps the masked names.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 790
 phases: [access, log]

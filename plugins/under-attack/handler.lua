@@ -4,7 +4,7 @@
 local soaig = require "soaig"
 
 -- After the authentication, which tells who has a key, and before the quotas.
-local _M = { name = "under-attack", version = "0.1.0", priority = 945 }
+local _M = { name = "under-attack", version = "0.1.1", priority = 945 }
 
 local REFUSED = "soaig_under_attack_refused_total"
 local MAX_KEY_LENGTH = 512

@@ -10,7 +10,7 @@ local to_hex = require("resty.string").to_hex
 
 -- After llm-cache, which costs nothing. Before token-budget: an answer that the model does
 -- not write takes nothing from a budget.
-local _M = { name = "semantic-cache", version = "0.1.0", priority = 764 }
+local _M = { name = "semantic-cache", version = "0.1.1", priority = 764 }
 
 local REQUESTS = "soaig_semantic_cache_requests_total"
 soaig.metrics.define(REQUESTS, "counter", "Questions of agents that the semantic cache looked for, by result.")

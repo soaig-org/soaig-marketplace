@@ -1,7 +1,13 @@
 name: data-mapper
-version: 0.1.1
+version: 0.1.2
 author: Soaig
 summary: Changes the JSON of the requests and of the answers, with filters in the language of jq.
+description: >-
+  Changes the JSON that the service receives and the JSON that the client gets, with filters in
+  the language of jq. Use it to connect an application and an API that do not speak the same
+  format, or to hide a part of an answer. The portal tries a filter on an example while you
+  write it. The client waits for the whole answer: streams are not supported.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: transformation
 priority: 744
 phases: [access]

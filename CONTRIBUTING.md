@@ -7,10 +7,11 @@ Your plugin stays in your repository, and you stay its owner. The marketplace on
 ## 1. Write the plugin
 
 1. Create a public repository from [soaig-plugin-template](https://github.com/soaig-org/soaig-plugin-template): click **Use this template**. A fork works too.
-2. Write the plugin, with a check in `test.sh` for each of its behaviors.
-3. Fill in `plugin/plugin.yaml`: the name, the version, the author, the summary, the category, and the versions of Soaig that it supports. The marketplace reads them there.
-4. Add a license that allows everyone to use and share the plugin.
-5. Push, and wait until the CI of your repository is green.
+2. Write the plugin, with a check in `test.sh` for each of its behaviors. A plugin holds its own tests, in its repository. The ones in the folder `spec` of the plugin never enter its package.
+3. Fill in `plugin/plugin.yaml`: the name, the version, the author, the summary, the description, the category, and the versions of Soaig that it supports. `issues` is the address where people report a problem. The marketplace reads them there.
+4. Draw `plugin/logo.svg`, which the portal shows. [The format](docs/format.md) says what it accepts.
+5. Add a license that allows everyone to use and share the plugin.
+6. Push, and wait until the CI of your repository is green.
 
 Choose a name that no other plugin has. It never changes afterwards.
 
@@ -75,7 +76,7 @@ A published version never changes and never leaves the list.
 
 ## Report a problem
 
-- **A bug**: open an issue in the repository of the plugin.
+- **A bug**: open an issue at the address that the plugin gives, `issues`, or in its repository.
 - **A security issue**: tell its author in private, then us, with [a private report](https://github.com/soaig-org/soaig-marketplace/security/advisories/new). Never open a public issue.
 
 A dangerous version gets `withdrawn`, with the reason: Soaig then refuses to install it. An author can ask for it too, with a pull request.

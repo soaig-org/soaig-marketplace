@@ -18,7 +18,8 @@ services:
     hostname: test-plugins
     image: golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
     working_dir: /src
-    entrypoint: [go, test, -count=1, .]
+    # One plugin at a time: they share the gateway.
+    entrypoint: [go, test, -count=1, -p=1, ./plugins/...]
     environment:
       SOAIG_ADMIN_URL: http://control-plane:8001
       SOAIG_ADMIN_TOKEN: "${SOAIG_ADMIN_TOKEN:?}"
@@ -27,5 +28,5 @@ services:
       SOAIG_REDIS_ADDRESS: valkey:6379
       SOAIG_SECRETS_DIR: /secrets
     volumes:
-      - "${INTEGRATION:?}:/src:ro"
+      - "${REPOSITORY:?}:/src:ro"
       - ./dev/secrets:/secrets

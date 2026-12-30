@@ -9,9 +9,12 @@ trap 'rm -rf "$work"' EXIT
 openssl genpkey -algorithm ed25519 -out "$work/key.pem"
 openssl pkey -in "$work/key.pem" -pubout -out "$work/key.pub"
 
+drawing='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12h16"/></svg>'
 plugin() { # VERSION: commits it, and prints the commit
   mkdir -p "$work/source/plugin"
-  printf 'name: hello\nversion: %s\nauthor: Someone\nsummary: Greets.\ncategory: traffic\nsoaig: ">=0.6.0"\n' "$1" > "$work/source/plugin/plugin.yaml"
+  printf 'name: hello\nversion: %s\nauthor: Someone\nsummary: Greets.\ndescription: Greets at length.\nissues: %s\ncategory: traffic\nsoaig: ">=0.6.0"\n' \
+    "$1" "${issues:-https://example.com/issues}" > "$work/source/plugin/plugin.yaml"
+  echo "${logo:-$drawing}" > "$work/source/plugin/logo.svg"
   echo '{}' > "$work/source/plugin/schema.json"
   printf 'FROM scratch AS package\nCOPY plugin /\nCOPY program /bin/\n' > "$work/source/Dockerfile"
   echo 'a program' > "$work/source/program"
@@ -66,6 +69,10 @@ build
 # The packages are not on GitHub: verify reads them where build wrote them.
 sed "s#https://github.com/soaig-org/soaig-marketplace/releases/download#file://$work/new#" "$work/new/marketplace.json" > "$work/local.json"
 verify "$work/local.json"
+for text in '"description": "Greets at length."' '"issues": "https://example.com/issues"' '"logo": "<svg '; do
+  grep -qF "$text" "$work/new/marketplace.json" || { echo "FAILED: the catalog lacks $text" >&2; exit 1; }
+done
+echo "ok: the catalog presents the plugin"
 sed 's/"name": "hello"/"name": "other"/' "$work/local.json" > "$work/renamed.json"
 refuses "the signature is not valid" verify "$work/renamed.json"
 sed 's/"size": /"size": 1/' "$work/local.json" > "$work/resized.json"
@@ -130,3 +137,19 @@ refuses "a published plugin never leaves the list" build
 list 0.1.0 "$first" > "$work/plugins.yaml"
 list 0.1.0 "$first" | sed 1d >> "$work/plugins.yaml"
 refuses "listed twice: hello" build
+
+presents() { # TEXT: what the version of the last commit is refused for
+  list 0.4.0 "$(git -C "$work/source" rev-parse HEAD)" 0.1.0 "$first" > "$work/plugins.yaml"
+  refuses "$1" build
+}
+issues=javascript:alert plugin 0.4.0 > /dev/null
+presents "issues of plugin.yaml must start with https://"
+logo='<html/>' plugin 0.4.0 > /dev/null
+presents "logo.svg is not an SVG image"
+logo='not XML' plugin 0.4.0 > /dev/null
+presents "logo.svg is not an SVG image"
+logo=$(printf '%017000d' 0) plugin 0.4.0 > /dev/null
+presents "logo.svg is larger than 16 KiB"
+git -C "$work/source" rm --quiet plugin/logo.svg
+git -C "$work/source" -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit --quiet --message "no logo"
+presents "no logo.svg"

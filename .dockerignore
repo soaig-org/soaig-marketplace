@@ -4,7 +4,6 @@ docs
 packages
 compiled
 tests
-waf/crs
-waf/reference.jsonl
-waf/target
-mapper/target
+plugins/waf/source/crs
+plugins/waf/source/reference.jsonl
+plugins/*/source/target

@@ -1,0 +1,40 @@
+{
+  "format": "soaig-marketplace/v1",
+  "plugins": [
+    {
+      "name": "hello",
+      "summary": "Adds a greeting to every response.",
+      "description": "Adds a greeting to every response. For the tests.",
+      "issues": "https://github.com/example/hello/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 12h16\"/></svg>\n",
+      "category": "traffic",
+      "author": "Example",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/example/hello",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "soaig": ">=0.5.0 <1.0.0",
+          "commit": "1111111111111111111111111111111111111111",
+          "path": "plugin",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/example/hello/releases/download/v0.1.0/hello-0.1.0-linux-amd64.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/example/hello/releases/download/v0.1.0/hello-0.1.0-linux-arm64.tar.gz",
+              "size": 2048,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

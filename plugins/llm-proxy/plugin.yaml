@@ -1,7 +1,13 @@
 name: llm-proxy
-version: 0.2.4
+version: 0.2.5
 author: Soaig
 summary: Calls an LLM provider with the key of the gateway and counts the tokens.
+description: >-
+  One address for your models, at OpenAI, Anthropic, Mistral, Gemini, Ollama or on your own
+  servers. The keys of the providers stay in the gateway, and clients use a Soaig key with the
+  SDK that they already have. When a provider fails, the next one takes over. It counts the
+  tokens, which token-budget and pricing turn into quotas and costs.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 780
 phases: [access, header_filter, body_filter]

@@ -15,33 +15,33 @@ WORKDIR /src
 
 # Engine of the plugin waf.
 FROM rust AS waf
-COPY waf/Cargo.toml waf/Cargo.lock waf/rules.conf ./
-COPY waf/src src
+COPY plugins/waf/source/Cargo.toml plugins/waf/source/Cargo.lock plugins/waf/source/rules.conf ./
+COPY plugins/waf/source/src src
 RUN cargo auditable build --release --locked
 COPY licenses licenses
 RUN licenses/collect.sh rust . > /licenses.txt
 
 # The rules of OWASP, from their Go module.
 FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS rules
-COPY waf waf
+COPY plugins/waf/source waf
 RUN waf/rules.sh /rules
 
 FROM scratch AS package-waf
-COPY plugins/waf /
+COPY --exclude=source plugins/waf /
 COPY --from=waf /src/target/release/soaig-waf /bin/
 COPY --from=waf /licenses.txt /
 COPY --from=rules /rules /rules
 
 # Engine of the plugin data-mapper.
 FROM rust AS mapper
-COPY mapper/Cargo.toml mapper/Cargo.lock ./
-COPY mapper/src src
+COPY plugins/data-mapper/source/Cargo.toml plugins/data-mapper/source/Cargo.lock ./
+COPY plugins/data-mapper/source/src src
 RUN cargo auditable build --release --locked
 COPY licenses licenses
 RUN licenses/collect.sh rust . > /licenses.txt
 
 FROM scratch AS package-data-mapper
-COPY plugins/data-mapper /
+COPY --exclude=source plugins/data-mapper /
 COPY --from=mapper /src/target/release/soaig-mapper /bin/
 COPY --from=mapper /licenses.txt /
 

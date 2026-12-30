@@ -1,7 +1,13 @@
 name: token-budget
-version: 0.2.3
+version: 0.2.4
 author: Soaig
 summary: Gives each consumer an amount of LLM tokens per day or per month.
+description: >-
+  Gives each consumer an amount of tokens per day or per month, and refuses the next calls once
+  it is used up. A call that has started is never cut. Each kind of token can have the weight of
+  its price, and a consumer can read what it has left. Gateways count alone, or together through
+  Redis. It needs llm-proxy on the same route.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: AI
 priority: 760
 phases: [access, header_filter, log]

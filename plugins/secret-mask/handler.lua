@@ -4,7 +4,7 @@ local soaig = require "soaig"
 local values = require "plugins.secret-mask.values"
 
 -- Before llm-proxy, which keeps the body for the providers that replace the first one.
-local _M = { name = "secret-mask", version = "0.1.0", priority = 790 }
+local _M = { name = "secret-mask", version = "0.1.1", priority = 790 }
 
 local MASKED = "soaig_secret_mask_values_total"
 soaig.metrics.define(MASKED, "counter", "Values masked in the requests to a model, by type.")

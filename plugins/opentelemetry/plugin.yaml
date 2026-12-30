@@ -1,7 +1,12 @@
 name: opentelemetry
-version: 0.3.1
+version: 0.3.2
 author: Soaig
 summary: Sends traces to an OpenTelemetry collector.
+description: >-
+  Sends a trace of each request to an OpenTelemetry collector, to see where time goes from the
+  gateway to your services. The spans of your services join the same trace. A trace never holds
+  headers, bodies nor messages. On a busy gateway, record only a share of the requests.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: observability
 priority: 2100
 phases: [access, log]

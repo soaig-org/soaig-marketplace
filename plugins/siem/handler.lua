@@ -3,7 +3,7 @@
 local ocsf = require "plugins.siem.ocsf"
 local soaig = require "soaig"
 
-local _M = { name = "siem", version = "0.1.0", priority = 15 }
+local _M = { name = "siem", version = "0.1.1", priority = 15 }
 
 -- The findings that have a name of their own among the events. Any other is an attack.
 local NAMED = { banned = true, over_limit = true, under_attack = true }

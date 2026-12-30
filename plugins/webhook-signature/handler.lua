@@ -5,7 +5,7 @@ local soaig = require "soaig"
 local to_hex = require("resty.string").to_hex
 
 -- With the authentication, and before the plugins that may change the body.
-local _M = { name = "webhook-signature", version = "0.1.0", priority = 990 }
+local _M = { name = "webhook-signature", version = "0.1.1", priority = 990 }
 
 local function header(name)
   return soaig.request.header(name) or ""

@@ -1,7 +1,13 @@
 name: upstream-auth
-version: 0.1.2
+version: 0.1.3
 author: Soaig
 summary: Calls a service with an account that stays in the gateway, by API token, password or OAuth 2.0.
+description: >-
+  Calls a service with an account that stays in the gateway: an API token, a password or an
+  OAuth 2.0 application. Your clients use their Soaig key and never see the account, and neither
+  does the portal. Use it to share a SaaS inside a company, with quotas and logs. Always add a
+  plugin that identifies the clients, or anybody who reaches the route uses your account.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
 category: authentication
 priority: 740
 phases: [access, header_filter, log]
