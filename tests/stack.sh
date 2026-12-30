@@ -68,11 +68,10 @@ install_plugins() {
 
 mkdir -p "$stack/deploy/dev"
 cp tests/compose.yml "$stack/deploy/dev/compose.override.yml"
-# compose reads it in every file, and start.sh writes the real one.
-export SOAIG_ADMIN_TOKEN=
 packages
 "$stack/start.sh" > /dev/null
 SOAIG_ADMIN_TOKEN=$(sed -n 's/^SOAIG_ADMIN_TOKEN=//p' "$stack/deploy/dev/.env")
+export SOAIG_ADMIN_TOKEN
 install_plugins
 
 compose run --rm --use-aliases test-plugins
