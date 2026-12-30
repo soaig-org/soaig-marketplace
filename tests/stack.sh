@@ -43,6 +43,7 @@ packages() {
   cp -R plugins "$MARKET/any"
   for name in waf data-mapper geoip compression; do
     docker build --quiet --file docker/packages.Dockerfile --target "package-$name" --output "$MARKET/native/$name" .
+    [ ! -e "$MARKET/native/$name/source" ] || fail "the package of $name holds the source of its engine"
     cp -R "$MARKET/native/$name" "$MARKET/other/$name"
     echo "another platform" > "$MARKET/other/$name/licenses.txt"
   done

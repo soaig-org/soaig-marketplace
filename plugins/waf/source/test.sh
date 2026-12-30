@@ -2,8 +2,8 @@
 # Linter and tests of the engine, with the minimum coverage. They need the rules and the
 # answers of Coraza:
 #
-#   waf/rules.sh waf/crs
-#   go -C waf/reference run . > waf/reference.jsonl
+#   ./rules.sh crs
+#   go -C reference run . > reference.jsonl
 set -eu
 cd "$(dirname "$0")"
 minimum=97

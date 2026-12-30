@@ -1,6 +1,6 @@
 # soaig-mapper
 
-The engine of the plugin [`data-mapper`](../plugins/data-mapper): it runs filters in the language of [jq](https://jqlang.org/manual/) on JSON documents that the gateway gives it, on a Unix socket. It is written in Rust, on [jaq](https://github.com/01mf02/jaq). The reasons are in the decision [0042](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0042-data-mapper.md).
+The engine of the plugin [`data-mapper`](..): it runs filters in the language of [jq](https://jqlang.org/manual/) on JSON documents that the gateway gives it, on a Unix socket. It is written in Rust, on [jaq](https://github.com/01mf02/jaq). The reasons are in the decision [0042](https://github.com/soaig-org/soaig-core/blob/main/docs/adr/0042-data-mapper.md).
 
 | File | Role |
 | --- | --- |
@@ -28,7 +28,7 @@ A filter does not read files, the environment or other documents: `env`, `$ENV`,
 `tests/plugins.sh mapper` runs everything in Docker. Without it, with Rust:
 
 ```bash
-cd mapper
+cd plugins/data-mapper/source
 cargo test
 echo '{"filter": ".a", "input": "{\"a\": 1}"}' | cargo run -- preview
 ```

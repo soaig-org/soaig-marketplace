@@ -2,7 +2,7 @@
 # Copies the rules that the engine reads into a folder: the ones of the Go module, so
 # that Coraza has the same version in reference/.
 #
-#   waf/rules.sh FOLDER
+#   ./rules.sh FOLDER
 set -eu
 folder=$1
 here=$(cd "$(dirname "$0")" && pwd)
