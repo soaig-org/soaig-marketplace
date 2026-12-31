@@ -12,6 +12,7 @@ A package is a `.tar.gz` archive with one folder, named after the plugin.
 | `schema.json` | JSON Schema of its settings |
 | `logo.svg` | Its drawing, that the portal shows |
 | `handler.lua` | Its code, with the other Lua files next to it |
+| `sbom.spdx.json` | Its SBOM, in SPDX. The publication writes it |
 | Other files | A compiled program, rules or a database, when the plugin needs them |
 
 `plugin.yaml` also presents the plugin. Soaig shows these fields from the version 0.12.0, and an older one ignores them.
@@ -27,6 +28,10 @@ A package is a `.tar.gz` archive with one folder, named after the plugin.
 The archive holds regular files and folders only. Soaig refuses links, absolute paths and paths with `..`.
 
 A plugin that needs a program has an executable file `engine`, which Soaig starts with a Unix socket as its argument, from the version 0.7.0. The texts of the licenses of what is linked in the program are in the package.
+
+The SBOM names the plugin, its commit and its license, then what the package brings: the crates of its program, its libraries, its rules or its database, with their versions. It does not list the C library nor the standard library that are linked in a program in Rust. It is under the signature of the package, and the release has a copy to download, `<name>-<version>-<platform>.spdx.json`. The versions published before it existed do not have one.
+
+What a scanner does not find in the files goes in a file `*.cdx.json` of the package, in CycloneDX: the build reads it.
 
 A plugin without compiled code has one package, for the platform `any`. Otherwise it has one for each architecture, `linux/amd64` and `linux/arm64`. The image of the gateway is an Alpine Linux: programs are linked with musl, or static.
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Publishes a plugin from a repository of its own with a throwaway key, then tries
-# what catalog.py must refuse. Needs uv, openssl, docker and soaigctl.
+# what catalog.py must refuse. Needs uv, openssl, docker, jq and soaigctl.
 set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
@@ -16,9 +16,11 @@ plugin() { # VERSION: commits it, and prints the commit
     "$1" "${issues:-https://example.com/issues}" > "$work/source/plugin/plugin.yaml"
   echo "${logo:-$drawing}" > "$work/source/plugin/logo.svg"
   echo '{}' > "$work/source/plugin/schema.json"
-  printf 'FROM scratch AS package\nCOPY plugin /\nCOPY program /bin/\n' > "$work/source/Dockerfile"
+  printf 'FROM scratch AS package\nCOPY plugin /\nCOPY program parts.cdx.json /bin/\n' > "$work/source/Dockerfile"
   echo 'a program' > "$work/source/program"
   chmod +x "$work/source/program"
+  echo '{"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [{"type": "library", "name": "part", "version": "1.2.3"}]}' \
+    > "$work/source/parts.cdx.json"
   git -C "$work/source" add .
   git -C "$work/source" -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit --quiet --message "$1"
   git -C "$work/source" rev-parse HEAD
@@ -35,6 +37,13 @@ list() { # VERSION COMMIT...
 build() {
   rm -rf "$work/new"
   tools/catalog.py build --compiled "$work/compiled" --owner "${owner:-}" --key "$work/key.pem" --plugins "$work/plugins.yaml" --catalog "$work/marketplace.json" --output "$work/new"
+}
+
+sbom() { # VERSION PLATFORM FILTER: what the filter of jq must find in the SBOM of a package
+  release="$work/new/hello-$1/hello-$1-$2"
+  tar -xOzf "$release.tar.gz" hello/sbom.spdx.json | cmp - "$release.spdx.json" ||
+    { echo "FAILED: the package of $1 for $2 does not have the SBOM to download" >&2; exit 1; }
+  jq -e "$3" "$release.spdx.json" > /dev/null || { echo "FAILED: the SBOM of $1 for $2 lacks $3" >&2; exit 1; }
 }
 
 refuses() { # TEXT COMMAND...
@@ -73,6 +82,11 @@ for text in '"description": "Greets at length."' '"issues": "https://example.com
   grep -qF "$text" "$work/new/marketplace.json" || { echo "FAILED: the catalog lacks $text" >&2; exit 1; }
 done
 echo "ok: the catalog presents the plugin"
+sbom 0.1.0 any '.packages | length == 1 and .[0].versionInfo == "0.1.0" and .[0].licenseDeclared == "MIT"'
+cp "$work/new/marketplace.json" "$work/again.json"
+build
+cmp "$work/again.json" "$work/new/marketplace.json" || { echo "FAILED: the same commit gives another package" >&2; exit 1; }
+echo "ok: a package has its SBOM, and is always the same"
 sed 's/"name": "hello"/"name": "other"/' "$work/local.json" > "$work/renamed.json"
 refuses "the signature is not valid" verify "$work/renamed.json"
 sed 's/"size": /"size": 1/' "$work/local.json" > "$work/resized.json"
@@ -119,6 +133,12 @@ for platform in amd64 arm64; do
     { echo "FAILED: the package for $platform has no program" >&2; exit 1; }
 done
 echo "ok: a plugin with a program has a package for each platform"
+for platform in amd64 arm64; do
+  sbom 0.2.0 "linux-$platform" 'any(.packages[]; .name == "part" and .versionInfo == "1.2.3")'
+  # Each relationship is between two parts that the SBOM has.
+  sbom 0.2.0 "linux-$platform" '[.relationships[].relatedSpdxElement] - [.packages[].SPDXID] == []'
+done
+echo "ok: its SBOM has what the build put in the package"
 with_program 0.3.0 "$second" 0.1.0 "$first" > "$work/plugins.yaml"
 refuses "plugin.yaml has the version 0.2.0" build
 

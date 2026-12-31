@@ -27,6 +27,7 @@ The plugins of [Soaig](https://github.com/soaig-org/soaig-core) that are not in 
 ```bash
 ./test.sh                 # needs uv
 tests/catalog.sh          # needs uv, openssl, docker and soaigctl
+tests/sbom.sh             # needs docker and jq
 tests/plugins.sh          # every test of the plugins, needs docker, curl and openssl
 tests/plugins.sh lua      # or waf, mapper, stack
 ```

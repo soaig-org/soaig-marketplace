@@ -25,6 +25,10 @@ RUN licenses/collect.sh rust . > /licenses.txt
 FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS rules
 COPY plugins/waf/source waf
 RUN waf/rules.sh /rules
+# For the SBOM: the build reads the files in CycloneDX that it finds in a package.
+RUN cd waf/reference \
+ && go list -m -f '{"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [{"type": "library", "name": "OWASP Core Rule Set", "version": "{{.Version}}", "purl": "pkg:golang/{{.Path}}@{{.Version}}"}]}' \
+      github.com/corazawaf/coraza-coreruleset/v4 > /rules/rules.cdx.json
 
 FROM scratch AS package-waf
 COPY --exclude=source plugins/waf /
@@ -50,9 +54,16 @@ COPY --from=mapper /licenses.txt /
 FROM scratch AS countries
 ADD --chmod=644 https://github.com/sapics/ip-location-db/releases/download/latest/user-country.mmdb /country.mmdb
 
+# Its version is the day when it was published.
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS countries-sbom
+COPY --from=countries /country.mmdb /
+RUN date -u -r /country.mmdb '+{"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [{"type": "library", "name": "ip-location-db", "version": "%F", "purl": "pkg:github/sapics/ip-location-db@%F"}]}' \
+      > /country.cdx.json
+
 FROM scratch AS package-geoip
 COPY plugins/geoip /
 COPY --from=countries /country.mmdb /
+COPY --from=countries-sbom /country.cdx.json /
 
 # Library of gzip of the plugin compression, faster than the one of the image. Rust only
 # makes a library for musl when it links the C library dynamically.
@@ -70,6 +81,10 @@ RUN apk add --no-cache brotli-libs patchelf zstd-libs \
  && mkdir /lib-compression \
  && cp -L /usr/lib/libbrotlicommon.so.1 /usr/lib/libbrotlienc.so.1 /usr/lib/libzstd.so.1 /lib-compression/ \
  && patchelf --set-rpath '$ORIGIN' /lib-compression/libbrotlienc.so.1
+# Without the database of Alpine, the SBOM of the package needs their versions.
+RUN apk info --installed --verbose brotli-libs zstd-libs | sed 's/-\([0-9][^-]*-r[0-9]*\)$/ \1/' | awk ' \
+  { parts = parts (NR > 1 ? ", " : "") "{\"type\": \"library\", \"name\": \"" $1 "\", \"version\": \"" $2 "\", \"purl\": \"pkg:apk/alpine/" $1 "@" $2 "\"}" } \
+  END { print "{\"bomFormat\": \"CycloneDX\", \"specVersion\": \"1.6\", \"components\": [" parts "]}" }' > /lib-compression/alpine.cdx.json
 COPY licenses licenses
 COPY --from=gzip /licenses.txt /gzip.txt
 RUN { licenses/collect.sh texts brotli zstd; cat /gzip.txt; } > /licenses.txt
