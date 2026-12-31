@@ -49,8 +49,9 @@ local room = ffi.new("uint8_t[?]", ROOM)
 
 local gzip = {
   library = "libz.so.1",
-  -- For zlib-rs, whose level 1 leaves the answers much larger.
-  levels = { fast = 2, balanced = 6, small = 9 },
+  -- For zlib-rs: its level 1 leaves the answers much larger, its level 6 takes much more time
+  -- than level 5 on some of them, and its level 9 rarely does better than level 7.
+  levels = { fast = 2, balanced = 5, small = 7 },
 }
 
 local Z_FLUSHES = { [_M.PART] = 0, [_M.FLUSH] = 2, [_M.LAST] = 4 }

@@ -5,11 +5,29 @@
     {
       "name": "agent-guard",
       "summary": "Stops an AI agent that loops, or whose session is too long.",
+      "description": "Protects your budget from an AI agent that goes wrong. It stops an agent that repeats the same tool call, and ends a session that has too many calls or tokens. The agent names its session itself, so this protects it from its own mistakes: to limit a client, use token-budget. It needs llm-proxy on the same route.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M9 9h6v6H9z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M19.5 7A9 9 0 1 0 21 12M20 3v4.5h-4.5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.3",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/agent-guard",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/agent-guard-0.1.3/agent-guard-0.1.3-any.tar.gz",
+              "size": 3538,
+              "sha256": "7132dfff41ed8884c264df41408d3c89b18a0914b91f228af3c361b97dc15ba6",
+              "signature": "jqDRAtamLgDOtUoIjLSVMTx7Xf5zpiFnBMlpHRGlMUxSsCknCkdDozLbpcmCGc7X7He6q/5dxO3ZVcdTvp4UBw=="
+            }
+          ]
+        },
         {
           "version": "0.1.2",
           "soaig": ">=0.6.0 <1.0.0",
@@ -23,7 +41,8 @@
               "sha256": "f8247fbe76f0c22f5ed1128067880398a0edf48d2e6e44b3a745c3e85c2a8fa4",
               "signature": "QNVGPOyNrB4E+NPhj9/DFwFc3nJNDJH0IcfStRZJwZwU2wBHljp9l9AIikd8DvUBGViro8KJbBXaU/U4a/mnDg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.1.1",
@@ -38,18 +57,37 @@
               "sha256": "8abfd6b39da706826e56a80dcc6c7a070a1cd3c205dcb8feab7edd1ec0b23452",
               "signature": "9EgIk30jSpOJH2Z1QBChDyfcDQlYRcsOQA8EeIXLWixJ45nHXEe+GJ2z5J25iXv9Glg49YN0z3hg1z+LetcJBw=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "ban",
       "summary": "Refuses for a while the addresses that attack, or pass their limits, again and again.",
+      "description": "Closes the door for a while to the addresses that waf refuses again and again, and to those that keep passing their limits if you ask for it. Each new ban lasts longer. AbuseIPDB can confirm a ban first. The page Security of the portal lists the bans and lifts them. Behind a load balancer, set SOAIG_TRUSTED_PROXIES first.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M5.7 5.7l12.6 12.6\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/ban",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/ban-0.1.2/ban-0.1.2-any.tar.gz",
+              "size": 7553,
+              "sha256": "f5561825b8ee7f0924d153c0c9188a6c9371b938aaf53b2e7eaaa0b6b53149a4",
+              "signature": "WLgwyAe8zwUArnFv4OsNYyR6/MqCCzTMFDaivmOhk9npNLRDVYcwooQUqo91lPHUPdOxAAvlZ/0MKxz6OwNPDw=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -63,6 +101,42 @@
               "sha256": "4380e0953a376ef35094fab2fc2a666ca03be04fe5207f1f6cff34c36e8641c9",
               "signature": "ZOoI0l22M9TvUpLbj06OI7Cpu/4za7aDxnPCbH3kRzpoecRFQtQ+2sKE9dNN349yEOUB0x5s3P392GovC3lWDg=="
             }
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
+        }
+      ]
+    },
+    {
+      "name": "compression",
+      "summary": "Compresses the answers with gzip, Brotli or Zstandard, as each client accepts.",
+      "description": "Compresses JSON, HTML and other texts on their way to the clients, so that they arrive sooner on a slow network. The gateway takes the encoding that each client prefers. It costs processor time: leave it out on a fast network between your own services. Answers to requests with a cookie are not compressed by default, for security.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M4 10h16v4H4z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M12 2v5M9.5 4.5L12 7l2.5-2.5M12 22v-5M9.5 19.5L12 17l2.5 2.5\" fill=\"none\"/>\n  </g>\n</svg>\n",
+      "category": "traffic",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.12.0 <1.0.0",
+          "commit": "ef4462fe92235620ff6a28caaf286008b25588e6",
+          "path": "plugins/compression",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/compression-0.1.0/compression-0.1.0-linux-amd64.tar.gz",
+              "size": 1045823,
+              "sha256": "212c85e8bcb38c1a71392a6c66c24bb649eb0d817793174827ce81bfa4075893",
+              "signature": "G4yfzjKdUvyZ6Yn8kl1D0dfkJ0Np5B33B/z87QubRQq1Xp0/TKAF+ulJ7bwowWGjKK7EP9y6GhGTUO2kPx/gBg=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/compression-0.1.0/compression-0.1.0-linux-arm64.tar.gz",
+              "size": 1035762,
+              "sha256": "048d88d19e99260f079db2f1ad11f1cebf6c959ca7785ca50484937049c356c1",
+              "signature": "/kdmWUxBpWAWn2h7OaBjbvOd36p7NWUETAAHgAAL65smdh5DaXwoo5+okEOd5fR5XaiO9cL51TNiKROTTTImBQ=="
+            }
           ]
         }
       ]
@@ -70,11 +144,29 @@
     {
       "name": "connection-limiting",
       "summary": "Limits the requests that one address has in progress at the same time.",
+      "description": "Limits how many requests one address has open at the same time. A client that keeps many slow requests or streams open uses up your services without ever passing a rate: this plugin stops it, where rate-limiting sees nothing. Many people may share one address, so start with a high limit.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M9 6h6v12H9z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M2.5 8h3M2.5 12h3M2.5 16h3M15 12h6.5M18.5 9l3 3-3 3\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "traffic",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/connection-limiting",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/connection-limiting-0.1.2/connection-limiting-0.1.2-any.tar.gz",
+              "size": 2880,
+              "sha256": "5540604c7d060cc3745ef4186f9b5dae2ddbdcb3c92799d9fe4800d6e45ffdcf",
+              "signature": "THocnqOvAa9Npx8ES0pPGfP2+r64X7obYR0qh9UxsPR8xBSq7AwZ3IYmGh6BJHeiX/sbxuA66yPA1POi20rBAA=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -88,18 +180,44 @@
               "sha256": "60d942dd757ad79cafdc10dff3025155c64169746337e476fa65129b438fddff",
               "signature": "FbHPKmnXSoWtDnOtVLCFETDi2aeuZYwgkovgnj+YtiulNEY4quAacvCfm6UIDhqC5ZKisPjaPwK5pmwLitb0BQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "data-mapper",
       "summary": "Changes the JSON of the requests and of the answers, with filters in the language of jq.",
+      "description": "Changes the JSON that the service receives and the JSON that the client gets, with filters in the language of jq. Use it to connect an application and an API that do not speak the same format, or to hide a part of an answer. The portal tries a filter on an example while you write it. The client waits for the whole answer: streams are not supported.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M3 4h7v6H3zM14 14h7v6h-7z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M14 7h4a2 2 0 0 1 2 2v2M10 17H6a2 2 0 0 1-2-2v-2M18 9.5l2 2 2-2M2 14.5l2-2 2 2\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "transformation",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.2",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/data-mapper",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/data-mapper-0.1.2/data-mapper-0.1.2-linux-amd64.tar.gz",
+              "size": 1414702,
+              "sha256": "1571ea9d2bb7fa1d858ddd11b9f7a9cc5abe502791b6bb5f00f88c4f1cc16923",
+              "signature": "Vn1R5JyPO9Fbz28AxfQBPl3EIa9OjRcBSj/1PwRLY9wKiHlxAGpo72YP4GJ7QzB0EA+027GgWBBJFSLnDQa0DA=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/data-mapper-0.1.2/data-mapper-0.1.2-linux-arm64.tar.gz",
+              "size": 1329413,
+              "sha256": "c76531bcf2dedbb95cfa0e1ae299ae23531e164d3b8aeb53e2f95814b51ab6c6",
+              "signature": "GHwQcG+eUNDCnJzfpIbPfIcnoqByf+5yvwGjL16IcuruN3THthC8bvaxQ/Y2LX4UWPXJaspUfEbIEJxLHMbeCQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "soaig": ">=0.7.0 <1.0.0",
@@ -120,18 +238,37 @@
               "sha256": "67e7d07e61809bbb1656145e1bda2f30879d6f626fe0a85623d5fa0f46ee5840",
               "signature": "urZvBUZRLtl8KxdQITQjRO45ds52RdGd7vLiWN+YZDT2XOzwe31YoLnpMi81UTvvcEariquD8rhPQmCbR1TaBQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "fluent-bit",
       "summary": "Sends each request and its response, with headers and bodies, to Fluent Bit.",
+      "description": "Sends each request and its response to Fluent Bit, with the headers and the bodies that you choose. Use it to keep a full trace of the exchanges, or to look for an error. The values of the usual secret headers are hidden, but bodies are sent as they are: leave them out on a route that receives passwords or personal data.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 3c4 4.8 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6.2 6-11z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M9 14a3 3 0 0 0 3 3\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "observability",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.3",
+          "soaig": ">=0.11.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/fluent-bit",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/fluent-bit-0.3.3/fluent-bit-0.3.3-any.tar.gz",
+              "size": 4520,
+              "sha256": "9fd0189ae42f3eadf722e11a14fb5f2cd9b14046a40b1f13d6ae405ce505aade",
+              "signature": "XDMWLBvIplClLh68JaKMFzUCQ1C/L0mHhreZwjIf/BQptYEXSisvqo0S4jcmUevGAbUxDwyFbYhzFQPdpuTHCw=="
+            }
+          ]
+        },
         {
           "version": "0.3.2",
           "soaig": ">=0.11.0 <1.0.0",
@@ -145,7 +282,8 @@
               "sha256": "fd6b4bfff830773420d2dd08e4d6c6251c77627852bb5b63f9db8ebc5f663af5",
               "signature": "WcZwexU3c44qnEUmEVkmaxbf8SqXKJeva/i3qU4jpMMOzWPVaAX8TyBQgUry8jtd11ZJJeYJUHl4vpoH571SCA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.3.1",
@@ -160,18 +298,44 @@
               "sha256": "b7db4d736b2015be5368bbad2d00d02dbead1bf26aab6a256eba42b18115e6bd",
               "signature": "faiiI9Z6f/u2Zrut9WFCoshpyB5kp0/kxZxExYEzTb/b3E/y/973ELGfm8uvvvp3K+SKWA3YHJfETdFu7aJoCA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "geoip",
       "summary": "Finds the country of the clients, to allow it, deny it, log it or send it to the service.",
+      "description": "Finds the country of each client from its address, with a database that comes with the plugin: the gateway calls nobody. It can allow or refuse countries, and tell the country to your service and to your logs. The portal shows the traffic on a map. The country is a guess, and a VPN changes it: do not rely on it alone to protect something.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.1",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/geoip",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/geoip-0.3.1/geoip-0.3.1-linux-amd64.tar.gz",
+              "size": 4101138,
+              "sha256": "89714a85ca889eb819d5c319a4950f34df3c2307fc1abfbd9bc1812786266b07",
+              "signature": "E2FepQ6SKkuuRgYUvc/PqfcaiLbzb3D9pme0r67rTeT0cgIgQ8HaZYIv/fY65w6W4hNv5mNZSffQJRKpJvq5AA=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/geoip-0.3.1/geoip-0.3.1-linux-arm64.tar.gz",
+              "size": 4101138,
+              "sha256": "89714a85ca889eb819d5c319a4950f34df3c2307fc1abfbd9bc1812786266b07",
+              "signature": "iJtDbdLV79N4GB6AxAcarrwq3tCcO9F71Ri/ZW09idcmLbq6e1gsGGqcj86yjggORC/UF046UounR/tmzaubCw=="
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "soaig": ">=0.8.0 <1.0.0",
@@ -192,18 +356,37 @@
               "sha256": "f2b26dcbf52bd603f88883b873866d74ce9715d4579141eb66671880873c0985",
               "signature": "QrapA3096k+f5KOKc6cQApSPpKp15MlazNPXsYuZVAMn+2lUA6Qz3z9+MVBx3SHfgYOGChuFhk7P+nh4SkcnBw=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "llm-cache",
       "summary": "Gives again the answer of a model to a request that is exactly the same, without paying for it twice.",
+      "description": "Keeps the answers of the models, and gives them again when exactly the same request comes back: at once, and without consuming a token. It helps for the tests of an agent, for embeddings, or for a prompt that runs at each visit of a page. It does not help a conversation. By default, clients do not share their answers. It needs llm-proxy on the same route.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M3 5h18v11h-8l-4 4v-4H3z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M8.5 10.5a3.5 3.5 0 0 1 6.3-2.1M15.5 6.5v2.4h-2.4M15.5 10.5a3.5 3.5 0 0 1-6.3 2.1\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.3",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/llm-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-cache-0.1.3/llm-cache-0.1.3-any.tar.gz",
+              "size": 5710,
+              "sha256": "93493bdc031ad88881e47932b878c5792bc92d05d0b8a43bfd89d8305349c244",
+              "signature": "0sQSoPwCJ6ftD/QrUwLxsOdndCzILtUsm0uuUdbYb/jsjAGfSk2E5aPlgWCNJ9+YCvvgcW+zU13oj1XOePBMCg=="
+            }
+          ]
+        },
         {
           "version": "0.1.2",
           "soaig": ">=0.8.0 <1.0.0",
@@ -217,7 +400,8 @@
               "sha256": "9d83cea389cb745bedce859ee5cca3f6abfbe94d2b4665a92de7b1022e9dde62",
               "signature": "RG4mgygDrqW4JOcHvmWxXfpmLwtXmcyPuDokDZkYoANrRpJzES3pCCOaQXjrLH4hCXT4UY3S3Ug7Hl3sfe5tCQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.1.1",
@@ -233,6 +417,7 @@
               "signature": "nQci6nnErHkXD5Zl1rALV1nLfNcFqrzhinrrz1PJRLKNyW6421jUdaDnG/mUS4x7sch05WWrWXjguh3QVtyNCQ=="
             }
           ],
+          "repository": "https://github.com/soaig-org/soaig-core",
           "withdrawn": "Replaced by 0.1.2, for Soaig 0.8.0."
         }
       ]
@@ -240,11 +425,29 @@
     {
       "name": "llm-proxy",
       "summary": "Calls an LLM provider with the key of the gateway and counts the tokens.",
+      "description": "One address for your models, at OpenAI, Anthropic, Mistral, Gemini, Ollama or on your own servers. The keys of the providers stay in the gateway, and clients use a Soaig key with the SDK that they already have. When a provider fails, the next one takes over. It counts the tokens, which token-budget and pricing turn into quotas and costs.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M4 4h16v11h-8l-5 5v-5H4z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M12 6.5c.4 1.9 1.1 2.6 3 3-1.9.4-2.6 1.1-3 3-.4-1.9-1.1-2.6-3-3 1.9-.4 2.6-1.1 3-3z\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.2.5",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/llm-proxy",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/llm-proxy-0.2.5/llm-proxy-0.2.5-any.tar.gz",
+              "size": 13202,
+              "sha256": "2cfe52931fc20858a3cf76511274570e9bce6c72c00b5f3b7d3e4f1f9a3a1dc7",
+              "signature": "G6wHzoaQ7a6ceIUG8cbRMOFeENj60ivdx4vKo1Lk0uVR0i93gLEM+6fPUth/TqwCruBGEB26jA91tMD8ARFuBQ=="
+            }
+          ]
+        },
         {
           "version": "0.2.4",
           "soaig": ">=0.6.0 <1.0.0",
@@ -258,7 +461,8 @@
               "sha256": "09a9b11db15da30d5337f2d157cbe5d7b69f4a94a14e2d3c4519971814d8e608",
               "signature": "LKHtjH1qZsepzs4dsFmZ09KEgvAToD1hxVaooIT+VLoH5hahDDm81GKU6n8mTndKYBrgbGHt4sNdtvQvXOJDAA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.3",
@@ -273,7 +477,8 @@
               "sha256": "24c82126c8d61051d8525ef9d503b0af9cfe0a41c851ec8cc7fb9ac13303e80b",
               "signature": "a5YQN0fVcIrDordEQ6bnFxnbiG54SAe7e03vrBXlR1U8IEqCRm2c7Vdkm0SYiacFEJC450kzfTvc2prXlBpsBA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.2",
@@ -288,7 +493,8 @@
               "sha256": "ffa4b708f92b8b9997c11fcf7784c500fed2a4b771f8c19a0ded9b513634d887",
               "signature": "1DD4lt6kyhPGSjtPFbk+NRqRqkQoZwamaK8NzYLE8RdWztznxU939hAmhDNU1d9Lwh8VPBw3FO50nzUGPLghDg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.1",
@@ -303,18 +509,37 @@
               "sha256": "5030ce81b038ee980915e0d8f45d9c692029234416bb64aba95ada069057c908",
               "signature": "AY18wUue7PiL9Vucq18R1bmZHtC1Xq3pa8n/LH9jB58CAxN9ULrx1X1mqa9j21eSnA7nMA/nzYCIzQBNiJ9oCQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "mcp",
       "summary": "Offers the operations of an API as tools for AI agents, over MCP.",
+      "description": "Lets AI agents use an API that you already have, as tools of the Model Context Protocol. The service does not change: each call becomes a normal request, with your quotas, your rights and your logs. The portal writes the tools from an OpenAPI document. Add an authentication, or the tools are open to every agent that reaches the gateway.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M6 8h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M12 8V4M9 12.5h.01M15 12.5h.01M9.5 15.8h5M1.8 12v3M22.2 12v3\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.3",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/mcp",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/mcp-0.1.3/mcp-0.1.3-any.tar.gz",
+              "size": 12173,
+              "sha256": "91f0aaf459decc3372b41eeb4964ac3744d0fdfbe4eda8e4595270b975c388e0",
+              "signature": "ivDuG0PDao1RCsIwGxTihv/qLKD5pPOvhNnFx3hJ69JQqVSrDFtHYG9pvSf8H849jV0mrIj8oNKX8cEJz9kkAA=="
+            }
+          ]
+        },
         {
           "version": "0.1.2",
           "soaig": ">=0.6.0 <1.0.0",
@@ -328,7 +553,8 @@
               "sha256": "a58bc47bc2444e973c9f1eefac48eece2a5ea12b1e36994209f9c92e66113d6e",
               "signature": "P5HYfwzvNeIADZeTEq2bihJqv4/ow6sx5Ao7Sz2CnmAt0J9ApSkgoULiezegrb8lSbTPWCrLbB2RV8rAqFR/Cg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
@@ -360,11 +586,29 @@
     {
       "name": "oidc",
       "summary": "Protects APIs and web applications with an OpenID Connect provider, from its address alone.",
+      "description": "Connects an API or a web application to your identity provider, such as Keycloak, Microsoft Entra ID, Okta or Auth0, from its address alone. For an API, it checks the tokens. For a web application, it sends people to the sign-in page and keeps their session, without any code in the application. You choose who enters from what the provider says of them.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M8 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c.5-3.6 2.7-5.5 6-5.5s5.5 1.9 6 5.5z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M14 4h6v16h-3M12.5 11H17M15 8.5l2.5 2.5-2.5 2.5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "authentication",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/oidc",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/oidc-0.1.1/oidc-0.1.1-any.tar.gz",
+              "size": 12096,
+              "sha256": "73dd9b8fe7b16f2e3c1a71bb0f0dd36d37e3359d2288ede0bf8589edbd29e8e0",
+              "signature": "1Hl+8MmWX7nW9BgJ0V9BUk6aXVaEv7XCTk5xJMOUTmlxQ6VFlaaR4I1vwSW4BLNtyekRD+5Ov7Qt9dSmOHzQBQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.9.0 <1.0.0",
@@ -378,18 +622,37 @@
               "sha256": "a9fceb74d9dd1d951267c6afac7d193cac646004fe3a5e070aefea1d8d49a064",
               "signature": "gOYz5lvgBZvONhvMm9M2vxxcqJ9LB5nmPliU1dcRouOMEoF0q9GpNB5hamdiLcx1Aib2VzEdSXcx7oWSN6yrDA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "opentelemetry",
       "summary": "Sends traces to an OpenTelemetry collector.",
+      "description": "Sends a trace of each request to an OpenTelemetry collector, to see where time goes from the gateway to your services. The spans of your services join the same trace. A trace never holds headers, bodies nor messages. On a busy gateway, record only a share of the requests.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M3 4h11v4H3zM7 10h10v4H7zM12 16h9v4h-9z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n  </g>\n</svg>\n",
       "category": "observability",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.2",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/opentelemetry",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/opentelemetry-0.3.2/opentelemetry-0.3.2-any.tar.gz",
+              "size": 3585,
+              "sha256": "4a8ed17224b451cfac0eae501fee2609a3e30c9548b4b6513e8c25912898deb1",
+              "signature": "49K6+9wcGfysQc8LEqyrCNStbfHMPe1nhydlOcsRiOtLPDW3XTLRCN+eAKR/ec2hqmemsLKN/25KQtwdvfHpBw=="
+            }
+          ]
+        },
         {
           "version": "0.3.1",
           "soaig": ">=0.6.0 <1.0.0",
@@ -403,18 +666,37 @@
               "sha256": "3f624427a9a33ad8c2f3911fe4c02c402e621f0fa778df5ac9521055c15b0ade",
               "signature": "OIbzWLGK5czJwNGhhnrSSEUpSSB8YwOQlmZeoDRgT9nAAkCHSKcKw++h+hq8i2I1U25pY2LeKjPo8d/tTFuLAA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "pricing",
       "summary": "Gives a price to the calls and to the tokens of the models, and a budget to each API and consumer.",
+      "description": "Gives a price to the calls of an API and to the tokens of the models, and tells what each month cost by consumer, service, route and model. Give a budget to an API or to each consumer, to be warned or to refuse the calls once it is spent. You write the prices: Soaig holds none. For the tokens, it needs llm-proxy.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12.5 3H20v7.5L11 20l-8-8z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M16 7h.01M8.5 12l3.5 3.5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "traffic",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.1",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/pricing",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/pricing-0.3.1/pricing-0.3.1-any.tar.gz",
+              "size": 5945,
+              "sha256": "72e42044deaaf0fbb71226d3b060951888efcf120c21ec32d1608a620787abb8",
+              "signature": "UxUZnAuF06nr0z0VvHV7lWqx1i/PB7CAxZQulbhEF33pnlLTrLalMHlpxOiuV7YlEO66COPnojTmmbaW6kVKCQ=="
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "soaig": ">=0.9.0 <1.0.0",
@@ -428,7 +710,8 @@
               "sha256": "449c9f8edc8e08a31e82a6255c577ea8f7e139ab1698e0552af1b2c0b124ef14",
               "signature": "ogolRUfEfw/rRi+5gQWNn06SuuRTKh6ANNTXBxt/X5ZgtEMi8hsMccQ3CS5ZVAipKqaKL8lrLHVxl6KvIovBAg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.0",
@@ -443,7 +726,8 @@
               "sha256": "78d3a90e71c148c233e79ad87fdd3078dd04492e8e42e1d69d060c721f0c9e6f",
               "signature": "Vo2dLCPs7njctVE+Ehb7DeuM9Qi8fJbitHsd/7WUJZmpRVhST1DimHtTD3+tLdDI2Lhqt9xc6J/kwWIJUj26BQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.1.1",
@@ -458,18 +742,37 @@
               "sha256": "4c399d9b97e63e6fe8b8cc70d38cb76e2de12e4693cea511c08c428155022e2e",
               "signature": "7zBdUDtJRmrYsiT0WN489rMshngFRc3b3Ur6bjLkpTqitIZhZ2w2HZqSCHhTsO8/uKzMYbG9vDZKUHNWWjAuDQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "request-validator",
       "summary": "Refuses the requests that do not respect the OpenAPI document of the API.",
+      "description": "Compares each request with the OpenAPI document of your API, and refuses what the document does not describe: an unknown path, a wrong parameter, a wrong JSON body. By default, it only tells what it would refuse: correct the document or the clients first, then let it block. It does not check the answers of the service.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M5 3h9l5 5v13H5z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M14 3v5h5M8.5 14.5l2.5 2.5 4.5-5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/request-validator",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/request-validator-0.1.1/request-validator-0.1.1-any.tar.gz",
+              "size": 16758,
+              "sha256": "36cf67de91bd4401770c6af5657858e769c16ab91058c5b5f5ede0580c617e33",
+              "signature": "i26KkZ0f/M/CR3Lh4lYij8IR+elNg6bGdlDOLnjiajgbd5aC/WLJ3XrBVcK7umodk/C4zzKxwZpQosxcED28BQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.10.0 <1.0.0",
@@ -483,18 +786,37 @@
               "sha256": "70adb02d2e411a208c77a96f9de61f6df2204086db068268d5f810e9ed0ef998",
               "signature": "X/i/bCHjM8I3f6P3yWgYOt5cNc3Vg+BvXWzfdTFROgC2LeIRxgsDBrq1u+wf7sfaZcUkt1csF4qCgnyxuAcuDg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "response-cache",
       "summary": "Keeps the answers of a service in memory and gives them again, without mixing the clients.",
+      "description": "Keeps the answers of a service in memory and gives them again for a while: the service works less, and the clients wait less. It follows the durations that the service gives, or yours, and rules choose what is kept. Each client keeps its own answers unless you say otherwise. An answer that opens a session or that is private is never kept.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M4 6v12c0 1.7 3.1 3 7 3M20 6v4M4 12c0 1.6 2.8 2.8 6.5 3M18 12l-4 5h5l-4 5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "traffic",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.0",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/response-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/response-cache-0.3.0/response-cache-0.3.0-any.tar.gz",
+              "size": 10204,
+              "sha256": "0c6ff42d3950c52d1683abd36c48ae76f48c7db3a78a4bfbc8af7b5f8dde8390",
+              "signature": "j8ByMyCKgqPaa1u1DlwU8KHIeXFhVWLNKteWiC+Vu/F9rShUYMGZ5/WzxIOedCfONYilKRk/ENFWSB8z56/mCQ=="
+            }
+          ]
+        },
         {
           "version": "0.2.0",
           "soaig": ">=0.8.0 <1.0.0",
@@ -508,7 +830,8 @@
               "sha256": "e1ede001730dfd3f9900d588f369d5148f2ea470a11a58278b19542b20fb991d",
               "signature": "NuqQ8G/xN3a7Of/HER/KPKI5kIdAAyNYsC3xPS1hzUm7sSuhKCHp2yRt9d02cMFY920VUOvALgBiPpCHg5w2BA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.1.1",
@@ -524,6 +847,7 @@
               "signature": "hG9/PpfLMDTBIKFmy71EkEOCJwZKCzv2zsAbAgDjnUOv28nEswy8wkxGEnK9a6jyL1NN04WKMpqWNxVYmKOYBA=="
             }
           ],
+          "repository": "https://github.com/soaig-org/soaig-core",
           "withdrawn": "Replaced by 0.2.0, for Soaig 0.8.0."
         }
       ]
@@ -559,11 +883,29 @@
     {
       "name": "secret-mask",
       "summary": "Masks the emails, keys and card numbers of a request before a model receives them.",
+      "description": "Masks the email addresses, payment cards, keys and passwords of URLs in a request, before a model or any other service that takes JSON receives it. The model reads a name in their place, the same each time, and can still tell two people apart. It does not recognize names, phone numbers nor postal addresses, and the answer keeps the masked names.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M3 5h18v11h-8l-4 4v-4H3z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M7.5 10.5h.01M10.5 10.5h.01M13.5 10.5h.01M16.5 10.5h.01\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/secret-mask",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/secret-mask-0.1.1/secret-mask-0.1.1-any.tar.gz",
+              "size": 6288,
+              "sha256": "c631fca20730bb10c9a55989cf037ddd07f0a1e4a7fc99b61174e8618efbdbef",
+              "signature": "HXDQZOuxdKEwLuZkixxQNqeOharKpA/z5oEeGZsLZCVrq2v9omwWsDWeN8bEeI2HOsp5gn4XXVqqymu4ntHdDg=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.10.0 <1.0.0",
@@ -577,18 +919,37 @@
               "sha256": "8921d44e720a0407dee99098ed4144650110bf294e7437afdf448044fb221e80",
               "signature": "bxX39PaaFvJd9YAGHoknshD4ZanEoWSGI0sYiJdPfD9MvV2fryF80MYItg76rJXZUgGnOXrLqsP8ES64lS+DBQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "semantic-cache",
       "summary": "Gives again the final answer of an agent when the same question comes back in other words.",
+      "description": "Gives again the final answer of an agent when someone asks the same thing in other words, without calling its tools nor its model. It helps for support, FAQ and search in a documentation, not for an agent that acts. A model compares the questions and another one confirms. By default it only observes: read what it would have answered, then let it serve. It needs llm-proxy.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M3 5h18v11h-8l-4 4v-4H3z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M7.5 9.2c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0M7.5 12.7c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/semantic-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/semantic-cache-0.1.1/semantic-cache-0.1.1-any.tar.gz",
+              "size": 11891,
+              "sha256": "23fe4ef904fb4bc69dc5c8c6b1e93cdfbe3609998ed9e2e389e14e62a2a812cc",
+              "signature": "3t/sydFWLw782t9kQMBOceZUvXH5yyEs+KcZcpol5BS3G8/LZMo5Hq+HU3lqWpqct4jZrPahjY3bC+Ve6Z3HAg=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.9.0 <1.0.0",
@@ -602,18 +963,37 @@
               "sha256": "dd515e208371fcb1791e4522e9cf3e094ed330520597818edda3ceb26aa8c771",
               "signature": "AfY0nMD9zFS+Lm1/eDwYaDCQG8BmmaJKOOQybuFPHIqRg9vrvwLpRfYaGQbC2vDpUuq2hw7xavGwpY3At0ibAw=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "siem",
       "summary": "Sends the attacks and the refused accesses to a SIEM, such as Splunk or Elastic, in the format OCSF.",
+      "description": "Sends the attacks and the refused accesses to the tool of your security team, such as Splunk, Datadog or any server that takes JSON, in the open format OCSF. You choose which events leave. An event never holds a body, a query parameter, a header nor a key. The attacks come from waf, on the same route.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 3.5a6 6 0 0 0-6 6V13l-2 4h16l-2-4V9.5a6 6 0 0 0-6-6z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M10 20.5h4M12 8v3M12 13.5h.01\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/siem",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/siem-0.1.1/siem-0.1.1-any.tar.gz",
+              "size": 4948,
+              "sha256": "ae14524676cea739c88f18c6dc6905c8cbacf13933cd04ecb36a5a07c1053bae",
+              "signature": "eDynr8XZk/pV63JeiLbYg5P2qEeBqgubk6UEth/s7nlsik+BMsEwzm77hD3tP2ZKz6i4C6wjOIpnCMYjEPthDg=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.9.0 <1.0.0",
@@ -627,18 +1007,37 @@
               "sha256": "8b6ae9a74cea209a307462fc07a436b57cecac6e393487e4239a36c289895904",
               "signature": "l4c2By0elktA5xOWTRPOL4loXqeFAc9Cr3MOmaCdeB5c9HzQYCXLRHeLPrOe7fTkUx3GGR7YbrvExdvdPI1zAg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "token-budget",
       "summary": "Gives each consumer an amount of LLM tokens per day or per month.",
+      "description": "Gives each consumer an amount of tokens per day or per month, and refuses the next calls once it is used up. A call that has started is never cut. Each kind of token can have the weight of its price, and a consumer can read what it has left. Gateways count alone, or together through Redis. It needs llm-proxy on the same route.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M4 6.5C4 4.6 7.6 3 12 3s8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M4 6.5V12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V6.5M4 12v5.5C4 19.4 7.6 21 12 21s8-1.6 8-3.5V12\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.2.4",
+          "soaig": ">=0.9.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/token-budget",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/token-budget-0.2.4/token-budget-0.2.4-any.tar.gz",
+              "size": 5131,
+              "sha256": "86aa8636d7ffd1c6610677fad6f05e48242c7e9b729d2db3ae99fda323d6dc86",
+              "signature": "OGl78IabJgUb4XgMtbJMSfPxfi6JV3Hhq11AwHDfrbsB/1vjeGB9yHQ2CAPk1lf2Oi5Yk37clscFyDgekIZ4BA=="
+            }
+          ]
+        },
         {
           "version": "0.2.3",
           "soaig": ">=0.9.0 <1.0.0",
@@ -652,7 +1051,8 @@
               "sha256": "e938abde6c3998ced0471adbff317a31126b535d2d4ac86f815f602b52824328",
               "signature": "UO1vr8jqeyXfqttxjXdpht2ljOBiL4QFfZMnuFr8EyzPqiKyGALCvNWpjKpKXYbybTth8j4ASg3h+zkkTdcjAg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.2",
@@ -667,7 +1067,8 @@
               "sha256": "b53c9d2edc77e6acfe8813efc698c5aaa666ffd45c48ac5352492c13ed24e843",
               "signature": "lDEuanwsECxlNeCzYmuhg1L+B9QcNFLoo6mLB1wCrZnGuCAfhuH1V7Poxr2XE03Te0xjdsfLrc4Mz/5yIpmaDg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.1",
@@ -682,18 +1083,37 @@
               "sha256": "9bc58ee3f8072f1a9e4218647fd72eb94e894c7221e14163296a8f28dafbb7fe",
               "signature": "QGyuNu/1e4xV9lHTnUhXGcNXwWtHvEvGz2VsqC1Ksvww7GjsRxJ7xkJBx5lqDCAp2AM9zJ9xnHacb4nP3+8YDg=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "tool-acl",
       "summary": "Chooses which MCP tools each consumer sees and calls.",
+      "description": "Gives each consumer, or each group, its own list of MCP tools. An agent does not see the tools that it may not call, and a new tool stays closed until you open it. A route with this plugin only serves agents: the clients that call the API directly need another route. It needs mcp, and a plugin that tells who the client is, such as key-auth.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M4 4h16v16H4z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M7 9l1.5 1.5L11 8M14 9.5h3M7.5 13.5l3 3M10.5 13.5l-3 3M14 15h3\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "AI",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/tool-acl",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/tool-acl-0.1.1/tool-acl-0.1.1-any.tar.gz",
+              "size": 4341,
+              "sha256": "178eacb359688bdcfaa6de5a22d1d77f2bf8be01d47e9025c8ac8e975902d5d7",
+              "signature": "2lYUOf2BqOBQAfE6u50ceLwmbu2qnRXUWSLfzvuLUG3pz5ARbMV8YrsJAMOuGyDin5WPeDNqqetFwjh4ZP0GDQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.10.0 <1.0.0",
@@ -707,18 +1127,37 @@
               "sha256": "b2b9203aed45578e8efe29356b2e92cda47f0305fe118915a7605d459a875a9f",
               "signature": "3oh7nZCjfY130RbSJk9bUn1R3oid6hAK90wOvI5HIV5d2Iszdy5bWncYJ3R66vafbaSyZyjDQwL4mIQi1ER6DQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "under-attack",
       "summary": "Slows down or refuses the clients without a key, for the time of an attack.",
+      "description": "Keeps your API available for the clients that have a key while an attack goes on. The others are slowed down, or refused. It stops by itself at the time that you give, even when the control plane is down. Give keys to your clients before you need it. An attack that fills your internet connection must be stopped before the gateway, by your host.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 3l7.5 3v5.5c0 4.6-3 7.9-7.5 9.5-4.5-1.6-7.5-4.9-7.5-9.5V6z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M13 7.5L9.5 12.5h5L11 17\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.6.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/under-attack",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/under-attack-0.1.1/under-attack-0.1.1-any.tar.gz",
+              "size": 4375,
+              "sha256": "6a6d0fbb310a5277185c4b41d7d2050918ddd4dbddbb589064d069f1b562bb71",
+              "signature": "oA40biAvIr7yfufKGTEPqRaC2Bah4Anr/H1JTywkUIq1vpDPMP4KVLLFadynZ4Q0NJ0ZPpLGllNbsOly23CSDQ=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.6.0 <1.0.0",
@@ -732,18 +1171,37 @@
               "sha256": "927632e12b4f8439d220dae067312f29a7bff0ca5006f667b695e193ac246a42",
               "signature": "vWBLElUAP1GK/w7PwSfxKTuJClZRPAuYAbakHFaWltzYu43b74SYXDqqFW5TexzfABNcb/YARlr77SZKhJJYCw=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "upstream-auth",
       "summary": "Calls a service with an account that stays in the gateway, by API token, password or OAuth 2.0.",
+      "description": "Calls a service with an account that stays in the gateway: an API token, a password or an OAuth 2.0 application. Your clients use their Soaig key and never see the account, and neither does the portal. Use it to share a SaaS inside a company, with quotas and logs. Always add a plugin that identifies the clients, or anybody who reaches the route uses your account.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M7.5 12.5a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17.6 6a3.3 3.3 0 0 1-.4 6.5z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M8 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM10.5 18.5H18M15 18.5V21M18 18.5v2\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "authentication",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.3",
+          "soaig": ">=0.11.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/upstream-auth",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/upstream-auth-0.1.3/upstream-auth-0.1.3-any.tar.gz",
+              "size": 5994,
+              "sha256": "6658635b640ae90d9844206d9558af98bd93bad1fc0d84e0258ca0dc7a0b1f43",
+              "signature": "sX7kzC+BS3E3nFQQxPMGzFNLRSd8K708L11IwIbZ32vCdxoPlJM8hhE7knlW6RsJDuRrtY6lmrAmV2zvCm8KCw=="
+            }
+          ]
+        },
         {
           "version": "0.1.2",
           "soaig": ">=0.11.0 <1.0.0",
@@ -757,7 +1215,8 @@
               "sha256": "56682839a4b86b9126b36a8ec41b621e20b1b6cad08674427f2da9c1a813135d",
               "signature": "HHeCWMCBaYGtHXjA/WKJTb2etgyAlLU1rD3aYENePd09y5wEXgMvBXUD2svza/PUBrNqZx4QsGCO7AcmcfVQDA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.1.1",
@@ -772,18 +1231,44 @@
               "sha256": "bba2436f776e5c0ee473cb394ea0721fecd7e508cf9953db3788e012dcb85ed4",
               "signature": "eBLitrMhQwTHb6TUarV/JSBx1F1mvlNXyshD0XkU3wndVutHlATZI4k0Arc6lfLnxlruLgYyCEX9UmAvusIbCw=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "waf",
       "summary": "Detects and blocks attacks in the requests, with the rules of OWASP.",
+      "description": "A web application firewall: it finds attacks such as SQL injections and scripts in the requests, with the OWASP Core Rule Set and your own rules. Start in the mode that only detects, look at the page Security of the portal, add exceptions for the harmless requests, then let it block. Reading every request costs throughput: put it on the routes that need it.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M5.3 9.5h13.4M6 14.5h12M12 4.5v5M9 9.5v5M15 9.5v5M12 14.5v5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "security",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.3.1",
+          "soaig": ">=0.7.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/waf",
+          "packages": [
+            {
+              "platform": "linux/amd64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.3.1/waf-0.3.1-linux-amd64.tar.gz",
+              "size": 1872304,
+              "sha256": "004010d5d8158a63e54e339351c9873b8f461721e200bf09e6537a43644422f2",
+              "signature": "EVsj30sYDfa0IPRgmOarfHROu27ZoyBf0bzc5f1lhnDbt4PDYtC3aYKOOj6M00S285tRUDNHlqzFf06SL5uADQ=="
+            },
+            {
+              "platform": "linux/arm64",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/waf-0.3.1/waf-0.3.1-linux-arm64.tar.gz",
+              "size": 1693675,
+              "sha256": "03af0dc2fecbbd1e0bc000dbdfcfa35782048926f9b72da446145625c8099aa0",
+              "signature": "mZ2tLraVbO0/nzExXdbevIJ3GkUOtGVTkGJDIPRq3BLXr6EdfpU1DHaQpMaohKbOV+xZC/fvkolMFOEhK6VPAQ=="
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "soaig": ">=0.7.0 <1.0.0",
@@ -804,7 +1289,8 @@
               "sha256": "3d77ea6b44238c33d9577b57860624e24b342f35b5d91d5c02a4ce4a9756b20a",
               "signature": "iZQPn82hJl3wFQm/vjnu4tHsI8XTYcJDkLLvXStLvzSQpjd75PiGNq6GNiN8PPlUL5lxmN6Uf1+tbzPSBLrUBA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         },
         {
           "version": "0.2.2",
@@ -826,18 +1312,37 @@
               "sha256": "3608304eea4b11973743dd22105879566c762badc0c51f255a82401c31ca5260",
               "signature": "w/sZ66HYccqqItj83N34MJE4eGlo16v07eTw9mhkBSn6WCmL8q6vwJ7h7y0gtH+49Wc2zWqn6aYhwmC4Rx5xDA=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     },
     {
       "name": "webhook-signature",
       "summary": "Checks that a webhook comes from GitHub, Stripe or Slack, before the service receives it.",
+      "description": "Checks the signature of the webhooks of GitHub, Stripe and Slack, and refuses the others. Anyone can call the address of a webhook, but only the provider can sign it with the secret that you share. The secret stays in a file of the gateway. Use one route for each provider. The service receives the webhook as it was sent.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M15.5 14.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M13 9l1.8 1.8L18.2 7.4M12.5 13.7L11.5 21l4-2 4 2-1-7.3M2 6h5M2 9h4M2 12h5\" fill=\"none\"/>\n  </g>\n</svg>\n",
       "category": "authentication",
       "author": "Soaig",
       "license": "Apache-2.0",
-      "repository": "https://github.com/soaig-org/soaig-core",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.1.1",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6",
+          "path": "plugins/webhook-signature",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/webhook-signature-0.1.1/webhook-signature-0.1.1-any.tar.gz",
+              "size": 3702,
+              "sha256": "811184282e505f79509d27c730da2fc387c5c53f0b6182632cdcc9c6135fb300",
+              "signature": "ZzshKWpvl4isCbBVALRdGvzKwpq3JlsnDo8MIEVg2rO1DDqN8r4Njm/9JKlY5tbK2TKICco5W5wRey885cLUDg=="
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "soaig": ">=0.10.0 <1.0.0",
@@ -851,7 +1356,8 @@
               "sha256": "dfd79ecd4d0facd7e1cafb4b0e1d2f31fdb330186bac5cafd8873a53931281b8",
               "signature": "mUDHEy9imGOFlfJEs11m9E71dW0hZgimzbnMBoN4OyvjK8iZlo8cO33TPfGpTG6lWD+n6YGimYTApx2s3fx3AQ=="
             }
-          ]
+          ],
+          "repository": "https://github.com/soaig-org/soaig-core"
         }
       ]
     }
