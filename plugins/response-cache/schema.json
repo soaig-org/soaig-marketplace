@@ -17,6 +17,27 @@
       "type": "boolean",
       "default": false
     },
+    "not_found_ttl": {
+      "description": "Seconds to keep the errors 404 and 410 of the service, or less when the service asks for less. With 0, they are not kept.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400,
+      "default": 0
+    },
+    "server_error_ttl": {
+      "description": "Seconds to keep the errors 500, 502, 503 and 504 of the service, or less when the service asks for less. A few seconds let a service in trouble breathe. With 0, they are not kept.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300,
+      "default": 0
+    },
+    "options_ttl": {
+      "description": "Seconds to keep the answers to the OPTIONS requests, which browsers send before a call to another site. The duration that the service gives comes first. With 0, they are not kept. The plugin `cors` answers them without the service, and does not need this.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400,
+      "default": 0
+    },
     "rules": {
       "description": "Which answers to keep, and for how long. The first rule whose conditions are all true decides. A request without a rule is kept as the other options say.",
       "type": "array",

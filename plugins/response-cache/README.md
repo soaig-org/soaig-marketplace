@@ -25,7 +25,7 @@ Every option is in [`schema.json`](schema.json).
 
 ## What is kept
 
-The answers 200, 301 and 308 to a GET without body. Two ways to say for how long:
+The answers 200, 301 and 308 to a GET without body, and [errors and OPTIONS](#errors-and-options) when you ask for them. Two ways to say for how long:
 
 | Configuration | Duration |
 | --- | --- |
@@ -36,7 +36,35 @@ With `ttl: 0`, only the answers with a duration from the service are kept, and n
 
 `force_ttl` only decides for the gateway: the client still receives the `Cache-Control` of the service. A new duration is for the next answers. To drop the ones already kept, raise `generation`.
 
-Never kept, even with `force_ttl`:
+### Errors and OPTIONS
+
+Each has its own duration, and is only kept when you give one:
+
+```yaml
+config:
+  ttl: 60
+  not_found_ttl: 10
+  server_error_ttl: 2
+  options_ttl: 600
+```
+
+| Option | Answers kept |
+| --- | --- |
+| `not_found_ttl` | The errors 404 and 410 |
+| `server_error_ttl` | The errors 500, 502, 503 and 504 that the service gives, for 5 minutes at most. A few seconds let a service in trouble breathe, and hide its return as long |
+| `options_ttl` | The answers 200 and 204 to an OPTIONS request without body |
+
+- An error is kept for less when the service asks for less, never for more: many services give all their answers the same duration. With `force_ttl`, the duration is exactly yours.
+- An object created with a PUT to its address is found at once. One created with a POST to another address, such as `/orders`, is only found when the 404 of its own address is over: keep `not_found_ttl` short.
+- The errors of the gateway itself, such as a 502 when the service does not answer, are not kept. Nor are 401, 403 and 429, which depend on who asks and when.
+- The `ttl` of a rule is not for errors and OPTIONS, but a rule with `cache: false` also leaves them out.
+- A browser sends an OPTIONS request, the preflight of CORS, before some calls to another site. Its answer is kept apart for each `Origin`, `Access-Control-Request-Method` and `Access-Control-Request-Headers`, even when the service forgets to list them in `Vary`.
+- HTTP says that caches do not keep the answers to OPTIONS. The ones of CORS can be, as they only depend on these headers. Turn `options_ttl` on only when your service answers OPTIONS in that way.
+- The plugin `cors` answers the preflights before the cache, without the service: with it, `options_ttl` is of no use.
+
+### Never kept
+
+Even with `force_ttl`:
 
 - an answer with `Cache-Control: no-store` or `private`, or with `Set-Cookie`;
 - an answer with `Vary: *`, or that varies with a header that the gateway writes, such as `X-Consumer-Name`;

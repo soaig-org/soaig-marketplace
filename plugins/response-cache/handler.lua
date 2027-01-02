@@ -6,7 +6,7 @@ local store = require "plugins.response-cache.store"
 
 -- After everything that may refuse, count or change the request. Before upstream-auth,
 -- which replaces the credentials that tell the clients apart.
-local _M = { name = "response-cache", version = "0.3.0", priority = 745 }
+local _M = { name = "response-cache", version = "0.4.0", priority = 745 }
 
 local REQUESTS = "soaig_cache_requests_total"
 soaig.metrics.define(REQUESTS, "counter", "Requests that the cache could answer, by result.")
@@ -19,8 +19,11 @@ function _M.prepare(config)
   return config
 end
 
+-- What an answer to OPTIONS depends on. Many services do not say it in Vary.
+local PREFLIGHT_HEADERS = { "origin", "access-control-request-method", "access-control-request-headers" }
+
 --- What tells the clients apart, as a list. A missing value is false: nil would end it.
-local function client_of(conf)
+local function client_of(conf, method)
   local headers = soaig.request.headers()
   local client = {}
   local function add(value)
@@ -39,18 +42,25 @@ local function client_of(conf)
   for _, name in ipairs(conf.vary_headers) do
     add(headers[name:lower()])
   end
+  if method == "OPTIONS" then
+    add(method)
+    for _, name in ipairs(PREFLIGHT_HEADERS) do
+      add(headers[name])
+    end
+  end
   return client
 end
 
 --- True for a request that another one may have answered. Some services read the body
 -- of a GET, which the cache does not compare, and a WebSocket starts with a GET.
-local function is_plain_read(method)
-  return method == "GET" and not soaig.request.header("upgrade") and soaig.request.body_size() == 0
+local function is_plain_read(conf, method)
+  local is_read = method == "GET" or (method == "OPTIONS" and conf.options_ttl > 0)
+  return is_read and not soaig.request.header("upgrade") and soaig.request.body_size() == 0
 end
 
 function _M.access(conf)
   local method = soaig.request.method()
-  local reads = is_plain_read(method)
+  local reads = is_plain_read(conf, method)
   if not reads and not CHANGES[method] then
     return
   end
@@ -64,14 +74,14 @@ function _M.access(conf)
     end
     state.ttl = rule.ttl
   end
-  local entry = store.open(conf._id .. ":" .. conf.generation, client_of(conf), conf.filter_query)
+  local entry = store.open(conf._id .. ":" .. conf.generation, client_of(conf, method), conf.filter_query)
   local answer = reads and store.find(entry)
   if answer then
     state.result = "hit"
     return soaig.response.replay(answer.status, answer.headers, answer.body)
   end
   state.result = reads and "miss" or nil
-  state.entry = entry
+  state.entry, state.method = entry, method
   store.watch(entry)
 end
 
@@ -83,7 +93,7 @@ end
 --- Keeps the answer of the service to a read, when it can be.
 local function keep(conf, state)
   local entry = state.entry
-  local seconds = freshness.seconds(entry.answer, state.ttl or conf.ttl, conf.force_ttl)
+  local seconds = freshness.seconds(conf, state.method, entry.answer, state.ttl)
   local kept = seconds > 0 and store.keep(entry, seconds, conf.max_bytes)
   describe(kept and "fwd=miss; stored" or "fwd=miss")
 end
