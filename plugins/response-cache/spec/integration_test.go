@@ -15,6 +15,7 @@ services: [{name: api, host: echo, port: 8080}]
 routes:
   - {name: open, service: api, hosts: [HOST], paths: [/open]}
   - {name: forced, service: api, hosts: [HOST], paths: [/forced]}
+  - {name: errors, service: api, hosts: [HOST], paths: [/errors]}
   - {name: private, service: api, hosts: [HOST], paths: [/private]}
   - {name: ruled, service: api, hosts: [HOST], paths: [/ruled]}
   - {name: tools, service: api, hosts: [HOST], paths: [/tools]}
@@ -22,6 +23,7 @@ consumers: [{name: ann}, {name: bob}]
 plugins:
   - {name: cache, plugin: response-cache, service: api, config: {ttl: 600, generation: GENERATION}}
   - {name: forced, plugin: response-cache, route: forced, config: {ttl: 2, force_ttl: true}}
+  - {name: errors, plugin: response-cache, route: errors, config: {ttl: 600, not_found_ttl: 1, server_error_ttl: 60, options_ttl: 60}}
   - name: ruled
     plugin: response-cache
     route: ruled
@@ -142,6 +144,42 @@ func TestResponseCache(t *testing.T) {
 		}
 		if got := response.Header.Get("Cache-Control"); got != "max-age=600" {
 			t.Errorf("the client received Cache-Control: %q", got)
+		}
+	})
+
+	t.Run("keeps the errors for their own duration", func(t *testing.T) {
+		for path, want := range map[string]string{
+			"/errors/status/404": "Soaig; hit", "/errors/status/503": "Soaig; hit", "/errors/status/403": "Soaig; fwd=miss",
+			"/open/status/404": "Soaig; fwd=miss",
+		} {
+			first, body := get(path, nil)
+			second, again := get(path, nil)
+			if got := second.Header.Get("Cache-Status"); got != want || first.StatusCode != second.StatusCode || (got == "Soaig; hit" && body != again) {
+				t.Errorf("%s: got %d %q then %d %q with %q", path, first.StatusCode, body, second.StatusCode, again, got)
+			}
+		}
+		time.Sleep(1100 * time.Millisecond)
+		if response, _ := get("/errors/status/404", nil); response.Header.Get("Cache-Status") != "Soaig; fwd=miss; stored" {
+			t.Errorf("got %q after the duration of the 404", response.Header.Get("Cache-Status"))
+		}
+	})
+
+	t.Run("keeps the answers to OPTIONS", func(t *testing.T) {
+		ask := func(path, origin string) string {
+			t.Helper()
+			response, _ := stack.Send(t, host, "OPTIONS", path, "", map[string]string{"Origin": origin, "Access-Control-Request-Method": "PUT"})
+			if response.StatusCode != http.StatusNoContent {
+				t.Errorf("%s: got %d", path, response.StatusCode)
+			}
+			return response.Header.Get("Cache-Status")
+		}
+		for _, step := range [][3]string{
+			{"/errors/status/204", "https://a.test", "Soaig; fwd=miss; stored"}, {"/errors/status/204", "https://a.test", "Soaig; hit"},
+			{"/errors/status/204", "https://b.test", "Soaig; fwd=miss; stored"}, {"/forced/status/204", "https://a.test", ""},
+		} {
+			if got := ask(step[0], step[1]); got != step[2] {
+				t.Errorf("%s from %s: got %q, want %q", step[0], step[1], got, step[2])
+			}
 		}
 	})
 

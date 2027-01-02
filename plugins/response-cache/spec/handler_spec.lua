@@ -8,7 +8,7 @@ describe("response-cache", function()
   before_each(function()
     conf = {
       _id = "p1", ttl = 60, per_client = true, vary_headers = {}, max_bytes = 1000, generation = 1, rules = {},
-      ignore_query_names = {},
+      ignore_query_names = {}, not_found_ttl = 0, server_error_ttl = 0, options_ttl = 0,
     }
     plugin.prepare(conf)
   end)
@@ -103,7 +103,7 @@ describe("response-cache", function()
   it("leaves the other requests alone", function()
     ask({ answer = "kept" })
     for _, options in ipairs({
-      { method = "HEAD" }, { content_length = "2", body = "{}" }, { headers = { Upgrade = "websocket" } },
+      { method = "HEAD" }, { method = "OPTIONS" }, { content_length = "2", body = "{}" }, { headers = { Upgrade = "websocket" } },
     }) do
       local body, request = ask(options)
       assert.equal("fresh", body)
@@ -186,9 +186,72 @@ describe("response-cache", function()
     assert.equal("fresh", (ask({ query = "page=2" })))
   end)
 
+  it("keeps an error for its own duration, or less when the service says so", function()
+    conf.not_found_ttl, conf.server_error_ttl = 10, 2
+    local function seconds(status, headers, rule_ttl)
+      return freshness.seconds(conf, "GET", { status = status, headers = headers or {} }, rule_ttl)
+    end
+    for status, want in pairs({ [404] = 10, [410] = 10, [500] = 2, [502] = 2, [503] = 2, [504] = 2, [401] = 0, [403] = 0, [429] = 0, [501] = 0 }) do
+      assert.equal(want, seconds(status))
+      assert.equal(want, seconds(status, {}, 600))
+      assert.equal(want, seconds(status, { ["cache-control"] = "max-age=600" }))
+    end
+    assert.equal(4, seconds(404, { ["cache-control"] = "max-age=4" }))
+    assert.equal(0, seconds(404, { ["cache-control"] = "no-cache" }))
+    assert.equal(0, seconds(404, { ["set-cookie"] = "a=1" }))
+    conf.force_ttl = true
+    assert.equal(10, seconds(404, { ["cache-control"] = "max-age=4" }))
+    assert.equal(0, seconds(404, { ["cache-control"] = "no-store" }))
+  end)
+
+  it("gives an error again with its status, until somebody creates the object", function()
+    ask({ gives_status = 404 })
+    assert.equal("found", (ask({ answer = "found" })))
+    conf.generation = 2
+    conf.not_found_ttl = 10
+    ask({ gives_status = 404, answer = "missing" })
+    local body, request = ask()
+    assert.equal("missing", body)
+    assert.equal(404, request.exited)
+    ask({ method = "PUT", gives_status = 201 })
+    assert.equal("found", (ask({ answer = "found" })))
+  end)
+
+  it("keeps the answers to OPTIONS apart, by site and by what it asks", function()
+    conf.options_ttl = 30
+    local function preflight(origin, method, headers)
+      return { method = "OPTIONS", gives_status = 204, answer = "for " .. origin .. method .. (headers or ""), headers = {
+        Origin = origin, ["Access-Control-Request-Method"] = method, ["Access-Control-Request-Headers"] = headers,
+      } }
+    end
+    ask({ answer = "a page" })
+    for _, asked in ipairs({ { "a", "PUT" }, { "b", "PUT" }, { "a", "DELETE" }, { "a", "PUT", "x-a" } }) do
+      local first = preflight(unpack(asked))
+      assert.equal(first.answer, (ask(first)))
+      local again = preflight(unpack(asked))
+      again.answer = "wrong"
+      local body, request = ask(again)
+      assert.equal(first.answer, body)
+      assert.equal(204, request.exited)
+    end
+    assert.equal("a page", (ask()))
+  end)
+
+  it("gives its own duration to an answer to OPTIONS", function()
+    conf.options_ttl = 30
+    local function seconds(status, headers)
+      return freshness.seconds(conf, "OPTIONS", { status = status, headers = headers or {} }, 600)
+    end
+    assert.equal(30, seconds(200))
+    assert.equal(30, seconds(204))
+    assert.equal(90, seconds(204, { ["cache-control"] = "max-age=90" }))
+    assert.equal(0, seconds(301))
+    assert.equal(0, seconds(404))
+  end)
+
   it("forces the duration, never the right to keep", function()
     local function seconds(headers, status)
-      return freshness.seconds({ status = status or 200, headers = headers }, 60, true)
+      return freshness.seconds({ ttl = 60, force_ttl = true }, "GET", { status = status or 200, headers = headers })
     end
     for _, value in ipairs({ "public", "max-age=5", "s-maxage=900", "no-cache", "max-age=0, must-revalidate" }) do
       assert.equal(60, seconds({ ["cache-control"] = value }))
@@ -205,7 +268,7 @@ describe("response-cache", function()
 
   it("follows what the service says of its answers", function()
     local function seconds(headers, status)
-      return freshness.seconds({ status = status or 200, headers = headers }, 60)
+      return freshness.seconds({ ttl = 60 }, "GET", { status = status or 200, headers = headers })
     end
     assert.equal(60, seconds({}))
     assert.equal(60, seconds({ ["cache-control"] = "public" }))

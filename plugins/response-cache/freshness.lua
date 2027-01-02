@@ -2,8 +2,13 @@
 -- several clients share.
 local _M = {}
 
--- What a service answers in these cases does not depend on a passing failure.
-local STATUSES = { [200] = true, [301] = true, [308] = true }
+-- Options that hold the duration of an answer, by status. The other answers are not kept.
+local READS = { [200] = "ttl", [301] = "ttl", [308] = "ttl" }
+local PREFLIGHTS = { [200] = "options_ttl", [204] = "options_ttl" }
+local ERRORS = {
+  [404] = "not_found_ttl", [410] = "not_found_ttl",
+  [500] = "server_error_ttl", [502] = "server_error_ttl", [503] = "server_error_ttl", [504] = "server_error_ttl",
+}
 
 local function joined(value)
   return type(value) == "table" and table.concat(value, ",") or value or ""
@@ -37,24 +42,38 @@ local function is_forbidden(headers, control)
     or joined(headers["content-type"]):lower():find("^text/event%-stream")
 end
 
---- Seconds to keep an answer, 0 when it must not be kept. `ttl` is for the services
--- that say nothing. When it is `forced`, it replaces what they say of the duration.
-function _M.seconds(answer, ttl, forced)
-  local headers = answer.headers
-  local control = directives(headers["cache-control"])
-  if not STATUSES[answer.status] or is_forbidden(headers, control) then
-    return 0
-  end
-  if forced then
-    return ttl
-  end
+--- Seconds that `conf` gives to an answer, or nil for one that is never kept.
+-- `rule_ttl` takes the place of `ttl`.
+local function configured(conf, method, status, rule_ttl)
+  local option = ERRORS[status] or (method == "OPTIONS" and PREFLIGHTS or READS)[status]
+  return option == "ttl" and rule_ttl or conf[option]
+end
+
+--- Seconds left to an answer, by what its service says or else by `ttl`.
+local function left(headers, control, ttl, is_error)
   -- It asks to check the answer again each time, which this cache cannot do.
   if control["no-cache"] then
     return 0
   end
   local seconds = announced(control, headers.expires) or ttl
+  -- Many services give every answer the same duration, which is too long for an error.
+  if is_error then
+    seconds = math.min(seconds, ttl)
+  end
   -- Another cache may already have kept it for a while.
   return math.max(0, seconds - (tonumber(headers.age) or 0))
+end
+
+--- Seconds to keep an answer, 0 when it must not be kept. The durations of `conf` are for
+-- the services that say nothing. With `force_ttl`, they replace what the services say.
+function _M.seconds(conf, method, answer, rule_ttl)
+  local headers = answer.headers
+  local control = directives(headers["cache-control"])
+  local ttl = configured(conf, method, answer.status, rule_ttl)
+  if not ttl or is_forbidden(headers, control) then
+    return 0
+  end
+  return conf.force_ttl and ttl or left(headers, control, ttl, ERRORS[answer.status])
 end
 
 return _M
