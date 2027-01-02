@@ -50,7 +50,7 @@ plugins:
     license: Apache-2.0
     versions:
       - version: 0.1.0
-        commit: "64fe51f156a0d3b31697d5e0af204d4f49371e39"
+        commit: "0feb2724d2fc5817912106b980bd73770dff982a"
   - name: data-mapper
     repository: https://github.com/soaig-org/soaig-marketplace
     path: plugins/data-mapper
