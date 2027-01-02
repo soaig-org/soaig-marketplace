@@ -1,0 +1,17 @@
+name: cloudflare
+version: 0.1.0
+author: Soaig
+summary: Only lets Cloudflare in, and finds the address and the country of the visitor.
+description: >-
+  For an API or a site behind Cloudflare. It refuses the requests that do not come from the
+  addresses of Cloudflare, and takes the address and the country of the visitor from its headers.
+  The plugins that limit, ban or filter, the logs and your service then see the visitor, and not
+  Cloudflare. These addresses are shared by all the customers of Cloudflare: to prove that a
+  request comes from your own account, ask for a client certificate too.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
+category: security
+priority: 2200
+phases: [access]
+scopes: [global, service, route]
+protocols: [http, grpc]
+soaig: ">=0.14.0 <1.0.0"

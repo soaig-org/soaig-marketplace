@@ -2,7 +2,7 @@
 # Copies soaig-core in .core, at the commit on which the plugins are tested. To follow a
 # new version of Soaig, change the commit and run tests/plugins.sh.
 set -eu
-commit=191d046d3f0ad80a672eff90ee0f427cbe26aca4
+commit=7307c9d73d3ac11f1b3cba2abf90af72bfbd86ff
 cd "$(dirname "$0")/.."
 
 [ -d .core/.git ] || git init --quiet .core
