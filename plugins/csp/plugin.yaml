@@ -1,0 +1,17 @@
+name: csp
+version: 0.1.0
+author: Soaig
+summary: Tells browsers what a page may load, and shows what this blocks before you enforce it.
+description: >-
+  Writes the Content Security Policy of a website: where its pages may load scripts, styles and
+  images from. A script that an attacker adds to a page then does not run. A word that browsers
+  would ignore is refused when you save. Start in the mode that only reports: browsers say what
+  the policy would block, and the gateway writes it in its logs. Complete the policy, then let it
+  block. It helps for websites, not for an API that only answers JSON.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
+category: security
+priority: 1860
+phases: [access, header_filter]
+scopes: [global, service, route]
+protocols: [http]
+soaig: ">=0.10.0 <1.0.0"
