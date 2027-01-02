@@ -186,6 +186,34 @@
       ]
     },
     {
+      "name": "csp",
+      "summary": "Tells browsers what a page may load, and shows what this blocks before you enforce it.",
+      "description": "Writes the Content Security Policy of a website: where its pages may load scripts, styles and images from. A script that an attacker adds to a page then does not run. A word that browsers would ignore is refused when you save. Start in the mode that only reports: browsers say what the policy would block, and the gateway writes it in its logs. Complete the policy, then let it block. It helps for websites, not for an API that only answers JSON.",
+      "issues": "https://github.com/soaig-org/soaig-marketplace/issues",
+      "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <linearGradient id=\"light\" gradientUnits=\"userSpaceOnUse\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\">\n    <stop offset=\"0\" stop-color=\"#ff9f45\"/>\n    <stop offset=\"0.5\" stop-color=\"#ff7a9c\"/>\n    <stop offset=\"1\" stop-color=\"#9c86ff\"/>\n  </linearGradient>\n  <g stroke=\"url(#light)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M17 11.5l4.5 1.800v3c0 2.600-1.900 4.3-4.5 5.200-2.600-.9-4.5-2.600-4.5-5.200v-3z\" fill=\"url(#light)\" fill-opacity=\"0.28\"/>\n    <path d=\"M10 20H4.5A1.5 1.5 0 0 1 3 18.5V5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V9M3 8.5h18M15.3 16.5l1.3 1.3 2.3-2.5\" fill=\"none\"/>\n  </g>\n</svg>\n",
+      "category": "security",
+      "author": "Soaig",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/soaig-org/soaig-marketplace",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "soaig": ">=0.10.0 <1.0.0",
+          "commit": "0feb2724d2fc5817912106b980bd73770dff982a",
+          "path": "plugins/csp",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/csp-0.1.0/csp-0.1.0-any.tar.gz",
+              "size": 7937,
+              "sha256": "6ed07b38883b167de95164297518e8ed4f7dbcabe7ea079f58b13c0ef745290f",
+              "signature": "cmbXtRrnrGISCxnSZBzwogy0G1ZUTKMp2WTm7f19UlBJgvh3R5Mo0SKLse1bQrb41bcJ1Zk18GNHpKkfjRUzDQ=="
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "data-mapper",
       "summary": "Changes the JSON of the requests and of the answers, with filters in the language of jq.",
       "description": "Changes the JSON that the service receives and the JSON that the client gets, with filters in the language of jq. Use it to connect an application and an API that do not speak the same format, or to hide a part of an answer. The portal tries a filter on an example while you write it. The client waits for the whole answer: streams are not supported.",
@@ -802,6 +830,21 @@
       "license": "Apache-2.0",
       "repository": "https://github.com/soaig-org/soaig-marketplace",
       "versions": [
+        {
+          "version": "0.4.0",
+          "soaig": ">=0.8.0 <1.0.0",
+          "commit": "16bdeee35e64ca7dc2081230e31511d1ea3f2aeb",
+          "path": "plugins/response-cache",
+          "packages": [
+            {
+              "platform": "any",
+              "url": "https://github.com/soaig-org/soaig-marketplace/releases/download/response-cache-0.4.0/response-cache-0.4.0-any.tar.gz",
+              "size": 11725,
+              "sha256": "280930f6dc2e6ac79d272d544122e76d1b9add40be863847565e9d97befa90ff",
+              "signature": "yu1xaVuHko7ltUcl8tUDU2h75lg+pcdN907cEqnEB5bh2SKIQF58EGkUzZnGGuHHlVaT4szrvB6iWVFCCZ18BQ=="
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "soaig": ">=0.8.0 <1.0.0",
