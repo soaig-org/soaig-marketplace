@@ -3,7 +3,7 @@ local countries = require "plugins.geoip.countries"
 local soaig = require "soaig"
 local traffic = require "plugins.geoip.traffic"
 
-local _M = { name = "geoip", version = "0.3.1", priority = 1890 }
+local _M = { name = "geoip", version = "0.4.0", priority = 1890 }
 
 -- Reserved by ISO 3166 for private use: it never becomes the code of a country.
 local UNKNOWN = "XX"
@@ -61,20 +61,21 @@ local function is_allowed(conf, country)
 end
 
 --- Tells whether this client passes from any country.
-local function is_exempt(conf)
-  local address = soaig.addresses.parse(soaig.request.ip())
+local function is_exempt(conf, address)
   return address ~= nil and soaig.addresses.within(conf.never, address)
 end
 
 function _M.access(conf)
-  local country = countries.of(ngx.var.binary_remote_addr) or UNKNOWN
+  local address = soaig.addresses.parse(soaig.request.ip())
+  -- The CDN in front of the gateway may have told it to a plugin before this one.
+  local country = soaig.request.country() or address and countries.of(address) or UNKNOWN
   -- The other plugins read it there, see soaig.request.country.
   soaig.request.annotate("country", country)
   traffic.count(soaig.route.get().workspace, country)
   if conf.header_name then
     soaig.request.set_header(conf.header_name, country)
   end
-  if not is_allowed(conf, country) and not is_exempt(conf) then
+  if not is_allowed(conf, country) and not is_exempt(conf, address) then
     return soaig.response.error(403, "forbidden", "This route is not available in your country.")
   end
 end

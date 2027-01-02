@@ -27,6 +27,8 @@ Countries are the two letters of ISO 3166: the United Kingdom is `GB`. `XX` stan
 
 The gateway must know the real address of the client. Put the addresses of the load balancer in `SOAIG_TRUSTED_PROXIES`. Without it, every client has the address of the load balancer, whose country is most often `XX`.
 
+Behind Cloudflare, add the plugin [`cloudflare`](../cloudflare) to the route: `geoip` then uses the country that Cloudflare found, and its database only when Cloudflare does not know.
+
 ## The database
 
 The package of the plugin comes with [user-country](https://github.com/sapics/ip-location-db), as it was on the day when the package was built. It is in the public domain (PDDL). The gateway calls nobody to find a country.

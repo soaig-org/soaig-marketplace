@@ -54,7 +54,7 @@ One class of OCSF 1.4.0, [HTTP Activity](https://schema.ocsf.io/1.4.0/classes/ht
 - `metadata.event_code` holds the value of `events`.
 - `action_id` is 2 for a refused request, and 3 for one that was only observed.
 - An attack has the severity 3, Medium, and the rest 2, Low.
-- The country comes from [`geoip`](../geoip), when the route uses it.
+- The country comes from [`geoip`](../geoip) or [`cloudflare`](../cloudflare), when the route uses it.
 - `unmapped` holds what OCSF has no field for. `rules` lists every rule that matched, with the names of the fields.
 
 An event never holds a body, a query parameter, a header or a key.

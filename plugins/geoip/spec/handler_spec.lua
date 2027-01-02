@@ -4,13 +4,16 @@ local countries = require "plugins.geoip.countries"
 local traffic = require "plugins.geoip.traffic"
 
 describe("geoip", function()
-  local country
+  local country, looked_up
   local real = { of = countries.of, open = countries.open, refresh = countries.refresh }
 
   before_each(function()
     traffic.flush()
     helpers.reset()
-    countries.of = function(address) return address == "bytes" and country or nil end
+    countries.of = function(address)
+      looked_up = address
+      return country
+    end
   end)
   after_each(function()
     countries.of, countries.open, countries.refresh = real.of, real.open, real.refresh
@@ -19,7 +22,7 @@ describe("geoip", function()
 
   local function call(config, from, headers, address)
     country = from
-    local request = helpers.context({ headers = headers, var = { remote_addr = address, binary_remote_addr = "bytes" } })
+    local request = helpers.context({ headers = headers, var = { remote_addr = address } })
     plugin.access(plugin.prepare(config))
     return request
   end
@@ -61,6 +64,25 @@ describe("geoip", function()
     local conf, err = plugin.prepare({ never = { "300.0.0.1" } })
     assert.is_nil(conf)
     assert.is_string(err)
+  end)
+
+  it("finds the country of the address that a plugin gave, for a client behind a proxy", function()
+    country = "FR"
+    helpers.context({ var = { remote_addr = "198.51.100.1" } })
+    soaig.request.set_ip("192.0.2.1")
+    plugin.access(plugin.prepare({}))
+    assert.equal("\192\0\2\1", looked_up)
+    assert.equal("FR", soaig.request.country())
+  end)
+
+  it("keeps the country that a plugin before it found, and looks for the ones that it did not", function()
+    for found, expected in pairs({ US = "US", XX = "FR" }) do
+      country = "FR"
+      helpers.context()
+      soaig.request.annotate("country", found)
+      plugin.access(plugin.prepare({}))
+      assert.equal(expected, soaig.request.country())
+    end
   end)
 
   it("tells the country to the service, whatever the client says", function()
