@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soaig.org/schemas/v1/plugins/csp.json",
+  "title": "csp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy"
+  ],
+  "properties": {
+    "mode": {
+      "description": "`report` blocks nothing: browsers only say what the policy would block. `block` applies the policy. Start with the first, and look at the reports before you change.",
+      "enum": [
+        "report",
+        "block"
+      ],
+      "default": "report"
+    },
+    "policy": {
+      "description": "What the pages may load. A source is a word such as `self`, a site such as `https://cdn.example.com` or `*.example.com`, or a scheme such as `data:`.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "default-src": {
+          "description": "Where everything may come from, when no other list below says more. `self` is your own site, `none` is nowhere. Start with `self`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "script-src": {
+          "description": "Scripts. Avoid `unsafe-inline` and `*`: with them, the policy does not stop an injected script. Allow one script written in a page with its hash, such as `sha256-...`, that the console of the browser gives.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "style-src": {
+          "description": "Styles. `unsafe-inline` allows the ones written in the page, which many sites need.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "img-src": {
+          "description": "Images. `data:` allows the ones written in the page.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "font-src": {
+          "description": "Fonts.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "connect-src": {
+          "description": "Addresses that the scripts may call, such as an API or a WebSocket.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "media-src": {
+          "description": "Audio and video.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "frame-src": {
+          "description": "Sites that your pages may show in a frame, such as a video or a payment form.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "worker-src": {
+          "description": "Scripts that run in the background, such as a service worker.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "child-src": {
+          "description": "Frames and workers, for what `frame-src` and `worker-src` do not say.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "manifest-src": {
+          "description": "Manifest of a web application.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "object-src": {
+          "description": "Plugins of the browser, which nobody needs any more. Choose `none`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "script-src-elem": {
+          "description": "Only the `script` elements, in place of `script-src`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "script-src-attr": {
+          "description": "Only the scripts in attributes such as `onclick`, in place of `script-src`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-eval|wasm-unsafe-eval|unsafe-hashes|strict-dynamic|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "style-src-elem": {
+          "description": "Only the `style` elements and the style sheets, in place of `style-src`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "style-src-attr": {
+          "description": "Only the `style` attributes, in place of `style-src`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})|'(none|self|unsafe-inline|unsafe-hashes|report-sample|sha(256|384|512)-[A-Za-z0-9+/_-]+={0,2})'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "base-uri": {
+          "description": "Addresses that the `base` element of a page may have. `default-src` does not cover it: choose `self` or `none`.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "form-action": {
+          "description": "Where the forms may send what people type. `default-src` does not cover it.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "frame-ancestors": {
+          "description": "Sites that may show your pages in a frame. `none` protects from clickjacking. `default-src` does not cover it.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^((none|self)|'(none|self)'|[A-Za-z][A-Za-z0-9+.-]*:|[A-Za-z][A-Za-z0-9+.-]*://(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|(\\*\\.)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|localhost(:([0-9]{1,5}|\\*))?(/[!#-&(-+.-:<-~-]*)?|\\*(:([0-9]{1,5}|\\*))?)$"
+          },
+          "if": {
+            "contains": {
+              "enum": [
+                "none",
+                "'none'"
+              ]
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "sandbox": {
+          "description": "Takes away what a page can do, except what this list gives back. For pages that other people write. It only works in the mode `block`.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "allow-downloads",
+              "allow-forms",
+              "allow-modals",
+              "allow-orientation-lock",
+              "allow-pointer-lock",
+              "allow-popups",
+              "allow-popups-to-escape-sandbox",
+              "allow-presentation",
+              "allow-same-origin",
+              "allow-scripts",
+              "allow-storage-access-by-user-activation",
+              "allow-top-navigation",
+              "allow-top-navigation-by-user-activation",
+              "allow-top-navigation-to-custom-protocols"
+            ]
+          }
+        },
+        "upgrade-insecure-requests": {
+          "description": "Load over HTTPS what the pages ask over HTTP. It only works in the mode `block`.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "replace": {
+      "description": "Remove the policy that the service sends. Without this, browsers apply both, and block what either one blocks. In the mode `report`, only a policy that the service sends for reports is removed.",
+      "type": "boolean",
+      "default": false
+    },
+    "reports": {
+      "description": "Receive the reports of the browsers on the path `/csp-reports` of each route. The gateway counts them, and writes in its logs each thing that is blocked. The route must accept the method POST.",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
