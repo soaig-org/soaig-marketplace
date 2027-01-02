@@ -191,6 +191,8 @@ plugins:
     path: plugins/response-cache
     license: Apache-2.0
     versions:
+      - version: 0.4.0
+        commit: "16bdeee35e64ca7dc2081230e31511d1ea3f2aeb"
       - version: 0.3.0
         commit: "bd7228b78f4aa0dc2e5e55b20bd64095439d5fd6"
       - version: 0.2.0
