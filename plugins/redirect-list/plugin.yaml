@@ -1,0 +1,17 @@
+name: redirect-list
+version: 0.1.0
+author: Soaig
+summary: Sends many former addresses to their new ones, from one list.
+description: >-
+  Holds the redirects of a website in one list: a former path, its new address and the status of
+  the answer, temporary or permanent. A page that is gone for good answers 410, so that search
+  engines forget it. One plugin is enough for thousands of addresses, without a route for each.
+  The query of the visitor is kept. To change only the scheme, the host or the port of every
+  address, use redirect.
+issues: https://github.com/soaig-org/soaig-marketplace/issues
+category: traffic
+priority: 1845
+phases: [access]
+scopes: [global, service, route]
+protocols: [http]
+soaig: ">=0.10.0 <1.0.0"
